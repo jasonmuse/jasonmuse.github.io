@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- A plain page: no script runs here at all. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muse Commute · Privacy</title>
+<meta name="description" content="What Muse Commute does with your location and data.">
+<meta name="theme-color" content="#0A0D13">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{--bg:#0A0D13;--card:#141922;--fg:#F3F4F6;--muted:#A3AAB7;--accent:#ED8B00;--line:#2B3240;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: light){:root{--bg:#F6F5F2;--card:#FFFFFF;--fg:#17171A;--muted:#5E5C56;--line:#E4E1DA;--accent:#B85F00}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:680px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 48px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+header img{width:44px;height:44px;border-radius:11px}
+h1{font-size:28px;line-height:1.15;margin:0}
+h2{font-size:18px;margin:28px 0 6px}
+p,li{color:var(--fg)}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0}
+ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <h1>Muse Commute privacy</h1>
+  </header>
+  <p class="muted">Updated December 4, 2026</p>
+
+  <div class="card">
+    <strong>The short version:</strong> Commute has no accounts and no tracking. Your location stays on your phone. The transit agencies only hear which stations and lines you ask about, never where you are.
+  </div>
+
+  <h2>Your location</h2>
+  <p>Commute uses your location on your phone, to find the stations nearest you, time your walk to the train and keep your Live Activity up to date while you walk. It isn't sent to us: we don't run a server that receives it.</p>
+  <p>When Commute asks for a walking route, or you search for a place near you, your location goes to Apple Maps, the same way it does when you use the Maps app. Apple's privacy policy covers that.</p>
+
+  <h2>Live trains</h2>
+  <p>Train times and positions come straight from the transit agencies' public data: the MBTA (Massachusetts Bay Transportation Authority) in Boston, and the MTA in New York. Commute asks them about stations and lines only. Like any website, their servers see your phone's internet address when it asks.</p>
+
+  <h2>What Commute keeps</h2>
+  <p>Your saved places (like Home and Work), your commutes and your settings are kept on your phone, in Commute's own storage. Deleting the app deletes them.</p>
+
+  <h2>Commute Pro</h2>
+  <p>Commute Pro is bought through Apple. Commute never sees your name, your Apple Account or how you pay: only whether Pro is on.</p>
+
+  <h2>What Commute doesn't do</h2>
+  <ul>
+    <li>No accounts, no sign-in.</li>
+    <li>No advertising networks, no analytics or tracking tools, and nothing that follows you across other apps or websites.</li>
+    <li>No selling or sharing of your data: Commute doesn't collect any to share.</li>
+  </ul>
+  <p>The small card in the free version is a link to another of our own apps, shown the same to everyone. If that ever changes, this page will say so first, and any tracking would ask your permission.</p>
+
+  <h2>Children</h2>
+  <p>Commute isn't made for children under 13 and collects no personal information from anyone.</p>
+
+  <h2 id="contact">Changes and contact</h2>
+  <p>If this policy changes, the date at the top changes too. Questions: <a href="mailto:admin@muselabs.app">admin@muselabs.app</a>.</p>
+  <p class="muted">Muse Commute is made by Jason Muse. It isn't made or endorsed by the MBTA, MassDOT or the MTA.</p>
+</main>
+</body>
+</html>
