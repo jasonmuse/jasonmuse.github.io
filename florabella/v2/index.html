@@ -222,6 +222,11 @@ a{color:inherit}
 .cred{margin:8px 0 0;font-size:11px;color:var(--mut);text-align:center}.cred summary{cursor:pointer}.cred ul{list-style:none;margin:6px 0 0;padding:0;line-height:1.5}.cred a{color:inherit}
 @media (prefers-color-scheme:dark){.art{background:radial-gradient(circle at 50% 42%,#33503d 0,var(--disc) 72%)}}
 @media (min-width:700px){.art img{width:66px;height:66px}}
+.tile.out{opacity:.62;transition:opacity .35s var(--spring)}
+.tile.out .art img{filter:grayscale(1) opacity(.7)}
+.oos{margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--line);font-size:10.5px;font-weight:700;color:var(--mut)}
+.shoplink{display:block;margin:10px auto 0;font-size:12px;color:var(--mut);text-align:center}
+.rc .tag{align-self:flex-start;margin:10px 2px -4px;padding:2px 9px;border-radius:999px;background:var(--sun);color:#1d3a26;font-size:11px;font-weight:700}
 </style>
 </head>
 <body>
@@ -250,9 +255,9 @@ a{color:inherit}
   </section>
   <div>
     <section class="pal" aria-label="Flowers">
-      <div class="seg" role="tablist" aria-label="Shop"><i aria-hidden="true"></i><button role="tab" id="t0" aria-controls="p0" aria-selected="true" data-tab="0">Pick flowers</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" data-tab="1">Ready to go</button></div>
+      <div class="seg" role="tablist" aria-label="Shop"><i aria-hidden="true"></i><button role="tab" id="t0" aria-controls="p0" aria-selected="true" data-tab="0">Pick flowers</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" data-tab="1">Specials</button></div>
       <div class="tp" role="tabpanel" id="p0" aria-labelledby="t0"><div class="grid" data-k="grid"></div></div>
-      <div class="tp" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="rgrid" data-k="rgrid"></div></div>
+      <div class="tp" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="rgrid" data-k="rgrid"></div><p class="fine" data-k="nospec" hidden>No specials today. Build your own on Pick flowers.</p></div>
     </section>
     <section class="visit" id="visit" aria-labelledby="visit-h">
       <div class="vcard">
@@ -268,6 +273,7 @@ a{color:inherit}
       </div>
     </section>
     <p class="foot">Prices are per stem. A mockup for Dr Phil Florabella: the flowers, prices and hours are samples until Florabella sends its own.</p>
+    <a class="shoplink" href="admin.html">For Florabella: change your flowers</a>
     <details class="cred"><summary>Flower photos: Wikimedia Commons</summary><ul data-k="cred"></ul></details>
   </div>
 </div>
@@ -300,6 +306,7 @@ a{color:inherit}
   </div>
 </div>
 
+<script src="flowers.js"></script>
 <script>
 // Drawn flowers for Florabella: each is a symbol around (0,0) in a -50..50 box, coloured by CSS variables
 // (--c1 main, --c2 shade, --c3 light, --cc centre, --cd centre dark, --cs seeds/spots, --stem).
@@ -426,34 +433,17 @@ const money = (n) => '$' + n;
 $('[data-k=defs]').innerHTML = FLORA.defs();
 
 // sample flowers and prices until Dr Phil sends his list (a screenshot of his Square items would do)
-const FL = [
-  ['rose_red', 'Red rose', 'rose', 4, { c1: '#E0344A', c2: '#B31D37', c3: '#FF8090' }],
-  ['rose_pink', 'Pink rose', 'rose', 4, { c1: '#F592B6', c2: '#DB6592', c3: '#FFD0E0' }],
-  ['rose_white', 'White rose', 'rose', 4, { c1: '#FFF8EE', c2: '#E9D9C3', c3: '#FFFFFF' }],
-  ['rose_yellow', 'Yellow rose', 'rose', 4, { c1: '#FFD45C', c2: '#F0AA2E', c3: '#FFF0A8' }],
-  ['tulip_red', 'Red tulip', 'tulip', 3, { c1: '#F04A4A', c2: '#C52B3A', c3: '#FF9C92' }],
-  ['tulip_pink', 'Blush tulip', 'tulip', 3, { c1: '#FBB7BA', c2: '#EE8C96', c3: '#FFE1E2' }],
-  ['tulip_purple', 'Purple tulip', 'tulip', 3, { c1: '#9152C6', c2: '#6B2F9C', c3: '#C79BEA' }],
-  ['sunflower', 'Sunflower', 'sunflower', 5, { c1: '#FFCB2B', c2: '#F2A114', c3: '#FFE580', cc: '#7B4A1E', cd: '#5A3415', cs: '#B07A3A' }],
-  ['daisy_orange', 'Orange daisy', 'daisy', 3, { c1: '#FF8C2E', c2: '#F0661E', c3: '#FFD27A', cc: '#5A3612' }],
-  ['daisy_coral', 'Coral daisy', 'daisy', 3, { c1: '#FF8379', c2: '#EE5A6A', c3: '#FFD0A6', cc: '#6B3A1E' }],
-  ['lily_pink', 'Pink lily', 'lily', 6, { c1: '#F26AA9', c2: '#D84A8C', c3: '#FFF4F8', cs: '#9E1D5A' }],
-  ['lily_white', 'White lily', 'lilyw', 6, { c1: '#FFFDF6', c2: '#EEE6D2', c3: '#F2E48A', cs: '#C8B860' }],
-  ['hydrangea', 'Hydrangea', 'hydrangea', 8, { c1: '#86ACF6', c2: '#5F86E3', c3: '#BFD3FF', cc: '#4A66B8' }],
-  ['carnation', 'Carnation', 'carnation', 2, { c1: '#F7A3C1', c2: '#E2709B', c3: '#FFD6E4' }],
-  ['eucalyptus', 'Eucalyptus', 'eucalyptus', 2, { c1: '#9DB9A9', c2: '#6F8E7C', c3: '#B8CFC1' }],
-  ['babys', 'Baby’s breath', 'babys', 2, { c1: '#FFFFFF', c2: '#8FA77C' }],
-];
-const BY = Object.fromEntries(FL.map((f) => [f[0], { id: f[0], name: f[1], sym: f[2], p: f[3], col: f[4] }]));
-const ORDER = FL.map((f) => f[0]);
-const READY = [
-  { id: 'sunny', n: 'Sunny day', s: { sunflower: 5, eucalyptus: 3 } },
-  { id: 'dozen', n: 'A dozen red roses', s: { rose_red: 12, babys: 3 } },
-  { id: 'spring', n: 'Spring tulips', s: { tulip_red: 4, tulip_pink: 3, tulip_purple: 3, eucalyptus: 2 } },
-  { id: 'blush', n: 'Blush', s: { rose_pink: 3, rose_white: 3, carnation: 3, babys: 2 } },
-  { id: 'garden', n: 'Garden mix', s: { hydrangea: 1, lily_pink: 2, daisy_orange: 2, rose_yellow: 2, eucalyptus: 2 } },
-  { id: 'bright', n: 'Just because', s: { daisy_orange: 3, daisy_coral: 3, rose_yellow: 2, eucalyptus: 2 } },
-];
+// Florabella's flower list. The starting list is flowers.js; Dr Phil changes it on the Your flowers page (admin.html),
+// which saves on his phone for this mockup. On the real site this comes from his Square items (Sold out there = Out of stock here).
+const PHOTO = { rose_red: 'rose', rose_pink: 'rose', rose_white: 'rose', rose_yellow: 'rose', tulip_red: 'tulip', tulip_pink: 'tulip', tulip_purple: 'tulip', sunflower: 'sunflower', daisy_orange: 'daisy', daisy_coral: 'daisy', lily_pink: 'lily', lily_white: 'lilyw', hydrangea: 'hydrangea', carnation: 'carnation', eucalyptus: 'eucalyptus', babys: 'babys' };
+const LIST = (() => { try { const s = JSON.parse(localStorage.getItem('florabella.flowers')); if (Array.isArray(s) && s.length) return s; } catch (e) {} return window.FLORABELLA_FLOWERS || []; })();
+const FL = LIST.filter((f) => f && f.id && f.name && PHOTO[f.photo]);
+const BY = Object.fromEntries(FL.map((f) => [f.id, { id: f.id, name: String(f.name).slice(0, 40), p: Math.max(0, Math.round(+f.price || 0)), photo: f.photo, sym: PHOTO[f.photo], out: f.inStock === false }]));
+const ORDER = FL.map((f) => f.id);
+const OK = (id) => BY[id] && !BY[id].out;
+const SPECIALS = (() => { try { const s = JSON.parse(localStorage.getItem('florabella.specials')); if (Array.isArray(s)) return s; } catch (e) {} return window.FLORABELLA_SPECIALS || []; })();
+const READY = SPECIALS.filter((r) => r && r.id && r.n && r.on !== false && r.s && Object.keys(r.s).length && Object.keys(r.s).every(OK))
+  .map((r) => ({ id: String(r.id), n: String(r.n).slice(0, 40), note: String(r.note || '').slice(0, 60), s: Object.fromEntries(Object.entries(r.s).map(([k, v]) => [k, Math.max(1, Math.min(24, Math.round(+v || 1)))])) }));
 const KIND = { rose: 1, tulip: 2, sunflower: 0, daisy: 1, lily: 1, lilyw: 1, hydrangea: 0, carnation: 2, eucalyptus: 3, babys: 4 };
 const SZ = { rose: .74, tulip: .72, sunflower: .9, daisy: .8, lily: .9, lilyw: .9, hydrangea: .9, carnation: .74, eucalyptus: 1.05, babys: 1.05 };
 const FILL = { eucalyptus: 1, babys: 1 };
@@ -461,7 +451,8 @@ const LEAFY = {};
 const EXTRAS = [['card', 'A card', 3], ['candy', 'Chocolates', 8], ['water', 'Sparkling water', 4], ['bear', 'Teddy bear', 15]];
 const DELIVERY = 10, MOUTH = 58;
 const vars = (c) => Object.entries(c).map(([k, v]) => `--${k}:${v}`).join(';');
-const art = (id) => `<img src="p/${id}.webp" alt="" draggable="false" decoding="async">`;
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const art = (id) => `<img src="p/${BY[id].photo}.webp" alt="" draggable="false" decoding="async">`;
 const VASE = `<path d="M30.5,96 C26,93 24.5,87 25.5,81 C27,72 34,68 38,63 C39.5,61 39.6,59.6 39.6,58 L60.4,58 C60.4,59.6 60.5,61 62,63 C66,68 73,72 74.5,81 C75.5,87 74,93 69.5,96 Z" style="fill:var(--glass);stroke:var(--glass-line);stroke-width:.9"/>
   <path d="M29.6,93 C27,89 26.6,84.5 27.2,81 L72.8,81 C73.4,84.5 73,89 70.4,93 C68,95.2 64,95.4 50,95.4 C36,95.4 32,95.2 29.6,93 Z" style="fill:var(--water)"/>
   <g style="stroke:var(--stem);stroke-width:1.1;stroke-linecap:round;opacity:.75"><path d="M46,59 L48,93"/><path d="M50,59 L50,94"/><path d="M54,59 L52,93"/><path d="M43,59 L46.5,92"/><path d="M57,59 L53.5,92"/></g>
@@ -472,7 +463,7 @@ const count = (s) => Object.values(s).reduce((a, c) => a + c, 0);
 const price = (s) => Object.entries(s).reduce((a, [v, c]) => a + BY[v].p * c, 0);
 const same = (a, b) => { const ka = Object.keys(a).filter((k) => a[k]), kb = Object.keys(b).filter((k) => b[k]); return ka.length === kb.length && ka.every((k) => a[k] === b[k]); };
 
-const st = { s: { rose_pink: 3, sunflower: 1, lily_white: 1, hydrangea: 1, daisy_coral: 2, eucalyptus: 2, babys: 1 }, x: {}, how: 'pickup' };
+const st = { s: Object.fromEntries(Object.entries({ rose_pink: 3, sunflower: 1, lily_white: 1, hydrangea: 1, daisy_coral: 2, eucalyptus: 2, babys: 1 }).filter(([id]) => OK(id))), x: {}, how: 'pickup' };
 
 // the bouquet: a dome of flowers fanned out from the vase mouth, the big ones in the middle
 const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10007) / 10007; };
@@ -521,8 +512,8 @@ function paint(scene, s, fresh) {
 }
 
 // tiles and ready bouquets
-$('[data-k=grid]').innerHTML = ORDER.map((id) => { const f = BY[id]; return `<div class="tile" data-id="${id}"><button class="art" data-add="${id}" aria-label="Add a ${f.name.toLowerCase()}, ${money(f.p)}">${art(id)}<span class="price">${money(f.p)}</span></button><span class="nm">${f.name}</span><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${f.name.toLowerCase()}" aria-disabled="true">−</button><output>0</output><button class="p" data-add="${id}" aria-label="One more ${f.name.toLowerCase()}">+</button></div></div>`; }).join('');
-$('[data-k=rgrid]').innerHTML = READY.map((r) => `<article class="rc"><div class="scene mini" data-r="${r.id}"><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg></div><h3>${r.n}</h3><p>${count(r.s)} stems · ${money(price(r.s))}</p><button class="btn pri" data-use="${r.id}">Put in my vase</button></article>`).join('');
+$('[data-k=grid]').innerHTML = ORDER.map((id) => { const f = BY[id]; if (f.out) return `<div class="tile out" data-id="${id}"><span class="art" aria-hidden="true">${art(id)}</span><span class="nm">${esc(f.name)}</span><span class="oos">Out of stock</span></div>`; return `<div class="tile" data-id="${id}"><button class="art" data-add="${id}" aria-label="Add a ${esc(f.name.toLowerCase())}, ${money(f.p)}">${art(id)}<span class="price">${money(f.p)}</span></button><span class="nm">${esc(f.name)}</span><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${esc(f.name.toLowerCase())}" aria-disabled="true">−</button><output>0</output><button class="p" data-add="${id}" aria-label="One more ${esc(f.name.toLowerCase())}">+</button></div></div>`; }).join('');
+$('[data-k=rgrid]').innerHTML = READY.map((r) => `<article class="rc"><div class="scene mini" data-r="${r.id}"><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg></div>${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<h3>${esc(r.n)}</h3><p>${count(r.s)} stems · ${money(price(r.s))}</p><button class="btn pri" data-use="${r.id}">Put in my vase</button></article>`).join('');
 
 const CRED = {
   rose_red: ['Laitche', 'CC BY-SA 4.0', 'File%3ARed_rose_with_black_background.jpg'], rose_pink: ['Minja Klarić', 'CC BY-SA 4.0', 'File%3APink_rose_in_bloom_with_raindrops_Mostar%2C_Bosnia_and_Herzegovina_%282025%29-bs.jpg'],
@@ -536,7 +527,8 @@ const CRED = {
   eucalyptus: ['Forest and Kim Starr', 'CC BY 3.0 US', 'File%3AStarr-110331-4506-Eucalyptus_cinerea-leaves-Shibuya_Farm_Kula-Maui_%2824988511871%29.jpg'],
   babys: ['Avenue', 'CC BY-SA 3.0', 'File%3AClose-up_of_baby%27s_breath_%28Gypsophila_paniculata%29_flowers.jpg'],
 };
-$('[data-k=cred]').innerHTML = ORDER.map((v) => `<li>${BY[v].name}: ${CRED[v][0]}, ${CRED[v][1]}, <a href="https://commons.wikimedia.org/wiki/${CRED[v][2]}" target="_blank" rel="noopener">source</a> (cut out and resized)</li>`).join('');
+$('[data-k=cred]').innerHTML = [...new Set(ORDER.map((id) => BY[id].photo))].map((v) => `<li>${esc(BY[ORDER.find((id) => BY[id].photo === v)].name)}: ${CRED[v][0]}, ${CRED[v][1]}, <a href="https://commons.wikimedia.org/wiki/${CRED[v][2]}" target="_blank" rel="noopener">source</a> (cut out and resized)</li>`).join('');
+$('[data-k=nospec]').hidden = READY.length > 0;
 let readyDrawn = false;
 function drawReady() { if (readyDrawn) return; readyDrawn = true; READY.forEach((r) => paint($(`[data-r="${r.id}"]`), r.s, null)); }
 
@@ -568,6 +560,7 @@ function update(fresh, say) {
   if (lastN >= 0 && n !== lastN) roll(nEl); if (lastT >= 0 && t !== lastT) roll(tEl); lastN = n; lastT = t;
   $('[data-checkout]').setAttribute('aria-disabled', String(!n));
   for (const id of ORDER) {
+    if (!OK(id)) continue;
     const c = st.s[id] || 0, tile = $(`.tile[data-id="${id}"]`);
     tile.querySelector('output').textContent = c; tile.classList.toggle('on', c > 0); tile.querySelector('.m').setAttribute('aria-disabled', String(!c));
   }
@@ -576,11 +569,12 @@ function update(fresh, say) {
   if (say) live.textContent = `${say}. ${n} stems, ${money(t)}.`;
 }
 function add(id, from) {
+  if (!OK(id)) return;
   st.s[id] = (st.s[id] || 0) + 1;
-  update({ key: `${id}.${st.s[id] - 1}`, delay: fly(from, id) }, `Added a ${BY[id].name.toLowerCase()}`);
+  update({ key: `${id}.${st.s[id] - 1}`, delay: fly(from, id) }, `Added a ${esc(BY[id].name.toLowerCase())}`);
   const tile = $(`.tile[data-id="${id}"]`); tile.classList.remove('pop'); void tile.offsetWidth; tile.classList.add('pop');
 }
-function sub(id) { if (!st.s[id]) return; st.s[id] -= 1; if (!st.s[id]) delete st.s[id]; update(null, `Took out a ${BY[id].name.toLowerCase()}`); }
+function sub(id) { if (!st.s[id]) return; st.s[id] -= 1; if (!st.s[id]) delete st.s[id]; update(null, `Took out a ${esc(BY[id].name.toLowerCase())}`); }
 
 // undo for swapping in a ready bouquet
 let undoFn = null, toastT = 0;
@@ -591,8 +585,8 @@ function toast(msg, undo) {
 }
 function use(id) {
   const r = READY.find((q) => q.id === id); if (same(st.s, r.s)) return;
-  const prev = { ...st.s }; st.s = { ...r.s }; update('intro', `${r.n} is in your vase`);
-  toast(`${r.n} is in your vase`, () => { st.s = prev; update('intro', 'Undone'); });
+  const prev = { ...st.s }; st.s = { ...r.s }; update('intro', `${esc(r.n)} is in your vase`);
+  toast(`${esc(r.n)} is in your vase`, () => { st.s = prev; update('intro', 'Undone'); });
   if (innerWidth < 860) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
 }
 
@@ -611,7 +605,7 @@ const sheet = $('#sheet');
 function fill() {
   const n = count(st.s), t = price(st.s);
   const ex = EXTRAS.reduce((a, [k, , p]) => a + (st.x[k] ? p : 0), 0), dl = st.how === 'delivery' ? DELIVERY : 0;
-  $('[data-k=lines]').innerHTML = n ? `<p class="grp">${n} stems in your vase</p><ul class="lines">${ORDER.filter((id) => st.s[id]).map((id) => `<li><span class="ic">${art(id)}</span><div class="nm"><b>${BY[id].name}</b><span>${money(BY[id].p)} a stem</span></div><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${BY[id].name.toLowerCase()}">−</button><output>${st.s[id]}</output><button class="p" data-add="${id}" data-quiet aria-label="One more ${BY[id].name.toLowerCase()}">+</button></div><span class="lt">${money(BY[id].p * st.s[id])}</span></li>`).join('')}</ul>` : '<p class="fine" style="text-align:left">Your vase is empty. Add a few flowers first.</p>';
+  $('[data-k=lines]').innerHTML = n ? `<p class="grp">${n} stems in your vase</p><ul class="lines">${ORDER.filter((id) => st.s[id]).map((id) => `<li><span class="ic">${art(id)}</span><div class="nm"><b>${esc(BY[id].name)}</b><span>${money(BY[id].p)} a stem</span></div><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${esc(BY[id].name.toLowerCase())}">−</button><output>${st.s[id]}</output><button class="p" data-add="${id}" data-quiet aria-label="One more ${esc(BY[id].name.toLowerCase())}">+</button></div><span class="lt">${money(BY[id].p * st.s[id])}</span></li>`).join('')}</ul>` : '<p class="fine" style="text-align:left">Your vase is empty. Add a few flowers first.</p>';
   $('[data-k=chips]').innerHTML = EXTRAS.map(([k, nm, p]) => `<button data-x="${k}" aria-pressed="${!!st.x[k]}">${st.x[k] ? '✓ ' : '+ '}${nm} <span>${money(p)}</span></button>`).join('');
   $('[data-k=addr]').hidden = st.how !== 'delivery';
   $('[data-k=tot]').innerHTML = `<div><dt>Flowers</dt><dd>${money(t)}</dd></div>${ex ? `<div><dt>Extras</dt><dd>${money(ex)}</dd></div>` : ''}<div><dt>${st.how === 'delivery' ? 'Delivery' : 'Pickup'}</dt><dd>${dl ? money(dl) : 'Free'}</dd></div><div><dt>Total</dt><dd>${money(t + ex + dl)}</dd></div>`;

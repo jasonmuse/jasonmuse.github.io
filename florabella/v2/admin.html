@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1e4d2b">
+<title>Florabella · Your shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Florabella shop owner page (mockup, Dec 8): Dr Phil signs in, then changes flowers, stock and specials in a tap or two.
+   Mockup only: nothing leaves the phone; changes save in this browser and the vase builder on the same phone reads them. */
+:root{color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);--bg:#fff8e6;--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#efe2bf;--green:#1e4d2b;--sun:#ffd23f;--disc:#fff0b8;--red:#b3402f;
+  --display:'DM Serif Display',Georgia,serif;--ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;--shadow:0 1px 0 var(--line),0 4px 12px -6px rgba(30,60,30,.18)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--red:#ff8a75}}
+*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.4 var(--ui);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 12px;background:var(--green);color:#fff8e6}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 50% 0,var(--sun) 9.5px,transparent 10px) 0 0/20px 12px repeat-x}
+.logo{font:400 24px/1 var(--display);letter-spacing:.01em}.logo small{display:block;font:600 11px/1.2 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-top:3px}
+.hdr a{color:#1d3a26;background:var(--sun);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border-radius:999px}
+main{max-width:560px;margin:0 auto;padding:26px 14px calc(110px + env(safe-area-inset-bottom))}
+.mock{margin:0 0 14px;padding:9px 12px;border-radius:14px;background:var(--disc);font-size:13px;color:var(--mut)}
+h1{font:400 30px/1.1 var(--display);margin:4px 2px 4px}.sub{margin:0 2px 18px;color:var(--mut);font-size:14px}
+/* sign in */
+.card{padding:18px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.in{width:100%;height:50px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:17px;outline:none;transition:border-color .25s}
+.in:focus{border-color:var(--green)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-top:12px;border:0;border-radius:999px;background:var(--green);color:#fff8e6;font-weight:700;font-size:16px;transition:transform .2s var(--spring),opacity .2s}
+.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.code{display:flex;gap:8px;justify-content:space-between}.code input{width:100%;height:56px;text-align:center;font-size:24px;font-weight:700;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);outline:none}
+.code input:focus{border-color:var(--green)}
+.hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
+/* tabs */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);margin-bottom:16px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--green);transition:transform .4s var(--spring)}
+.seg[data-on="1"] i{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;height:40px;border:0;background:none;font-weight:700;font-size:15px;transition:color .3s}
+.seg button[aria-selected=true]{color:#fff8e6}
+/* rows */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);transition:opacity .3s,transform .4s var(--spring),max-height .4s var(--spring),margin .4s var(--spring),padding .4s var(--spring);max-height:120px;overflow:hidden}
+.row.gone{opacity:0;transform:translateX(-24px);max-height:0;padding-top:0;padding-bottom:0;margin-top:-8px}
+.row.new{opacity:0;transform:translateY(10px)}
+.ph{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0,var(--disc) 72%);display:grid;place-items:center;transition:filter .3s}
+.ph img{width:42px;height:42px;object-fit:contain}
+.row.oos .ph{filter:grayscale(1) opacity(.6)}
+.nm{min-width:0}.nm input{width:100%;border:0;background:none;padding:2px 0;font-weight:700;font-size:16px;outline:none;border-bottom:1.5px solid transparent;transition:border-color .2s}
+.nm input:focus{border-color:var(--sun)}
+.pr{display:flex;align-items:center;gap:2px;color:var(--mut);font-size:14px}.pr input{width:46px;border:0;background:none;padding:2px 0;font-size:14px;color:var(--mut);outline:none;border-bottom:1.5px solid transparent}
+.pr input:focus{border-color:var(--sun)}
+.st{font-size:12px;font-weight:700;margin-left:8px;transition:color .3s}.row.oos .st{color:var(--red)}
+.ctl{display:flex;align-items:center;gap:6px}
+.sw{position:relative;width:52px;height:32px;border:0;border-radius:999px;background:var(--line);transition:background .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .35s var(--spring)}
+.sw[aria-checked=true]{background:var(--green)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.x{width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:22px;line-height:1}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:12px;border:2px dashed var(--line);border-radius:18px;background:none;font-weight:700;color:var(--green)}
+@media (prefers-color-scheme:dark){.add{color:var(--sun)}.ph{background:radial-gradient(circle at 50% 42%,#33503d 0,var(--disc) 72%)}}
+.sp{display:block;padding:12px 12px 12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.sp .top{display:flex;align-items:center;gap:10px}.sp h3{flex:1;margin:0;font:400 20px/1.15 var(--display)}
+.tag{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:999px;background:var(--sun);color:#1d3a26;font-size:11px;font-weight:700}
+.sp p{margin:6px 0 0;font-size:13px;color:var(--mut)}.sp .acts{display:flex;gap:8px;margin-top:10px}
+.mini{height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--disc);font-weight:700;font-size:14px}
+.sp.off{opacity:.6}.warn{color:var(--red)}
+.reset{display:block;margin:26px auto 0;border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline}
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(10,20,10,.4);opacity:0;transition:opacity .3s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--bg);transform:translateY(105%);transition:transform .45s var(--spring)}
+.open .scrim{opacity:1}.open .sheet{transform:none}
+.sheet h2{margin:0 0 14px;font:400 24px/1.1 var(--display)}
+.f{margin-bottom:14px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick button{aspect-ratio:1;border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;transition:box-shadow .25s,transform .2s var(--spring)}
+.pick button img{width:78%;height:78%;object-fit:contain}.pick button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--green)}
+.pick button:active{transform:scale(.94)}
+.stems{display:flex;flex-direction:column;gap:6px}
+.stem{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:6px 8px;border-radius:14px;background:var(--card)}
+.stem img{width:34px;height:34px;object-fit:contain}.stem b{font-size:14px}
+.stp{display:flex;align-items:center;gap:8px}.stp button{width:32px;height:32px;border:0;border-radius:50%;background:var(--disc);font-size:18px;font-weight:700}.stp output{min-width:18px;text-align:center;font-weight:700}
+.tot{margin:12px 2px 0;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;transform:translate(-50%,140%);transition:transform .4s var(--spring)}
+.toast.on{transform:translate(-50%,0)}.toast button{border:0;background:none;color:var(--sun);font-weight:700}
+.saved{position:fixed;top:calc(66px + env(safe-area-inset-top));right:14px;z-index:30;padding:4px 10px;border-radius:999px;background:var(--green);color:#fff8e6;font-size:12px;font-weight:700;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s var(--spring)}
+.saved.on{opacity:1;transform:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="logo">Florabella<small>Your shop</small></div><a href="./" data-k="view" hidden>View shop</a></header>
+<main>
+  <p class="mock">A mockup: the sign in is pretend and changes save on this phone only.</p>
+
+  <section data-k="signin">
+    <h1>Sign in</h1>
+    <p class="sub">Change your flowers, stock and specials.</p>
+    <div class="card" data-k="step1">
+      <label for="em">Your email</label>
+      <input class="in" id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@florabella.com">
+      <button class="btn" data-go="code">Send me a code</button>
+    </div>
+    <div class="card" data-k="step2" hidden>
+      <label>The 6-digit code from your email</label>
+      <div class="code" data-k="code"><input inputmode="numeric" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
+      <button class="btn" data-go="in">Sign in</button>
+      <p class="hint">In this mockup no email is sent: any 6 digits work.</p>
+    </div>
+  </section>
+
+  <section data-k="app" hidden>
+    <div class="seg" role="tablist" data-on="0"><i aria-hidden="true"></i><button role="tab" aria-selected="true" data-tab="0">Flowers</button><button role="tab" aria-selected="false" data-tab="1">Specials</button></div>
+    <div data-k="p0">
+      <p class="sub">Tap the switch when something sells out. Tap a name or price to change it.</p>
+      <div class="list" data-k="flowers"></div>
+      <button class="add" data-new="flower">+ Add a flower</button>
+    </div>
+    <div data-k="p1" hidden>
+      <p class="sub">Combos and deals at the top of your shop. The price adds up from your flower prices.</p>
+      <div class="list" data-k="specials"></div>
+      <button class="add" data-new="special">+ New special</button>
+    </div>
+    <button class="reset" data-reset>Start over with the sample list</button>
+  </section>
+</main>
+
+<div class="ui" data-k="ui" hidden><div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true" data-k="sheet"></div></div>
+<div class="toast" data-k="toast" role="status"><span></span><button>Undo</button></div>
+<div class="saved" data-k="saved">Saved</div>
+
+<script src="flowers.js"></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const PHOTOS = ['rose_red', 'rose_pink', 'rose_white', 'rose_yellow', 'tulip_red', 'tulip_pink', 'tulip_purple', 'sunflower', 'daisy_orange', 'daisy_coral', 'lily_pink', 'lily_white', 'hydrangea', 'carnation', 'eucalyptus', 'babys'];
+const img = (p) => `<img src="p/${p}.webp" alt="" draggable="false">`;
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); if (Array.isArray(v)) return v; } catch (e) {} return JSON.parse(JSON.stringify(d || [])); };
+let fl = load('florabella.flowers', window.FLORABELLA_FLOWERS), sp = load('florabella.specials', window.FLORABELLA_SPECIALS);
+const byId = (id) => fl.find((f) => f.id === id);
+let savedT;
+function save() {
+  localStorage.setItem('florabella.flowers', JSON.stringify(fl)); localStorage.setItem('florabella.specials', JSON.stringify(sp));
+  const s = $('[data-k=saved]'); s.classList.add('on'); clearTimeout(savedT); savedT = setTimeout(() => s.classList.remove('on'), 1200);
+}
+const uid = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 24) + '_' + Date.now().toString(36).slice(-4);
+
+// sign in (pretend)
+const signed = () => sessionStorage.getItem('florabella.signedin') === '1';
+function showApp() { $('[data-k=signin]').hidden = true; $('[data-k=app]').hidden = false; $('[data-k=view]').hidden = false; drawFlowers(); drawSpecials(); }
+if (signed()) showApp();
+const boxes = $$('[data-k=code] input');
+boxes.forEach((b, i) => {
+  b.addEventListener('input', () => { b.value = b.value.replace(/\D/g, '').slice(-1); if (b.value && boxes[i + 1]) boxes[i + 1].focus(); });
+  b.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !b.value && boxes[i - 1]) boxes[i - 1].focus(); });
+  b.addEventListener('paste', (e) => { const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); if (!t) return; e.preventDefault(); boxes.forEach((x, j) => { x.value = t[j] || ''; }); });
+});
+
+// flowers
+function flowerRow(f) {
+  const on = f.inStock !== false;
+  return `<div class="row${on ? '' : ' oos'}" data-id="${esc(f.id)}"><span class="ph">${img(f.photo)}</span>
+    <div class="nm"><input value="${esc(f.name)}" aria-label="Name" data-edit="name" maxlength="40"><div class="pr">$<input value="${esc(f.price)}" inputmode="decimal" aria-label="Price per stem" data-edit="price" maxlength="4">a stem<span class="st">${on ? 'In stock' : 'Out of stock'}</span></div></div>
+    <div class="ctl"><button class="sw" role="switch" aria-checked="${on}" aria-label="In stock" data-stock></button><button class="x" aria-label="Remove ${esc(f.name)}" data-del>&times;</button></div></div>`;
+}
+function drawFlowers() { $('[data-k=flowers]').innerHTML = fl.map(flowerRow).join(''); }
+
+// specials
+const total = (s) => Object.entries(s).reduce((a, [id, n]) => a + ((byId(id) || {}).price || 0) * n, 0);
+const stems = (s) => Object.values(s).reduce((a, n) => a + n, 0);
+function specialCard(r) {
+  const missing = Object.keys(r.s).filter((id) => !byId(id) || byId(id).inStock === false);
+  const what = Object.entries(r.s).map(([id, n]) => `${n} ${esc((byId(id) || { name: 'removed flower' }).name.toLowerCase())}`).join(', ');
+  return `<div class="sp${r.on === false ? ' off' : ''}" data-id="${esc(r.id)}"><div class="top"><h3>${esc(r.n)}</h3><button class="sw" role="switch" aria-checked="${r.on !== false}" aria-label="Show in shop" data-show></button></div>
+    ${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<p>${stems(r.s)} stems · $${total(r.s)} · ${what}</p>
+    ${missing.length && r.on !== false ? `<p class="warn">Hidden for now: something in it is out of stock.</p>` : ''}
+    <div class="acts"><button class="mini" data-edit-sp>Edit</button><button class="mini" data-del-sp>Remove</button></div></div>`;
+}
+function drawSpecials() { $('[data-k=specials]').innerHTML = sp.map(specialCard).join('') || '<p class="sub">No specials yet.</p>'; }
+
+// sheets
+let sheetDraft = null;
+function openSheet(html) { const ui = $('[data-k=ui]'); $('[data-k=sheet]').innerHTML = html; ui.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => ui.classList.add('open'))); }
+function closeSheet() { const ui = $('[data-k=ui]'); ui.classList.remove('open'); setTimeout(() => { ui.hidden = true; }, 420); }
+function newFlowerSheet() {
+  sheetDraft = { kind: 'flower', photo: 'rose_red' };
+  openSheet(`<h2>Add a flower</h2>
+    <div class="f"><label for="nf-n">Name</label><input class="in" id="nf-n" maxlength="40" placeholder="Peach rose"></div>
+    <div class="f"><label for="nf-p">Price per stem</label><input class="in" id="nf-p" inputmode="decimal" maxlength="4" placeholder="4"></div>
+    <div class="f"><label>Looks like</label><div class="pick">${PHOTOS.map((p) => `<button data-photo="${p}" aria-pressed="${p === 'rose_red'}" aria-label="${p.replace('_', ' ')}">${img(p)}</button>`).join('')}</div>
+    <p class="hint">On the real site you can add your own photo.</p></div>
+    <button class="btn" data-save-flower>Add to my flowers</button><button class="btn ghost" data-close>Cancel</button>`);
+}
+function specialSheet(r) {
+  sheetDraft = { kind: 'special', id: r ? r.id : null, s: r ? { ...r.s } : {} };
+  const live = fl.filter((f) => f.inStock !== false);
+  openSheet(`<h2>${r ? 'Edit special' : 'New special'}</h2>
+    <div class="f"><label for="ns-n">Name</label><input class="in" id="ns-n" maxlength="40" value="${r ? esc(r.n) : ''}" placeholder="Valentine’s dozen"></div>
+    <div class="f"><label for="ns-t">Tag (optional)</label><input class="in" id="ns-t" maxlength="30" value="${r ? esc(r.note || '') : ''}" placeholder="This week only"></div>
+    <div class="f"><label>What’s in it</label><div class="stems">${live.map((f) => `<div class="stem" data-sid="${esc(f.id)}">${img(f.photo)}<b>${esc(f.name)} <span style="color:var(--mut);font-weight:400">$${esc(f.price)}</span></b><div class="stp"><button data-dec aria-label="One less">−</button><output>${sheetDraft.s[f.id] || 0}</output><button data-inc aria-label="One more">+</button></div></div>`).join('')}</div>
+    <p class="tot" data-k="tot"></p></div>
+    <button class="btn" data-save-special>${r ? 'Save' : 'Add special'}</button><button class="btn ghost" data-close>Cancel</button>`);
+  sheetTotal();
+}
+function sheetTotal() { const t = $('[data-k=tot]'); if (t) t.textContent = `${stems(sheetDraft.s)} stems · $${total(sheetDraft.s)}`; }
+
+// toast with undo
+let undoFn = null, toastT;
+function toast(msg, undo) { const t = $('[data-k=toast]'); t.querySelector('span').textContent = msg; undoFn = undo; t.querySelector('button').hidden = !undo; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4200); }
+$('[data-k=toast] button').addEventListener('click', () => { if (undoFn) undoFn(); undoFn = null; $('[data-k=toast]').classList.remove('on'); });
+
+function removeRow(el, after) { el.classList.add('gone'); setTimeout(after, 380); }
+function popIn(sel) { const el = $(sel); if (!el) return; el.classList.add('new'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('new'))); }
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button,[data-close]'); if (!t) return;
+  const d = t.dataset;
+  if (d.go === 'code') { const em = $('#em'); if (!/.+@.+\..+/.test(em.value)) { em.focus(); em.style.borderColor = 'var(--red)'; return; } $('[data-k=step1]').hidden = true; $('[data-k=step2]').hidden = false; boxes[0].focus(); }
+  else if (d.go === 'in') { if (boxes.some((b) => !b.value)) { boxes.find((b) => !b.value).focus(); return; } sessionStorage.setItem('florabella.signedin', '1'); showApp(); }
+  else if ('tab' in d) { const n = d.tab; $('.seg').dataset.on = n; $$('.seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === n))); $('[data-k=p0]').hidden = n !== '0'; $('[data-k=p1]').hidden = n !== '1'; if (n === '1') drawSpecials(); }
+  else if ('stock' in d) { const row = t.closest('.row'), f = byId(row.dataset.id); f.inStock = f.inStock === false; t.setAttribute('aria-checked', String(f.inStock)); row.classList.toggle('oos', !f.inStock); row.querySelector('.st').textContent = f.inStock ? 'In stock' : 'Out of stock'; save(); }
+  else if ('del' in d) { const row = t.closest('.row'), i = fl.findIndex((f) => f.id === row.dataset.id), f = fl[i]; removeRow(row, () => { fl.splice(i, 1); save(); drawFlowers(); }); toast(`Removed ${f.name}`, () => { fl.splice(i, 0, f); save(); drawFlowers(); popIn(`.row[data-id="${CSS.escape(f.id)}"]`); }); }
+  else if (d.new === 'flower') newFlowerSheet();
+  else if (d.new === 'special') specialSheet(null);
+  else if ('photo' in d) { sheetDraft.photo = d.photo; $$('.pick button').forEach((b) => b.setAttribute('aria-pressed', String(b === t))); }
+  else if ('saveFlower' in d) { const n = $('#nf-n').value.trim(), p = Math.round(parseFloat($('#nf-p').value)); if (!n) { $('#nf-n').focus(); return; } if (!(p >= 0)) { $('#nf-p').focus(); return; } const f = { id: uid(n), name: n, price: p, photo: sheetDraft.photo, inStock: true }; fl.push(f); save(); closeSheet(); drawFlowers(); popIn(`.row[data-id="${CSS.escape(f.id)}"]`); toast(`Added ${n}`); }
+  else if ('inc' in d || 'dec' in d) { const id = t.closest('.stem').dataset.sid, v = Math.max(0, Math.min(24, (sheetDraft.s[id] || 0) + ('inc' in d ? 1 : -1))); if (v) sheetDraft.s[id] = v; else delete sheetDraft.s[id]; t.parentElement.querySelector('output').textContent = v; sheetTotal(); }
+  else if ('saveSpecial' in d) { const n = $('#ns-n').value.trim(); if (!n) { $('#ns-n').focus(); return; } if (!stems(sheetDraft.s)) { toast('Add at least one flower'); return; } const note = $('#ns-t').value.trim(); if (sheetDraft.id) { Object.assign(sp.find((r) => r.id === sheetDraft.id), { n, note, s: sheetDraft.s }); } else sp.unshift({ id: uid(n), n, note, s: sheetDraft.s, on: true }); save(); closeSheet(); drawSpecials(); toast(sheetDraft.id ? 'Special saved' : `Added ${n}`); }
+  else if ('show' in d) { const card = t.closest('.sp'), r = sp.find((x) => x.id === card.dataset.id); r.on = r.on === false; save(); drawSpecials(); }
+  else if ('editSp' in d) specialSheet(sp.find((x) => x.id === t.closest('.sp').dataset.id));
+  else if ('delSp' in d) { const card = t.closest('.sp'), i = sp.findIndex((x) => x.id === card.dataset.id), r = sp[i]; card.style.transition = 'opacity .3s,transform .4s var(--spring)'; card.style.opacity = 0; card.style.transform = 'translateX(-24px)'; setTimeout(() => { sp.splice(i, 1); save(); drawSpecials(); }, 350); toast(`Removed ${r.n}`, () => { sp.splice(i, 0, r); save(); drawSpecials(); }); }
+  else if ('reset' in d) { const pf = fl, ps = sp; fl = JSON.parse(JSON.stringify(window.FLORABELLA_FLOWERS)); sp = JSON.parse(JSON.stringify(window.FLORABELLA_SPECIALS)); save(); drawFlowers(); drawSpecials(); toast('Back to the sample list', () => { fl = pf; sp = ps; save(); drawFlowers(); drawSpecials(); }); }
+  else if ('close' in d) closeSheet();
+});
+document.addEventListener('change', (e) => {
+  const inp = e.target.closest('[data-edit]'); if (!inp) return;
+  const f = byId(inp.closest('.row').dataset.id);
+  if (inp.dataset.edit === 'name') { const v = inp.value.trim(); if (v) f.name = v.slice(0, 40); else inp.value = f.name; }
+  else { const v = Math.round(parseFloat(inp.value)); if (v >= 0 && v < 1000) f.price = v; inp.value = f.price; }
+  save();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur(); if (e.key === 'Escape' && !$('[data-k=ui]').hidden) closeSheet(); });
+})();
+</script>
+</body>
+</html>
