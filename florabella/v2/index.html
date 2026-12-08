@@ -445,7 +445,7 @@ const SPECIALS = (() => { try { const s = JSON.parse(localStorage.getItem('flora
 const READY = SPECIALS.filter((r) => r && r.id && r.n && r.on !== false && r.s && Object.keys(r.s).length && Object.keys(r.s).every(OK))
   .map((r) => ({ id: String(r.id), n: String(r.n).slice(0, 40), note: String(r.note || '').slice(0, 60), s: Object.fromEntries(Object.entries(r.s).map(([k, v]) => [k, Math.max(1, Math.min(24, Math.round(+v || 1)))])) }));
 const KIND = { rose: 1, tulip: 2, sunflower: 0, daisy: 1, lily: 1, lilyw: 1, hydrangea: 0, carnation: 2, eucalyptus: 3, babys: 4 };
-const SZ = { rose: .74, tulip: .72, sunflower: .9, daisy: .8, lily: .9, lilyw: .9, hydrangea: .9, carnation: .74, eucalyptus: 1.05, babys: 1.05 };
+const SZ = { rose: .86, tulip: .82, sunflower: 1, daisy: .9, lily: 1, lilyw: 1, hydrangea: 1.02, carnation: .84, eucalyptus: 1.1, babys: 1.1 };
 const FILL = { eucalyptus: 1, babys: 1 };
 const LEAFY = {};
 const EXTRAS = [['card', 'A card', 3], ['candy', 'Chocolates', 8], ['water', 'Sparkling water', 4], ['bear', 'Teddy bear', 15]];
