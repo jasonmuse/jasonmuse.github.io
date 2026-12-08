@@ -307,7 +307,9 @@ a{color:inherit}
 </div>
 
 <script src="flowers.js"></script>
+<script src="config.js"></script>
 <script>
+window.FLORABELLA_START = () => {
 // Drawn flowers for Florabella: each is a symbol around (0,0) in a -50..50 box, coloured by CSS variables
 // (--c1 main, --c2 shade, --c3 light, --cc centre, --cd centre dark, --cs seeds/spots, --stem).
 (function () {
@@ -436,12 +438,12 @@ $('[data-k=defs]').innerHTML = FLORA.defs();
 // Florabella's flower list. The starting list is flowers.js; Dr Phil changes it on the Your flowers page (admin.html),
 // which saves on his phone for this mockup. On the real site this comes from his Square items (Sold out there = Out of stock here).
 const PHOTO = { rose_red: 'rose', rose_pink: 'rose', rose_white: 'rose', rose_yellow: 'rose', tulip_red: 'tulip', tulip_pink: 'tulip', tulip_purple: 'tulip', sunflower: 'sunflower', daisy_orange: 'daisy', daisy_coral: 'daisy', lily_pink: 'lily', lily_white: 'lilyw', hydrangea: 'hydrangea', carnation: 'carnation', eucalyptus: 'eucalyptus', babys: 'babys' };
-const LIST = (() => { try { const s = JSON.parse(localStorage.getItem('florabella.flowers')); if (Array.isArray(s) && s.length) return s; } catch (e) {} return window.FLORABELLA_FLOWERS || []; })();
+const LIST = (() => { try { if (window.FLORABELLA_LIVE) throw 0; const s = JSON.parse(localStorage.getItem('florabella.flowers')); if (Array.isArray(s) && s.length) return s; } catch (e) {} return window.FLORABELLA_FLOWERS || []; })();
 const FL = LIST.filter((f) => f && f.id && f.name && PHOTO[f.photo]);
 const BY = Object.fromEntries(FL.map((f) => [f.id, { id: f.id, name: String(f.name).slice(0, 40), p: Math.max(0, Math.round(+f.price || 0)), photo: f.photo, sym: PHOTO[f.photo], out: f.inStock === false }]));
 const ORDER = FL.map((f) => f.id);
 const OK = (id) => BY[id] && !BY[id].out;
-const SPECIALS = (() => { try { const s = JSON.parse(localStorage.getItem('florabella.specials')); if (Array.isArray(s)) return s; } catch (e) {} return window.FLORABELLA_SPECIALS || []; })();
+const SPECIALS = (() => { try { if (window.FLORABELLA_LIVE) throw 0; const s = JSON.parse(localStorage.getItem('florabella.specials')); if (Array.isArray(s)) return s; } catch (e) {} return window.FLORABELLA_SPECIALS || []; })();
 const READY = SPECIALS.filter((r) => r && r.id && r.n && r.on !== false && r.s && Object.keys(r.s).length && Object.keys(r.s).every(OK))
   .map((r) => ({ id: String(r.id), n: String(r.n).slice(0, 40), note: String(r.note || '').slice(0, 60), s: Object.fromEntries(Object.entries(r.s).map(([k, v]) => [k, Math.max(1, Math.min(24, Math.round(+v || 1)))])) }));
 const KIND = { rose: 1, tulip: 2, sunflower: 0, daisy: 1, lily: 1, lilyw: 1, hydrangea: 0, carnation: 2, eucalyptus: 3, babys: 4 };
@@ -651,7 +653,9 @@ const vb = $('[data-k=vasebox]');
 addEventListener('scroll', () => vb.classList.toggle('stuck', scrollY > 30), { passive: true });
 update('intro');
 })();
+};
 </script>
+<script src="live.js"></script>
 
 </body>
 </html>
