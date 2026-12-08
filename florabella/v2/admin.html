@@ -216,6 +216,8 @@ $('[data-k=toast] button').addEventListener('click', () => { if (undoFn) undoFn(
 function removeRow(el, after) { el.classList.add('gone'); setTimeout(after, 380); }
 function popIn(sel) { const el = $(sel); if (!el) return; el.classList.add('new'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('new'))); }
 
+if (sessionStorage.getItem('florabella.wasReset')) { sessionStorage.removeItem('florabella.wasReset'); const u = JSON.parse(sessionStorage.getItem('florabella.undo') || 'null'); setTimeout(() => toast('Back to the sample list', u && (() => { fl = u.fl; sp = u.sp; save(); drawFlowers(); drawSpecials(); })), 300); }
+
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button,[data-close]'); if (!t) return;
   const d = t.dataset;
@@ -233,7 +235,7 @@ document.addEventListener('click', (e) => {
   else if ('show' in d) { const card = t.closest('.sp'), r = sp.find((x) => x.id === card.dataset.id); r.on = r.on === false; save(); drawSpecials(); }
   else if ('editSp' in d) specialSheet(sp.find((x) => x.id === t.closest('.sp').dataset.id));
   else if ('delSp' in d) { const card = t.closest('.sp'), i = sp.findIndex((x) => x.id === card.dataset.id), r = sp[i]; card.style.transition = 'opacity .3s,transform .4s var(--spring)'; card.style.opacity = 0; card.style.transform = 'translateX(-24px)'; setTimeout(() => { sp.splice(i, 1); save(); drawSpecials(); }, 350); toast(`Removed ${r.n}`, () => { sp.splice(i, 0, r); save(); drawSpecials(); }); }
-  else if ('reset' in d) { const pf = fl, ps = sp; fl = JSON.parse(JSON.stringify(window.FLORABELLA_FLOWERS)); sp = JSON.parse(JSON.stringify(window.FLORABELLA_SPECIALS)); save(); drawFlowers(); drawSpecials(); toast('Back to the sample list', () => { fl = pf; sp = ps; save(); drawFlowers(); drawSpecials(); }); }
+  else if ('reset' in d) { sessionStorage.setItem('florabella.undo', JSON.stringify({ fl, sp })); localStorage.removeItem('florabella.flowers'); localStorage.removeItem('florabella.specials'); sessionStorage.setItem('florabella.wasReset', '1'); location.reload(); }
   else if ('close' in d) closeSheet();
 });
 document.addEventListener('change', (e) => {
