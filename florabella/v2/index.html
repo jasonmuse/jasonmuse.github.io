@@ -15,15 +15,15 @@
 :root{
   color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);--bounce:cubic-bezier(.34,1.56,.64,1);
   --bg:#fff8e6;--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#efe2bf;--green:#1e4d2b;--green2:#2a6339;--sun:#ffd23f;--sun2:#f2bd22;--disc:#fff0b8;
-  --on-green:#ffd23f;--stem:#4f8a3f;--leaf:#6faf56;--leaf2:#3f7a35;--glass:rgba(255,255,255,.5);--glass-line:#b7cfbf;--water:rgba(150,205,190,.38);
+  --on-green:#ffd23f;--stem:#4f8a3f;--leaf:#6faf56;--leaf2:#3f7a35;
   --display:'DM Serif Display',Georgia,serif;--ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
   --shadow:0 1px 0 var(--line),0 4px 12px -6px rgba(30,60,30,.18);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--glass:rgba(255,255,255,.12);--glass-line:#6f8f7a;--water:rgba(120,190,170,.22);
+  color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;
   --shadow:0 1px 0 rgba(0,0,0,.25),0 6px 16px -8px rgba(0,0,0,.5);
 }}
-:root[data-theme=dark]{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--glass:rgba(255,255,255,.12);--glass-line:#6f8f7a;--water:rgba(120,190,170,.22);--shadow:0 1px 0 rgba(0,0,0,.25),0 6px 16px -8px rgba(0,0,0,.5)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--shadow:0 1px 0 rgba(0,0,0,.25),0 6px 16px -8px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -247,7 +247,10 @@ a{color:inherit}
 <body>
 
 
-<svg class="defs" aria-hidden="true" focusable="false"><defs data-k="defs"></defs></svg>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="fbVg" x1="0" x2="1"><stop offset="0" stop-color="#7f9d8c" stop-opacity=".5"/><stop offset=".16" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".84" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#7f9d8c" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="fbWg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeadf" stop-opacity=".5"/><stop offset="1" stop-color="#86b8a8" stop-opacity=".6"/></linearGradient>
+  <clipPath id="fbVc"><path d="M30.5,96 C26,93 24.5,87 25.5,81 C27,72 34,68 38,63 C39.5,61 39.6,59.6 39.6,58 L60.4,58 C60.4,59.6 60.5,61 62,63 C66,68 73,72 74.5,81 C75.5,87 74,93 69.5,96 Z"/></clipPath></defs><defs data-k="defs"></defs></svg>
 <header class="hdr">
   <div class="brand"><span class="word">Florabella</span><span class="tagl">Fresh flowers · Downtown Crossing</span></div>
   <a class="visitbtn" href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Visit</a>
@@ -470,11 +473,7 @@ const DELIVERY = 10, MOUTH = 58;
 const vars = (c) => Object.entries(c).map(([k, v]) => `--${k}:${v}`).join(';');
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const art = (id) => `<img src="p/${BY[id].photo}.webp" alt="" draggable="false" decoding="async">`;
-const VASE = `<defs>
-  <linearGradient id="fbVg" x1="0" x2="1"><stop offset="0" stop-color="#7f9d8c" stop-opacity=".5"/><stop offset=".16" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".84" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#7f9d8c" stop-opacity=".55"/></linearGradient>
-  <linearGradient id="fbWg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeadf" stop-opacity=".5"/><stop offset="1" stop-color="#86b8a8" stop-opacity=".6"/></linearGradient>
-  <clipPath id="fbVc"><path d="M30.5,96 C26,93 24.5,87 25.5,81 C27,72 34,68 38,63 C39.5,61 39.6,59.6 39.6,58 L60.4,58 C60.4,59.6 60.5,61 62,63 C66,68 73,72 74.5,81 C75.5,87 74,93 69.5,96 Z"/></clipPath></defs>
-  <path d="M30.5,96 C26,93 24.5,87 25.5,81 C27,72 34,68 38,63 C39.5,61 39.6,59.6 39.6,58 L60.4,58 C60.4,59.6 60.5,61 62,63 C66,68 73,72 74.5,81 C75.5,87 74,93 69.5,96 Z" style="fill:url(#fbVg);stroke:rgba(110,140,125,.8);stroke-width:.8"/>
+const VASE = `  <path d="M30.5,96 C26,93 24.5,87 25.5,81 C27,72 34,68 38,63 C39.5,61 39.6,59.6 39.6,58 L60.4,58 C60.4,59.6 60.5,61 62,63 C66,68 73,72 74.5,81 C75.5,87 74,93 69.5,96 Z" style="fill:url(#fbVg);stroke:rgba(110,140,125,.8);stroke-width:.8"/>
   <g clip-path="url(#fbVc)"><path d="M24,81 H76 V97 H24Z" style="fill:url(#fbWg)"/><ellipse cx="50" cy="81" rx="26" ry="2" style="fill:#eef8f4;opacity:.5"/><path d="M24,91.4 H76 V97 H24Z" style="fill:#fff;opacity:.2"/><path d="M25,91.4 Q50,93.8 75,91.4" style="fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:.6"/></g>
   <ellipse cx="50" cy="58" rx="10.4" ry="1.4" style="fill:rgba(255,255,255,.3);stroke:rgba(110,140,125,.85);stroke-width:.7"/>
   <path d="M31.4,84 C30.8,77 34.4,72.4 38.6,69" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;opacity:.8"/>
