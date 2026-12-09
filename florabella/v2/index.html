@@ -280,6 +280,27 @@ a{color:inherit}
 .clr{margin-left:8px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mut);background:color-mix(in srgb,var(--ink) 7%,transparent);opacity:0;transform:scale(.85);pointer-events:none;transition:opacity .3s var(--spring),transform .35s var(--spring);vertical-align:2px}
 .clr.on{opacity:1;transform:none;pointer-events:auto}
 .tot small,dt small{font-weight:500;color:var(--mut)}
+/* v2h: the whole page sits on the linen wall (light and dark), the vase card is a studio with its table, wide screens use the room */
+html,body{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 60% 50% at 20% 0,var(--lit),transparent 70%) fixed,var(--wall);background-blend-mode:overlay,normal,normal}
+.tile,.rc{background:color-mix(in srgb,var(--card) 94%,transparent)}
+@media (min-width:860px){
+  .vasebox{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 70% 60% at 22% 10%,var(--lit),transparent 70%),linear-gradient(180deg,var(--wall),color-mix(in srgb,var(--wall) 86%,#000));background-blend-mode:overlay,normal,normal;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -22px rgba(40,30,10,.45)}
+  .vasebox .scene,.vasebox .scene:not(.mini){background:none;border-radius:0;overflow:visible}
+  .vasebox .scene::before,.vasebox .scene::after{left:-22px;right:-22px}
+  .vasebox .scene::before{bottom:-300px}
+  .vasebox .sum{padding-top:6px}
+  .vasebox .btn.sec{background:color-mix(in srgb,var(--card) 60%,transparent)}
+}
+@media (min-width:1200px){
+  .wrap{max-width:1320px}
+  .main{grid-template-columns:460px minmax(0,1fr);gap:40px;padding:0 40px}
+  .vasebox{padding:26px}
+}
+@media (min-width:1500px){
+  .wrap{max-width:1480px}
+  .main{grid-template-columns:520px minmax(0,1fr)}
+  .grid{gap:16px}
+}
 </style>
 </head>
 <body>
