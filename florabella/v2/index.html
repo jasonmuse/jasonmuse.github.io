@@ -242,12 +242,57 @@ a{color:inherit}
 .rc .scene{background:radial-gradient(ellipse 80% 70% at 50% 60%,var(--lit),transparent 75%),linear-gradient(var(--scn1),var(--scn2))}
 .rc .tag{background:#eee2b6;color:#4a3f14}
 @media (max-width:699px){.vasebox{background:radial-gradient(ellipse 48% 52% at 28% 52%,var(--lit),transparent 100%),var(--bg)}}
+/* v2g: a real studio backdrop (linen wall, window light, oak table), Vase or Wrap, the empty start */
+:root{--wall:#efe9dd;--table:#d9c3a0;--table2:#c4a87f;--tedge:rgba(255,250,238,.85);--wallshade:rgba(70,50,20,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wall:#1a231d;--table:#3b2d20;--table2:#2a2018;--tedge:rgba(255,235,200,.12);--wallshade:rgba(0,0,0,.45)}}
+:root[data-theme=dark]{--wall:#1a231d;--table:#3b2d20;--table2:#2a2018;--tedge:rgba(255,235,200,.12);--wallshade:rgba(0,0,0,.45)}
+.studio,.vasebox{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 70% 90% at 18% 8%,var(--lit),transparent 70%),linear-gradient(180deg,var(--wall),color-mix(in srgb,var(--wall) 88%,#000));background-blend-mode:overlay,normal,normal}
+.vasebox{overflow:hidden;overflow:clip}
+.scene::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:84%;bottom:-40px;background:url(p/oak.webp?v=g) 0 0/512px 96px,linear-gradient(180deg,var(--table),var(--table2));background-blend-mode:overlay,normal;box-shadow:0 -1px 0 var(--tedge),0 -14px 18px -10px var(--wallshade)}
+.scene::after{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:84%;height:2px;background:var(--tedge);opacity:.7}
+.mini::before,.mini::after{display:none}
+.sum{position:relative;z-index:1;align-self:stretch;justify-content:flex-end}
+.sum .lbl,.sum .n,.sum .t{text-shadow:0 1px 0 color-mix(in srgb,var(--wall) 70%,transparent)}
+@media (max-width:859px){.vasebox{padding-top:12px;padding-bottom:12px}.vasebox .acts{margin-top:8px;gap:6px}.vasebox .btn{height:40px}}
+.vasebox .btn.sec{background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:color-mix(in srgb,var(--ink) 16%,transparent)}
+@media (min-width:860px){.vasebox{background:var(--card);overflow:visible}.vasebox .scene{border-radius:18px;overflow:hidden}.vasebox .scene:not(.mini){background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 70% 90% at 18% 8%,var(--lit),transparent 70%),linear-gradient(180deg,var(--wall),color-mix(in srgb,var(--wall) 88%,#000));background-blend-mode:overlay,normal,normal}.scene::before,.scene::after{left:0;right:0}.sum .ms{grid-column:1/-1;max-width:260px}}
+/* vase or wrap */
+.ms{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:0 0 6px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ms button{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:center;gap:4px;height:28px;border-radius:999px;font-size:13.5px;font-weight:650;color:var(--mut);transition:color .3s}
+.ms button small{font-size:10.5px;font-weight:600;opacity:.75}
+.ms button[aria-checked=true]{color:var(--ink)}
+.ms i{position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);border-radius:999px;background:var(--card);box-shadow:0 1px 3px rgba(30,60,30,.18);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s var(--spring)}
+.vase{transform-origin:50% 96%;transition:opacity .4s var(--spring),transform .5s var(--spring)}
+.wrapb,.wrapf{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transform-origin:50% 100%;transform:translateY(5cqw) scale(.86,.7);transition:opacity .35s var(--spring),transform .55s var(--spring)}
+.wrapb{z-index:1}.wrapf{z-index:95}
+.wrapm .vase{opacity:0;transform:scale(.88)}
+.wrapm .wrapb,.wrapm .wrapf{opacity:1;transform:none}
+.wrapm .wrapf{transition-delay:.06s}
+.ground{transition:left .5s var(--spring),right .5s var(--spring)}
+.wrapm .ground{left:30%;right:30%}
+.wrapm .fw .sub{opacity:0}
+/* the empty start */
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px}
+.empty p{margin:0;animation:breathe 3.6s ease-in-out infinite}
+.empty button{font:500 12.5px/1 var(--ui);color:var(--mut);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--mut) 45%,transparent);padding:8px 6px}
+.has .empty{pointer-events:none}
+@keyframes breathe{50%{opacity:.62}}
+.clr{margin-left:8px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mut);background:color-mix(in srgb,var(--ink) 7%,transparent);opacity:0;transform:scale(.85);pointer-events:none;transition:opacity .3s var(--spring),transform .35s var(--spring);vertical-align:2px}
+.clr.on{opacity:1;transform:none;pointer-events:auto}
+.tot small,dt small{font-weight:500;color:var(--mut)}
 </style>
 </head>
 <body>
 
 
-<svg class="defs" aria-hidden="true" focusable="false"><defs>
+<svg class="defs" aria-hidden="true" focusable="false"><linearGradient id="fbKr" x1="0" x2="1"><stop offset="0" stop-color="#a9814f"/><stop offset=".3" stop-color="#cfa877"/><stop offset=".55" stop-color="#c49a66"/><stop offset="1" stop-color="#9b7444"/></linearGradient>
+<linearGradient id="fbKf" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#b88f5c"/><stop offset=".45" stop-color="#d6b07e"/><stop offset=".7" stop-color="#c9a06c"/><stop offset="1" stop-color="#a27a49"/></linearGradient>
+<linearGradient id="fbTs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ef"/><stop offset="1" stop-color="#e9e0cf"/></linearGradient>
+<linearGradient id="fbRb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d08f"/><stop offset=".45" stop-color="#c9a24e"/><stop offset=".55" stop-color="#b48c3c"/><stop offset="1" stop-color="#d9bb6e"/></linearGradient>
+<filter id="fbPaper" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 -1.4 1" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in" result="m"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m"/></feMerge></filter>
+<filter id="fbSoft" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="fbLift" x="-.2" y="-.2" width="1.4" height="1.4"><feDropShadow dx="0" dy="-1" stdDeviation="1.2" flood-color="#3a2a10" flood-opacity=".3"/></filter>
+<filter id="fbBow" x="-.3" y="-.3" width="1.6" height="1.6"><feDropShadow dx="0" dy=".6" stdDeviation=".6" flood-color="#3a2a10" flood-opacity=".35"/></filter><defs>
   <linearGradient id="fbVg" x1="0" x2="1"><stop offset="0" stop-color="#7f9d8c" stop-opacity=".5"/><stop offset=".16" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".84" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#7f9d8c" stop-opacity=".55"/></linearGradient>
   <linearGradient id="fbWg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeadf" stop-opacity=".5"/><stop offset="1" stop-color="#86b8a8" stop-opacity=".6"/></linearGradient>
   <clipPath id="fbVc"><path d="M30.5,96 C26,93 24.5,87 25.5,81 C27,72 34,68 38,63 C39.5,61 39.6,59.6 39.6,58 L60.4,58 C60.4,59.6 60.5,61 62,63 C66,68 73,72 74.5,81 C75.5,87 74,93 69.5,96 Z"/></clipPath></defs><defs data-k="defs"></defs></svg>
@@ -260,10 +305,12 @@ a{color:inherit}
     <div class="scene" data-k="scene">
       <div class="ground"></div>
       <svg class="vase" viewBox="0 0 100 100" aria-hidden="true" data-k="vase"></svg>
-      <p class="empty">Tap + on any flower<br>to start your vase</p>
+      <svg class="wrapb" viewBox="0 0 100 100" aria-hidden="true" data-k="wrapb"></svg><svg class="wrapf" viewBox="0 0 100 100" aria-hidden="true" data-k="wrapf"></svg>
+      <div class="empty"><p data-k="hint">Tap a flower<br>to fill your vase</p><button data-fav>or start with a favorite</button></div>
     </div>
     <div class="sum">
-      <div><span class="lbl">Your vase</span><br><b class="n" data-k="n">0 stems</b></div>
+      <div class="ms" role="radiogroup" aria-label="Vase or wrap"><i aria-hidden="true"></i><button role="radio" aria-checked="true" data-mode="vase">Vase<small data-k="vfee"></small></button><button role="radio" aria-checked="false" data-mode="wrap">Wrap<small data-k="wfee"></small></button></div>
+      <div><span class="lbl" data-k="lbl">Your vase</span><br><b class="n" data-k="n">0 stems</b><button class="clr" data-clear tabindex="-1" aria-hidden="true">Clear</button></div>
       <b class="t" data-k="t">$0</b>
       <div class="acts">
         <button class="btn pri" data-checkout aria-disabled="true">Checkout</button>
@@ -290,7 +337,7 @@ a{color:inherit}
         <div class="vbtns"><a class="btn yel" href="https://www.google.com/maps/search/?api=1&amp;query=Florabella%20Flowers%20Downtown%20Crossing%20Boston" target="_blank" rel="noopener">Directions</a><a class="btn ghost" href="tel:+16175550142">Call the stand</a></div>
       </div>
     </section>
-    <p class="foot">Prices are per stem. A mockup for Dr Phil Florabella: the flowers, prices and hours are samples until Florabella sends its own.</p>
+    <p class="foot">Prices are per stem. A mockup for Dr Phil Florabella: the flowers, prices, vase price and hours are samples until Florabella sends its own.</p>
     <a class="shoplink" href="admin.html">For Florabella: change your flowers</a>
     <details class="cred"><summary>Flower photos: Wikimedia Commons</summary><ul data-k="cred"></ul></details>
   </div>
@@ -324,8 +371,8 @@ a{color:inherit}
   </div>
 </div>
 
-<script src="flowers.js"></script>
-<script src="config.js"></script>
+<script src="flowers.js?v=g"></script>
+<script src="config.js?v=g"></script>
 <script>
 window.FLORABELLA_START = () => {
 // Drawn flowers for Florabella: each is a symbol around (0,0) in a -50..50 box, coloured by CSS variables
@@ -482,7 +529,10 @@ const count = (s) => Object.values(s).reduce((a, c) => a + c, 0);
 const price = (s) => Object.entries(s).reduce((a, [v, c]) => a + BY[v].p * c, 0);
 const same = (a, b) => { const ka = Object.keys(a).filter((k) => a[k]), kb = Object.keys(b).filter((k) => b[k]); return ka.length === kb.length && ka.every((k) => a[k] === b[k]); };
 
-const st = { s: Object.fromEntries(Object.entries({ rose_pink: 3, sunflower: 1, lily_white: 1, hydrangea: 1, daisy_coral: 2, eucalyptus: 2, babys: 1 }).filter(([id]) => OK(id))), x: {}, how: 'pickup' };
+const st = { s: {}, x: {}, how: 'pickup', mode: 'vase' };
+// Vase or Wrap. The vase price is a PLACEHOLDER until Dr Phil sets his (flowers.js › FLORABELLA_OPTIONS).
+const OPT = Object.assign({ vasePrice: 5, wrapPrice: 0, sample: true }, window.FLORABELLA_OPTIONS || {});
+const fee = () => (count(st.s) ? (st.mode === 'wrap' ? OPT.wrapPrice : OPT.vasePrice) : 0);
 
 // the bouquet: a dome of flowers fanned out from the vase mouth, the big ones in the middle
 const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10007) / 10007; };
@@ -581,14 +631,57 @@ function fly(fromBtn, id) {
   return 430;
 }
 
+
+// the wrap: kraft paper and cream tissue behind the stems, the front of the cone and a satin bow in front of them
+const WRAPB = `<ellipse cx="50" cy="50" rx="27" ry="19" style="fill:#3a2a10;opacity:.2;filter:url(#fbSoft)"/>
+  <g filter="url(#fbPaper)"><path d="M47,75 L15,43 Q22,31 35,24.5 Q43,30.5 53,30 L56.5,75 Z" style="fill:url(#fbKr)"/>
+  <path d="M53,75 L85,43 Q78,31 65,24.5 Q57,30.5 47,30 L43.5,75 Z" style="fill:url(#fbKf)"/></g>
+  <path d="M15,43 Q22,31 35,24.5" style="fill:none;stroke:#e6c896;stroke-width:.5;opacity:.8"/><path d="M85,43 Q78,31 65,24.5" style="fill:none;stroke:#7d5a30;stroke-width:.5;opacity:.5"/>
+  <path d="M23,46 Q26,38 31,40 Q34,32.5 40,35 Q44,29 50,32.5 Q56,29 60,35 Q66,32.5 69,40 Q74,38 77,46 L58,73 L42,73 Z" style="fill:url(#fbTs);opacity:.97"/>
+  <path d="M23,46 Q26,38 31,40 Q34,32.5 40,35 Q44,29 50,32.5 Q56,29 60,35 Q66,32.5 69,40 Q74,38 77,46" style="fill:none;stroke:#fff;stroke-width:.45;opacity:.9"/>
+  <ellipse cx="50" cy="52" rx="20" ry="13" style="fill:#5a4320;opacity:.16;filter:url(#fbSoft)"/>`;
+const WRAPF = `<g filter="url(#fbLift)"><g filter="url(#fbPaper)"><path d="M19,55 C30,60.5 40,62.4 50,62 C60,62.4 70,60.5 81,55 L57.5,97 C52.5,98.8 47.5,98.8 42.5,97 Z" style="fill:url(#fbKf)"/>
+  <path d="M19,55 C26,58.6 32,60.6 37.5,61.6 L47.6,98.2 C45.8,98 44,97.6 42.5,97 Z" style="fill:#8f6a3c;opacity:.38"/></g></g>
+  <path d="M37.5,61.6 L47.6,98.2" style="stroke:#f3dcb4;stroke-width:.45;opacity:.75"/>
+  <path d="M19,55 C30,60.5 40,62.4 50,62 C60,62.4 70,60.5 81,55" style="fill:none;stroke:#e8cda2;stroke-width:.6;opacity:.9"/>
+  <g filter="url(#fbBow)"><path d="M28.6,68.6 Q50,72.4 71.4,68.6 L70.2,72.8 Q50,76.6 29.8,72.8 Z" style="fill:url(#fbRb)"/>
+  <path d="M50,71.6 C46,77 44.5,82 43.6,86.6 L46.4,85.4 L47.6,88 C48.6,83 49.4,77.5 50,71.6 Z" style="fill:#b8903f"/>
+  <path d="M50,71.6 C54,77 55.5,82 56.4,86.6 L53.6,85.4 L52.4,88 C51.4,83 50.6,77.5 50,71.6 Z" style="fill:#c79f4b"/>
+  <path d="M50,71.6 C45,64.6 36.6,65 37.4,70.4 C38.2,75.6 45.6,74.4 50,71.6 Z" style="fill:url(#fbRb)"/>
+  <path d="M50,71.6 C55,64.6 63.4,65 62.6,70.4 C61.8,75.6 54.4,74.4 50,71.6 Z" style="fill:url(#fbRb)"/>
+  <path d="M48.6,70.6 C45,67.6 40.6,67.6 40,70" style="fill:none;stroke:#f6e6b8;stroke-width:.5;opacity:.8"/>
+  <path d="M51.4,70.6 C55,67.6 59.4,67.6 60,70" style="fill:none;stroke:#f6e6b8;stroke-width:.5;opacity:.6"/>
+  <ellipse cx="50" cy="71.6" rx="2.3" ry="2.7" style="fill:#c29a46"/><ellipse cx="49.5" cy="70.8" rx="1" ry="1.1" style="fill:#f1dc9c;opacity:.7"/></g>`;
+$('[data-k=wrapb]').innerHTML = WRAPB; $('[data-k=wrapf]').innerHTML = WRAPF;
+const feeTxt = (p) => (p ? `+${money(p)}` : 'free');
+$('[data-k=vfee]').textContent = feeTxt(OPT.vasePrice); $('[data-k=wfee]').textContent = feeTxt(OPT.wrapPrice);
+if (!READY.length) $('[data-fav]').hidden = true;
+function setMode(m) {
+  if (st.mode === m) return; st.mode = m;
+  $$('[data-mode]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
+  $('.ms').style.setProperty('--i', m === 'wrap' ? 1 : 0);
+  $('[data-k=scene]').classList.toggle('wrapm', m === 'wrap');
+  $('[data-k=lbl]').textContent = m === 'wrap' ? 'Your bouquet' : 'Your vase';
+  $('[data-k=hint]').innerHTML = m === 'wrap' ? 'Tap a flower<br>to start your bouquet' : 'Tap a flower<br>to fill your vase';
+  update(null, m === 'wrap' ? 'Wrapped in kraft paper' : 'In a glass vase');
+}
+let shownT = 0, tw = 0;
+function tweenT(el, to) {
+  cancelAnimationFrame(tw);
+  if (calm()) { shownT = to; el.textContent = money(to); return; }
+  const from = shownT, t0 = performance.now(), d = 420;
+  const step = (now) => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); shownT = Math.round(from + (to - from) * e); el.textContent = money(shownT); if (k < 1) tw = requestAnimationFrame(step); };
+  tw = requestAnimationFrame(step);
+}
 const live = $('[data-k=live]');
 let lastN = -1, lastT = -1;
 function roll(el) { if (!calm()) el.animate([{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' }); }
 function update(fresh, say) {
   paint($('[data-k=scene]'), st.s, fresh);
-  const n = count(st.s), t = price(st.s), nEl = $('[data-k=n]'), tEl = $('[data-k=t]');
-  nEl.textContent = n === 1 ? '1 stem' : `${n} stems`; tEl.textContent = money(t);
-  if (lastN >= 0 && n !== lastN) roll(nEl); if (lastT >= 0 && t !== lastT) roll(tEl); lastN = n; lastT = t;
+  const n = count(st.s), t = price(st.s) + fee(), nEl = $('[data-k=n]'), tEl = $('[data-k=t]');
+  nEl.textContent = n === 1 ? '1 stem' : `${n} stems`; if (lastT < 0) { shownT = t; tEl.textContent = money(t); } else if (t !== lastT) tweenT(tEl, t);
+  if (lastN >= 0 && n !== lastN) roll(nEl); lastN = n; lastT = t;
+  const clr = $('[data-clear]'); clr.classList.toggle('on', n > 0); clr.tabIndex = n ? 0 : -1; clr.setAttribute('aria-hidden', String(!n));
   $('[data-checkout]').setAttribute('aria-disabled', String(!n));
   for (const id of ORDER) {
     if (!OK(id)) continue;
@@ -629,17 +722,18 @@ function tab(i, focus) {
   if (i === 1) drawReady();
   if (focus) tabs[i].focus();
 }
+$('.ms').addEventListener('keydown', (e) => { if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) { e.preventDefault(); setMode(st.mode === 'vase' ? 'wrap' : 'vase'); $(`[data-mode=${st.mode}]`).focus(); } });
 $('.seg').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); tab(tabs.indexOf(document.activeElement) === 0 ? 1 : 0, true); } });
 
 // checkout
 const sheet = $('#sheet');
 function fill() {
   const n = count(st.s), t = price(st.s);
-  const ex = EXTRAS.reduce((a, [k, , p]) => a + (st.x[k] ? p : 0), 0), dl = st.how === 'delivery' ? DELIVERY : 0;
-  $('[data-k=lines]').innerHTML = n ? `<p class="grp">${n} stems in your vase</p><ul class="lines">${ORDER.filter((id) => st.s[id]).map((id) => `<li><span class="ic">${art(id)}</span><div class="nm"><b>${esc(BY[id].name)}</b><span>${money(BY[id].p)} a stem</span></div><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${esc(BY[id].name.toLowerCase())}">−</button><output>${st.s[id]}</output><button class="p" data-add="${id}" data-quiet aria-label="One more ${esc(BY[id].name.toLowerCase())}">+</button></div><span class="lt">${money(BY[id].p * st.s[id])}</span></li>`).join('')}</ul>` : '<p class="fine" style="text-align:left">Your vase is empty. Add a few flowers first.</p>';
+  const ex = EXTRAS.reduce((a, [k, , p]) => a + (st.x[k] ? p : 0), 0) + fee(), dl = st.how === 'delivery' ? DELIVERY : 0;
+  $('[data-k=lines]').innerHTML = n ? `<p class="grp">${n} stems ${st.mode === 'wrap' ? 'in your bouquet' : 'in your vase'}</p><ul class="lines">${ORDER.filter((id) => st.s[id]).map((id) => `<li><span class="ic">${art(id)}</span><div class="nm"><b>${esc(BY[id].name)}</b><span>${money(BY[id].p)} a stem</span></div><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${esc(BY[id].name.toLowerCase())}">−</button><output>${st.s[id]}</output><button class="p" data-add="${id}" data-quiet aria-label="One more ${esc(BY[id].name.toLowerCase())}">+</button></div><span class="lt">${money(BY[id].p * st.s[id])}</span></li>`).join('')}</ul>` : '<p class="fine" style="text-align:left">Your vase is empty. Add a few flowers first.</p>';
   $('[data-k=chips]').innerHTML = EXTRAS.map(([k, nm, p]) => `<button data-x="${k}" aria-pressed="${!!st.x[k]}">${st.x[k] ? '✓ ' : '+ '}${nm} <span>${money(p)}</span></button>`).join('');
   $('[data-k=addr]').hidden = st.how !== 'delivery';
-  $('[data-k=tot]').innerHTML = `<div><dt>Flowers</dt><dd>${money(t)}</dd></div>${ex ? `<div><dt>Extras</dt><dd>${money(ex)}</dd></div>` : ''}<div><dt>${st.how === 'delivery' ? 'Delivery' : 'Pickup'}</dt><dd>${dl ? money(dl) : 'Free'}</dd></div><div><dt>Total</dt><dd>${money(t + ex + dl)}</dd></div>`;
+  $('[data-k=tot]').innerHTML = `<div><dt>Flowers</dt><dd>${money(t)}</dd></div>${n ? `<div><dt>${st.mode === 'wrap' ? 'Kraft wrap' : 'Glass vase'}${OPT.sample ? ' <small>(sample price)</small>' : ''}</dt><dd>${fee() ? money(fee()) : 'Free'}</dd></div>` : ''}${ex - fee() ? `<div><dt>Extras</dt><dd>${money(ex - fee())}</dd></div>` : ''}<div><dt>${st.how === 'delivery' ? 'Delivery' : 'Pickup'}</dt><dd>${dl ? money(dl) : 'Free'}</dd></div><div><dt>Total</dt><dd>${money(t + ex + dl)}</dd></div>`;
   const pay = $('[data-pay]'); pay.textContent = `Pay ${money(t + ex + dl)}`; pay.setAttribute('aria-disabled', String(!n));
 }
 let lastFocus = null;
@@ -666,6 +760,9 @@ document.addEventListener('click', (e) => {
   if (d.add) add(d.add, d.quiet ? null : t.closest('.tile')?.querySelector('.art'));
   else if (d.sub) sub(d.sub);
   else if (d.tab) tab(+d.tab);
+  else if (d.mode) setMode(d.mode);
+  else if ('clear' in d) { const prev = { ...st.s }; if (!count(prev)) return; st.s = {}; update(null, 'Cleared'); toast(st.mode === 'wrap' ? 'Bouquet cleared' : 'Vase cleared', () => { st.s = prev; update('intro', 'Undone'); }); }
+  else if ('fav' in d) { if (READY[0]) use(READY[0].id); }
   else if (d.use) use(d.use);
   else if ('checkout' in d) open(false);
   else if ('extras' in d) open(true);
@@ -684,7 +781,7 @@ update('intro');
 })();
 };
 </script>
-<script src="live.js"></script>
+<script src="live.js?v=g"></script>
 
 </body>
 </html>

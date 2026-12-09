@@ -29,3 +29,6 @@ window.FLORABELLA_SPECIALS = [
   {"id": "bright", "n": "Just because", "note": "", "s": {"daisy_orange": 3, "daisy_coral": 3, "rose_yellow": 2, "eucalyptus": 2}, "on": true},
   {"id": "spring", "n": "Spring tulips", "note": "", "s": {"tulip_red": 4, "tulip_pink": 3, "tulip_purple": 3, "eucalyptus": 2}, "on": true}
 ];
+
+// Vase or wrap. PLACEHOLDER prices until Dr Phil sets his: what a glass vase adds, and the kraft wrap (0 = free).
+window.FLORABELLA_OPTIONS = { vasePrice: 5, wrapPrice: 0, sample: true };
