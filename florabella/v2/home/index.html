@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1e4d2b">
-<script>try{var q=new URLSearchParams(location.search);if(q.get('v')==='builder'){localStorage.setItem('fb-version','builder');location.replace('../'+location.hash)}else if(q.get('v')==='home'||q.get('v')==='stand')localStorage.setItem('fb-version',q.get('v'));var lk=localStorage.getItem('fb-version')==='stand'?'stand':'home';document.documentElement.dataset.look=lk;var t=localStorage.getItem('fb-theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#14231a')}catch(e){document.documentElement.dataset.theme='light'}document.documentElement.classList.add('js')</script>
+<script>try{var q=new URLSearchParams(location.search);if(q.get('v')==='builder'){location.replace('../?v=builder'+location.hash)}var lk=q.get('v')==='stand'?'stand':'home';document.documentElement.dataset.look=lk;var t=localStorage.getItem('fb-theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#14231a')}catch(e){document.documentElement.dataset.theme='light'}document.documentElement.classList.add('js')</script>
 <title>Florabella · Fresh flowers in Downtown Crossing</title>
 <link rel="icon" href="../mark.svg?v=m" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -404,6 +404,6 @@ btn.addEventListener('click', () => {
 });
 show();
 })();</script>
-<script src="../switch.js?v=l"></script>
+<script src="../switch.js?v=m"></script>
 </body>
 </html>
