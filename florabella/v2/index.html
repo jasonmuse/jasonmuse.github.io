@@ -6,11 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1e4d2b">
 <script>try{var t=localStorage.getItem('fb-theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#14231a')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{var q=new URLSearchParams(location.search),v=q.get('v');if(v==='home'||v==='builder')localStorage.setItem('fb-version',v);if(v!=='builder'&&!q.has('from')&&!q.has('special')&&localStorage.getItem('fb-version')==='home')location.replace('home/'+location.hash)}catch(e){}</script>
 <title>Florabella Vase Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
 <style>
+@view-transition{navigation:auto}
 /* Florabella vase builder, look A "Market stand" (Moo's pick, Dec 7): the stand's green sign and yellow umbrellas.
    Every drawn flower on one screen with − n +, the vase pinned on top, ready-made bouquets, and the stand's details. */
 :root{
@@ -890,7 +892,7 @@ sheet.addEventListener('change', (e) => { if (e.target.name === 'how') { st.how 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
 const vb = $('[data-k=vasebox]');
 addEventListener('scroll', () => vb.classList.toggle('stuck', scrollY > 30), { passive: true });
-{ const first = READY.find((r) => r.id === 'sunny') || READY[0]; if (first) st.s = { ...first.s }; }
+{ let want = 'sunny'; try { want = new URLSearchParams(location.search).get('special') || want; } catch (e) {} const first = READY.find((r) => r.id === want) || READY.find((r) => r.id === 'sunny') || READY[0]; if (first) st.s = { ...first.s }; }
 drawReady();
 update('intro');
 })();
@@ -911,6 +913,7 @@ update('intro');
   show();
 })();</script>
 <script src="live.js?v=i"></script>
+<script src="switch.js?v=k"></script>
 
 </body>
 </html>
