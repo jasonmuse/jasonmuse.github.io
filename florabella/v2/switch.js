@@ -1,6 +1,6 @@
 // Florabella v2: the A · B · C switch, so Dr Phil can see every version (Moo, Dec 10).
 // A Builder (the vase builder, /v2/), B Sleek (the homepage, /v2/home/), C Stand (the homepage in the stand's look).
-// Both pages load this file. The pick is remembered (fb-version); /v2/ opens the homepage when B or C was the last pick.
+// Both pages load this file. The pick is remembered (fb-version); /v2/ opens the Sleek homepage by default (Moo, Dec 10: "sleek is certainly the move for home") unless Builder was the last pick.
 // Links: /florabella/v2/?v=builder · /florabella/v2/?v=home · /florabella/v2/?v=stand
 (() => {
   const root = document.documentElement, onHome = root.dataset.fbv === 'home';
