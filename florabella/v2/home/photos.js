@@ -1,28 +1,29 @@
 // Florabella homepage: the photos and the stand's details. THE ONE FILE TO CHANGE.
-// To use Dr Phil's own (or professional) photos: drop them in home/img/ and change the file names below.
-// Stand-ins for now: Wikimedia Commons photos of Downtown Crossing (credited on the page), never Google Maps photos
-// (those belong to whoever uploaded them).
+// To use new photos (Dr Phil's own or professional ones): drop them in home/img/ and change the file names below.
+// Now: the photo Florabella Boston posted of its own stand on its Google Maps listing (Jun 2026), and crops of it
+// (Moo, Dec 10: "There's pics on their posted by florabella Boston use those"). Never customer uploads.
 window.FLORABELLA_HOME = {
-  // the big blurred photo behind the name: light mode, dark mode (use the same file twice if there's one)
+  // the big photo behind the name: light mode, dark mode (the same file twice is fine)
   hero: {
-    light: { src: 'img/street-day.webp', alt: 'Washington Street in Downtown Crossing on a sunny morning' },
-    dark: { src: 'img/street-snow.webp', alt: 'Downtown Crossing at night in the snow, with street carts and umbrellas' }
+    light: { src: 'img/stand.webp', alt: 'The Florabella stand on Washington Street: yellow striped awning, sunflower sign, buckets of flowers' },
+    dark: { src: 'img/stand.webp', alt: 'The Florabella stand on Washington Street' }
   },
-  // "Around the stand" strip: real photos of the stand and its flowers go here (any number)
+  // "Around the stand" strip: any number of photos
   gallery: [
-    { src: 'img/street-snow.webp', caption: 'Downtown Crossing in December' },
-    { src: 'img/street-day.webp', caption: 'Washington Street, a block from the stand' }
+    { src: 'img/stand.webp', caption: 'The stand on Washington Street' },
+    { src: 'img/stand-flowers.webp', caption: 'Sunflowers, succulents and plants by the pot' },
+    { src: 'img/stand-counter.webp', caption: 'Crafted by nature, curated by us' }
   ],
-  sample: true, // true shows "stand-in photos" under the strip; set false once they're Florabella's own
+  sample: false, // true shows "stand-in photos" under the strip
   credits: [
-    { what: 'Sunny street', who: 'Ethan Long', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:MBTA_Silver_Line_Bus_-1007_on_Washington_Street,_Downtown_Crossing_(53827935862).jpg' },
-    { what: 'Snowy night', who: 'Rhavasy', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Downtown_Crossing_Boston_Massachusetts_in_Winter_Snow.jpg' }
+    { what: 'Stand photos', who: 'Florabella Boston', license: 'posted by the shop on Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Florabella%20boston%20445%20Washington%20St%20Boston' }
   ],
-  // the stand (samples until Florabella sends its own; the builder's Visit card uses the same ones)
-  where: 'Downtown Crossing, Boston',
-  hours: 'Every day, 9 to 7 (sample)',
+  // the stand, from its Google Maps listing (Dec 10). Hours: only Thursday (10 to 7) was read; Dr Phil confirms the week.
+  where: '445 Washington St, Downtown Crossing',
+  hours: 'Every day, 10 to 7',
   pickup: 'Free, ready in about 20 minutes',
   delivery: '$10, close to the stand (sample)',
-  phone: '+16175550142', // sample number; '' hides the Call button
-  maps: 'Florabella Flowers Downtown Crossing Boston'
+  phone: '+16178886488', // '' hides the Call button
+  maps: 'Florabella boston, 445 Washington St, Boston, MA 02108',
+  slogan: 'Crafted by nature, curated by us'
 };
