@@ -71,14 +71,15 @@ h2{margin:6px 0 0;font:400 clamp(28px,7.4vw,40px)/1.08 var(--display);letter-spa
 
 /* hero: the street photo, blurred, behind the name */
 .hero{position:relative;min-height:min(92svh,860px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff8e6;isolation:isolate}
-.bg{position:absolute;inset:-40px;z-index:-2}
+.bg{position:absolute;inset:-40px -40px 0 -40px;z-index:-2}
 .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(5px) saturate(1.15);transform:scale(1.06);opacity:0;transition:opacity .6s ease}
 :root:not([data-theme=dark]) .bg .ph-l,:root[data-theme=dark] .bg .ph-d{opacity:1}
 .bg{animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.5%,-1%,0)}}
-.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--veil1) 0%,var(--veil2) 42%,var(--veil1) 88%,color-mix(in srgb,var(--wall) 100%,transparent) 100%)}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--veil1) 0%,var(--veil2) 40%,var(--veil1) 80%)}
+.bg,.veil{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.9) 68%,rgba(0,0,0,.7) 75%,rgba(0,0,0,.46) 82%,rgba(0,0,0,.24) 88%,rgba(0,0,0,.08) 93%,transparent 96%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.9) 68%,rgba(0,0,0,.7) 75%,rgba(0,0,0,.46) 82%,rgba(0,0,0,.24) 88%,rgba(0,0,0,.08) 93%,transparent 96%)}
 .veil::after{content:"";position:absolute;inset:0;background:url(../p/linen.webp?v=g) 0 0/192px 192px;mix-blend-mode:overlay;opacity:.16}
-.hc{position:relative;max-width:1080px;width:100%;margin:0 auto;padding:110px 20px 76px;text-align:center}
+.hc{position:relative;max-width:1080px;width:100%;margin:0 auto;padding:110px 20px 116px;text-align:center}
 .hero .eyebrow{color:#e3eed6}
 .word{margin:8px 0 0;white-space:nowrap;font:italic 400 clamp(52px,15.5vw,128px)/.95 var(--display);color:var(--sun);letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .lede{max-width:30ch;margin:16px auto 0;font-size:clamp(17px,4.4vw,20px);line-height:1.4;color:#fbf3df}
