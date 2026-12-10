@@ -15,6 +15,14 @@
 /* Florabella homepage, version B (Moo, Dec 10: "should there also be a sleek homepage"): a real Downtown Crossing photo, blurred,
    behind the name; who they are, specials, the builder one tap away, the stand. Same linen, green and gold as the builder (version A). */
 @view-transition{navigation:auto}
+::view-transition-old(root){animation:fbOut .4s cubic-bezier(.22,.8,.24,1) both}
+::view-transition-new(root){animation:fbIn .42s cubic-bezier(.22,.8,.24,1) both}
+@keyframes fbOut{to{opacity:0;transform:scale(.985) translateY(-10px);filter:blur(3px)}}
+@keyframes fbIn{from{opacity:0;transform:scale(1.012) translateY(12px);filter:blur(3px)}}
+::view-transition-group(fb-brand){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.8,.24,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+a.w{view-transition-name:fb-brand}
+
 :root{
   --table:#d9c3a0;--table2:#c4a87f;--tedge:rgba(255,250,238,.85);--wallshade:rgba(70,50,20,.16);--shade:rgba(45,35,15,.34);
   color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);
@@ -132,8 +140,14 @@ section{padding:56px 0 0}
 .sp .tx{padding:14px 16px 16px}
 .sp h3{margin:0;font:400 22px/1.1 var(--display)}
 .sp p{margin:4px 0 0;font-size:14px;color:var(--mut)}
-.sp .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:700;font-size:14px;color:var(--green)}
-:root[data-theme=dark] .sp .go{color:var(--sun)}
+.sp p{padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.sp .go{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:12px 16px;border-radius:14px;font-weight:700;font-size:15px;color:var(--green);background:color-mix(in srgb,var(--green) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 22%,transparent);transition:transform .22s cubic-bezier(.22,.8,.24,1),background .25s ease,box-shadow .25s ease}
+.sp .go i{font-style:normal;display:inline-block;transition:transform .3s cubic-bezier(.22,.8,.24,1)}
+.sp:hover .go,.sp:focus-visible .go{background:color-mix(in srgb,var(--green) 15%,transparent)}
+.sp:hover .go i,.sp:focus-visible .go i{transform:translateX(4px)}
+.sp:active .go{transform:scale(.97)}
+:root[data-theme=dark] .sp .go{color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sun) 28%,transparent)}
+@media (prefers-reduced-motion:reduce){.sp .go,.sp .go i{transition:none}}
 
 /* build your own */
 .build{position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;background:var(--green);color:#fff8e6}
@@ -376,7 +390,7 @@ const draw = () => {
   const rail = $('[data-k=rail]');
   rail.innerHTML = list.map((r, i) => {
     const stems = Object.entries(r.s), n = stems.reduce((a, [, v]) => a + v, 0), p = stems.reduce((a, [k, v]) => a + v * BY[k].p, 0), nm = esc(String(r.n).slice(0, 40)), wr = r.mode === 'wrap';
-    return `<a class="card sp" href="../?from=home&amp;special=${encodeURIComponent(r.id)}"><div class="pic"><div class="scene" data-sc="${i}" role="img" aria-label="${nm}, ${wr ? 'wrapped in kraft paper' : 'in a glass vase'}"></div>${r.note ? `<span class="tag">${esc(String(r.note).slice(0, 40))}</span>` : ''}</div><div class="tx"><h3>${nm}</h3><p>${n} stems · $${p}</p><span class="go">${wr ? 'Get it wrapped' : 'Put it in my vase'} →</span></div></a>`;
+    return `<a class="card sp" href="../?from=home&amp;special=${encodeURIComponent(r.id)}"><div class="pic"><div class="scene" data-sc="${i}" role="img" aria-label="${nm}, ${wr ? 'wrapped in kraft paper' : 'in a glass vase'}"></div>${r.note ? `<span class="tag">${esc(String(r.note).slice(0, 40))}</span>` : ''}</div><div class="tx"><h3>${nm}</h3><p>${n} stems · $${p}</p><span class="go">${wr ? 'Get it wrapped' : 'Put it in my vase'} <i aria-hidden="true">→</i></span></div></a>`;
   }).join('');
   list.forEach((r, i) => FBVase.mini(rail.querySelector(`[data-sc="${i}"]`), r.s, r.mode, R));
 };

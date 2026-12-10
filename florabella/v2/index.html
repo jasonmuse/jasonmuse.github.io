@@ -14,6 +14,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
 <style>
 @view-transition{navigation:auto}
+::view-transition-old(root){animation:fbOut .4s cubic-bezier(.22,.8,.24,1) both}
+::view-transition-new(root){animation:fbIn .42s cubic-bezier(.22,.8,.24,1) both}
+@keyframes fbOut{to{opacity:0;transform:scale(.985) translateY(-10px);filter:blur(3px)}}
+@keyframes fbIn{from{opacity:0;transform:scale(1.012) translateY(12px);filter:blur(3px)}}
+::view-transition-group(fb-brand){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.8,.24,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+a.word[data-home]{view-transition-name:fb-brand}
+
 /* Florabella vase builder, look A "Market stand" (Moo's pick, Dec 7): the stand's green sign and yellow umbrellas.
    Every drawn flower on one screen with − n +, the vase pinned on top, ready-made bouquets, and the stand's details. */
 :root{
@@ -320,7 +328,6 @@ html,body{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellip
 :root[data-theme=dark] .tg .su{opacity:0;transform:rotate(70deg) scale(.55)}
 :root[data-theme=dark] .tg .mo{opacity:1;transform:none}
 body:has(.toast.show) .tg,body:has(#sheet:not([hidden])) .tg{opacity:0;pointer-events:none}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:ease}
 .tt,.tt *{transition:background-color .32s ease,color .32s ease,border-color .32s ease,box-shadow .32s ease,fill .32s ease,stroke .32s ease!important}
 @media (prefers-reduced-motion:reduce){.tg,.tg svg{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* v2m: a way home (‹ and the title), the "Leave your vase?" check, the new flower mark */
