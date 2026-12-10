@@ -68,15 +68,15 @@ h2{margin:6px 0 0;font:400 clamp(28px,7.4vw,40px)/1.08 var(--display);letter-spa
 :root:not([data-theme=dark]) .bg .ph-l,:root[data-theme=dark] .bg .ph-d{opacity:1}
 .bg{animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.5%,-1%,0)}}
-.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--veil1) 0%,var(--veil2) 42%,var(--veil1) 78%,color-mix(in srgb,var(--wall) 100%,transparent) 100%)}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--veil1) 0%,var(--veil2) 42%,var(--veil1) 88%,color-mix(in srgb,var(--wall) 100%,transparent) 100%)}
 .veil::after{content:"";position:absolute;inset:0;background:url(../p/linen.webp?v=g) 0 0/192px 192px;mix-blend-mode:overlay;opacity:.16}
-.hc{position:relative;max-width:1080px;width:100%;margin:0 auto;padding:110px 20px 34px;text-align:center}
+.hc{position:relative;max-width:1080px;width:100%;margin:0 auto;padding:110px 20px 76px;text-align:center}
 .hero .eyebrow{color:#e3eed6}
 .word{margin:8px 0 0;white-space:nowrap;font:italic 400 clamp(52px,15.5vw,128px)/.95 var(--display);color:var(--sun);letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .lede{max-width:30ch;margin:16px auto 0;font-size:clamp(17px,4.4vw,20px);line-height:1.4;color:#fbf3df}
 .ctas{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:340px;margin:26px auto 0}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:20px 0 0;padding:0}
-.chips li{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.chips li{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(16,34,22,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .chips li i{width:7px;height:7px;border-radius:50%;background:#7fdc8a;box-shadow:0 0 0 3px rgba(127,220,138,.25)}
 .top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 0}
 .top .mini{font:italic 400 22px/1 var(--display);color:var(--sun);text-decoration:none;opacity:0;transition:opacity .4s}
