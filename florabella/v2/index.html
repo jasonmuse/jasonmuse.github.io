@@ -259,8 +259,8 @@ a{color:inherit}
 @media (min-width:860px){.vasebox{background:var(--card);overflow:visible}.vasebox .scene{border-radius:18px;overflow:hidden}.vasebox .scene:not(.mini){background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 70% 90% at 18% 8%,var(--lit),transparent 70%),linear-gradient(180deg,var(--wall),color-mix(in srgb,var(--wall) 88%,#000));background-blend-mode:overlay,normal,normal}.scene::before,.scene::after{left:0;right:0}.sum .ms{grid-column:1/-1;max-width:260px}}
 /* vase or wrap */
 .ms{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:0 0 6px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.ms button{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:center;gap:4px;height:28px;border-radius:999px;font-size:13.5px;font-weight:650;color:var(--mut);transition:color .3s}
-.ms button small{font-size:10.5px;font-weight:600;opacity:.75}
+.ms button{position:relative;z-index:1;display:block;height:26px;padding:0 6px;border-radius:999px;font-size:13.5px;font-weight:650;line-height:26px;text-align:center;white-space:nowrap;color:var(--mut);transition:color .3s}
+.ms button small{margin-left:4px;font-size:10.5px;font-weight:600;line-height:1;opacity:.75}
 .ms button[aria-checked=true]{color:var(--ink)}
 .ms i{position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);border-radius:999px;background:var(--card);box-shadow:0 1px 3px rgba(30,60,30,.18);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s var(--spring)}
 .vase{transform-origin:50% 96%;transition:opacity .4s var(--spring),transform .5s var(--spring)}
@@ -271,7 +271,9 @@ a{color:inherit}
 .wrapm .wrapf{transition-delay:.06s}
 .ground{transition:left .5s var(--spring),right .5s var(--spring)}
 .wrapm .ground{left:30%;right:30%}
-.wrapm .fw .sub{opacity:0}
+.stems{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stems path{fill:none;stroke-linecap:round}
+.fw .bp{position:absolute;width:0;height:0}
 /* the empty start */
 .empty{display:flex;flex-direction:column;align-items:center;gap:6px}
 .empty p{margin:0;animation:breathe 3.6s ease-in-out infinite}
@@ -333,6 +335,7 @@ body:has(.toast.show) .tg,body:has(#sheet:not([hidden])) .tg{opacity:0;pointer-e
 <filter id="fbBow" x="-.3" y="-.3" width="1.6" height="1.6"><feDropShadow dx="0" dy=".6" stdDeviation=".6" flood-color="#3a2a10" flood-opacity=".35"/></filter><defs>
   <linearGradient id="fbVg" x1="0" x2="1"><stop offset="0" stop-color="#7f9d8c" stop-opacity=".5"/><stop offset=".16" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".84" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#7f9d8c" stop-opacity=".55"/></linearGradient>
   <linearGradient id="fbWg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeadf" stop-opacity=".5"/><stop offset="1" stop-color="#86b8a8" stop-opacity=".6"/></linearGradient>
+  <clipPath id="fbAbove"><rect x="-60" y="-60" width="220" height="141"/></clipPath><clipPath id="fbBelow"><rect x="-60" y="81" width="220" height="80"/></clipPath>
   <clipPath id="fbVc"><path d="M30.5,96 C26,93 24.5,87 25.5,81 C27,72 34,68 38,63 C39.5,61 39.6,59.6 39.6,58 L60.4,58 C60.4,59.6 60.5,61 62,63 C66,68 73,72 74.5,81 C75.5,87 74,93 69.5,96 Z"/></clipPath></defs><defs data-k="defs"></defs></svg>
 <header class="hdr">
   <div class="brand"><span class="word">Florabella</span><span class="tagl">Fresh flowers · Downtown Crossing</span></div>
@@ -553,11 +556,14 @@ const KIND = { rose: 1, tulip: 2, sunflower: 0, daisy: 1, lily: 1, lilyw: 1, hyd
 const SZ = { rose: .86, tulip: .82, sunflower: 1, daisy: .9, lily: 1, lilyw: 1, hydrangea: 1.02, carnation: .84, eucalyptus: 1.1, babys: 1.1 };
 const FILL = { eucalyptus: 1, babys: 1 };
 const LEAFY = {};
+// sprigs (Moo, Dec 9: "make sure they look good in all rotations"): the photo's stalk end, in % of the picture, joins our stem, and the sprig points along it
+const BASE = { eucalyptus: [50, 97.5], babys: [50, 97.5] };
+const THICK = { sunflower: 1.45, hydrangea: 1.35, lily: 1.2, lilyw: 1.2, tulip: 1.15, rose: 1.1, daisy: 1, carnation: .95, eucalyptus: .8, babys: .62 };
 const EXTRAS = [['card', 'A card', 3], ['candy', 'Chocolates', 8], ['water', 'Sparkling water', 4], ['bear', 'Teddy bear', 15]];
 const DELIVERY = 10, MOUTH = 58;
 const vars = (c) => Object.entries(c).map(([k, v]) => `--${k}:${v}`).join(';');
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const art = (id) => `<img src="p/${BY[id].photo}.webp" alt="" draggable="false" decoding="async">`;
+const art = (id) => `<img src="p/${BY[id].photo}.webp?v=j" alt="" draggable="false" decoding="async">`;
 const VASE = `  <path d="M30.5,96 C26,93 24.5,87 25.5,81 C27,72 34,68 38,63 C39.5,61 39.6,59.6 39.6,58 L60.4,58 C60.4,59.6 60.5,61 62,63 C66,68 73,72 74.5,81 C75.5,87 74,93 69.5,96 Z" style="fill:url(#fbVg);stroke:rgba(110,140,125,.8);stroke-width:.8"/>
   <g clip-path="url(#fbVc)"><path d="M24,81 H76 V97 H24Z" style="fill:url(#fbWg)"/><ellipse cx="50" cy="81" rx="26" ry="2" style="fill:#eef8f4;opacity:.5"/><path d="M24,91.4 H76 V97 H24Z" style="fill:#fff;opacity:.2"/><path d="M25,91.4 Q50,93.8 75,91.4" style="fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:.6"/></g>
   <ellipse cx="50" cy="58" rx="10.4" ry="1.4" style="fill:rgba(255,255,255,.3);stroke:rgba(110,140,125,.85);stroke-width:.7"/>
@@ -597,11 +603,16 @@ function arrange(s) {
   }
   return out.map((h, i) => {
     const ax = (h.x - 50) * fit, ay = (MOUTH - h.y) * fit, a = Math.atan2(ax, ay) * 180 / Math.PI;
-    return { ...h, a, L: Math.hypot(ax, ay), k: h.k * fit, sd: 26 + hash(h.key + '^') * 9, r: -a * .5 + (h.j - .5) * 16, z: h.fill ? 2 + (i % 3) : 60 - Math.round(h.r * 40), leaf: LEAFY[h.sym] && h.j > .35, lr: h.j > .67 ? -38 : -142 };
+    return { ...h, a, L: Math.hypot(ax, ay), k: h.k * fit, sd: 26 + hash(h.key + '^') * 9, r: BASE[h.sym] ? (h.j - .5) * 14 : -a * .5 + (h.j - .5) * 16, z: h.fill ? 2 + (i % 3) : 60 - Math.round(h.r * 40), leaf: LEAFY[h.sym] && h.j > .35, lr: h.j > .67 ? -38 : -142 };
   });
 }
 function paint(scene, s, fresh) {
   if (!scene.querySelector('.vase').innerHTML) scene.querySelector('.vase').innerHTML = VASE;
+  if (!scene.querySelector('.stems')) {
+    const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'stems'); sv.setAttribute('viewBox', '0 0 100 100'); sv.setAttribute('aria-hidden', 'true');
+    sv.innerHTML = '<g clip-path="url(#fbAbove)"><g class="sa"></g></g><g clip-path="url(#fbBelow)"><g class="sw"></g></g>';
+    (scene.querySelector('.wrapb') || scene.querySelector('.vase')).after(sv); stemRO.observe(scene);
+  }
   const heads = arrange(s);
   const have = new Map($$('.fw:not(.gone)', scene).map((e) => [e.dataset.key, e]));
   const born = [];
@@ -609,13 +620,14 @@ function paint(scene, s, fresh) {
     let el = have.get(h.key);
     if (!el) {
       el = document.createElement('div'); el.className = 'fw grow'; el.dataset.key = h.key;
-      el.innerHTML = `<i class="sub"></i><i class="stem"></i>${h.leaf ? `<span class="lf"><svg viewBox="0 -8 28 16"><use href="#f-leaf" x="0" y="-8" width="28" height="16"/></svg></span>` : ''}<span class="hd">${art(h.id)}</span>`;
+      const [bx, by] = BASE[h.sym] || [50, 56]; el.dataset.sym = h.sym;
+      el.innerHTML = `<span class="hd">${art(h.id)}<i class="bp" style="left:${bx}%;top:${by}%"></i></span>`;
       scene.append(el); born.push(el);
     }
     have.delete(h.key);
     el.style.cssText = `--py:${MOUTH};--a:${h.a.toFixed(1)};--L:${h.L.toFixed(2)};--k:${h.k.toFixed(3)};--r:${h.r.toFixed(1)};--lr:${h.lr};--sd:${h.sd.toFixed(1)};z-index:${h.z}`;
   }
-  for (const el of have.values()) { el.classList.add('gone'); setTimeout(() => el.remove(), 480); }
+  for (const el of have.values()) { el.classList.add('gone'); setTimeout(() => { el.remove(); kick(scene, 60); }, 480); }
   scene.classList.toggle('has', heads.length > 0);
   if (born.length) {
     void scene.offsetWidth;
@@ -626,6 +638,58 @@ function paint(scene, s, fresh) {
       else go();
     });
   }
+  kick(scene, calm() ? 60 : (fresh === 'intro' ? 80 + born.length * 55 : fresh && fresh.delay ? fresh.delay : 0) + 950);
+}
+
+// stems (Moo, Dec 9): one curve per flower, from where it meets the head down through the vase neck to near the bottom,
+// dimmed and bent a touch under the water line; in the wrap they gather inside the cone and a few cut ends show below it.
+// Drawn from where each head really is on screen, so they stay joined while the heads spring into place.
+const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+const pt = (p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
+function stemPath(P, key, m) {
+  const j1 = hash(key + 'a'), j2 = hash(key + 'b'), j3 = hash(key + 'c'), s = cl((P[0] - 50) / 34, -1, 1);
+  const mix = (v, w) => [v[0] + (w[0] - v[0]) * m, v[1] + (w[1] - v[1]) * m];
+  const vN = [50 + s * 6.4 + (j1 - .5) * 3.2, 58.4], wN = [50 + s * 6 + (j1 - .5) * 3, 63];
+  const vB = [cl(50 - s * 12 + (j2 - .5) * 9, 33, 67), 92.4 + j3 * 2], wB = [cl(50 - s * 2.6 + (j1 - .5) * 6, 45.4, 54.6), j3 > .58 ? 99.2 + j2 * 2 : 95.2];
+  const vM = [vN[0] + (vB[0] - vN[0]) * .4 + s * 1.2, 73], wM = [50 + s * 2.2 + (j2 - .5) * 1.8, 74.6];
+  const q = [P, mix(vN, wN), mix(vM, wM), mix(vB, wB)];
+  let d = `M${pt(P)}`;
+  for (let i = 0; i < 3; i++) {
+    const p1 = q[i], p2 = q[i + 1], p0 = q[i - 1] || [2 * p1[0] - p2[0], 2 * p1[1] - p2[1]], p3 = q[i + 2] || [2 * p2[0] - p1[0], 2 * p2[1] - p1[1]];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    if (!i) { const bow = (j3 - .5) * 2.4; c1[0] += bow; c2[0] += bow * .6; }
+    d += `C${pt(c1)} ${pt(c2)} ${pt(p2)}`;
+  }
+  return d;
+}
+function drawStems(sc, now) {
+  const sv = sc.querySelector('.stems'); if (!sv) return;
+  const R = sc.getBoundingClientRect(); if (!R.width) return;
+  const u = 100 / R.width, mt = sc._mt;
+  if (mt) { const k = Math.min(1, (now - mt.t0) / mt.d); sc._m = mt.from + (mt.to - mt.from) * (k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2); if (k >= 1) sc._mt = null; }
+  const m = sc._m || 0;
+  let A = '', W = '';
+  for (const el of sc.querySelectorAll('.fw')) {
+    const bp = el.querySelector('.bp'); if (!bp) continue;
+    const op = +getComputedStyle(el.querySelector('.hd')).opacity; if (op < .02) continue;
+    const b = bp.getBoundingClientRect(), key = el.dataset.key, d = stemPath([(b.left - R.left) * u, (b.top - R.top) * u], key, m);
+    const w = (THICK[el.dataset.sym] || 1) * (.86 + hash(key + 'w') * .28), dash = op < .99 ? ` stroke-dasharray="${op.toFixed(3)} 2"` : '';
+    A += `<path d="${d}" pathLength="1" stroke="#43733a" stroke-width="${w.toFixed(2)}"${dash}/><path d="${d}" pathLength="1" stroke="#86b569" stroke-opacity=".45" stroke-width="${(w * .32).toFixed(2)}"${dash}/>`;
+    W += `<path d="${d}" pathLength="1" stroke="#4d7c4b" stroke-width="${w.toFixed(2)}"${dash}/>`;
+  }
+  sv.querySelector('.sa').innerHTML = A;
+  const sw = sv.querySelector('.sw'), f = 1 - m;
+  sw.setAttribute('transform', `translate(${(.35 * f).toFixed(3)} ${(.3 * f).toFixed(3)}) translate(50 81) scale(${(1 + .07 * f).toFixed(4)} 1) translate(-50 -81)`);
+  sw.setAttribute('opacity', (.8 + .2 * m).toFixed(3)); sw.innerHTML = W;
+}
+const stemLive = new Set(); let stemRaf = 0;
+function stemTick(now) { stemRaf = 0; for (const sc of stemLive) { drawStems(sc, now); if (now > sc._until && !sc._mt) stemLive.delete(sc); } if (stemLive.size) stemRaf = requestAnimationFrame(stemTick); }
+function kick(sc, ms) { sc._until = Math.max(sc._until || 0, performance.now() + ms); stemLive.add(sc); if (!stemRaf) stemRaf = requestAnimationFrame(stemTick); }
+const stemRO = new ResizeObserver((es) => es.forEach((e) => drawStems(e.target, performance.now())));
+// vase ⇄ wrap: the stems slide from the vase shape to the cone shape (380 ms, eased; instant with Reduce Motion)
+function blend(sc, to) {
+  if (calm()) { sc._mt = null; sc._m = to; drawStems(sc, performance.now()); return; }
+  sc._mt = { from: sc._m || 0, to, t0: performance.now(), d: 380 }; kick(sc, 420);
 }
 
 // tiles and ready bouquets
@@ -644,10 +708,9 @@ const CRED = {
   lily_pink: ['Subhrajyoti07', 'CC BY-SA 4.0', 'File%3ALilium_%27Stargazer%27_%28the_%27Stargazer_lily%27%29.jpg'], lily_white: ['UpstateNYer', 'CC BY-SA 3.0', 'File%3ALilium_longiflorum_%28Easter_Lily%29.JPG'],
   hydrangea: ['PattayaPatrol', 'CC BY-SA 4.0', 'File%3ADFC_6041_A_vibrant_blue_hydrangea_in_full_bloom_its_clustered_petals_contrasting_with_glossy_green_leaves.jpg'],
   carnation: ['James St. John', 'CC BY 2.0', 'File%3ADianthus_caryophyllus_%28I_Love_You_Garden_Pink%29_2.jpg'],
-  eucalyptus: ['Forest and Kim Starr', 'CC BY 3.0 US', 'File%3AStarr-110331-4506-Eucalyptus_cinerea-leaves-Shibuya_Farm_Kula-Maui_%2824988511871%29.jpg'],
   babys: ['Avenue', 'CC BY-SA 3.0', 'File%3AClose-up_of_baby%27s_breath_%28Gypsophila_paniculata%29_flowers.jpg'],
 };
-$('[data-k=cred]').innerHTML = [...new Set(ORDER.map((id) => BY[id].photo))].map((v) => `<li>${esc(BY[ORDER.find((id) => BY[id].photo === v)].name)}: ${CRED[v][0]}, ${CRED[v][1]}, <a href="https://commons.wikimedia.org/wiki/${CRED[v][2]}" target="_blank" rel="noopener">source</a> (cut out and resized)</li>`).join('');
+$('[data-k=cred]').innerHTML = [...new Set(ORDER.map((id) => BY[id].photo))].filter((v) => CRED[v]).map((v) => `<li>${esc(BY[ORDER.find((id) => BY[id].photo === v)].name)}: ${CRED[v][0]}, ${CRED[v][1]}, <a href="https://commons.wikimedia.org/wiki/${CRED[v][2]}" target="_blank" rel="noopener">source</a> (cut out and resized)</li>`).join('');
 $('[data-k=nospec]').hidden = READY.length > 0;
 let readyDrawn = false;
 function drawReady() { if (readyDrawn) return; readyDrawn = true; READY.forEach((r) => paint($(`[data-r="${r.id}"]`), r.s, null)); paint($('[data-cs]'), {}, null); }
@@ -701,7 +764,7 @@ function setMode(m) {
   if (st.mode === m) return; st.mode = m;
   $$('[data-mode]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
   $('.ms').style.setProperty('--i', m === 'wrap' ? 1 : 0);
-  $('[data-k=scene]').classList.toggle('wrapm', m === 'wrap');
+  $('[data-k=scene]').classList.toggle('wrapm', m === 'wrap'); blend($('[data-k=scene]'), m === 'wrap' ? 1 : 0);
   $('[data-k=lbl]').textContent = m === 'wrap' ? 'Your bouquet' : 'Your vase';
   $('[data-k=hint]').innerHTML = m === 'wrap' ? 'Tap a flower<br>to start your bouquet' : 'Tap a flower<br>to fill your vase';
   update(null, m === 'wrap' ? 'Wrapped in kraft paper' : 'In a glass vase');
