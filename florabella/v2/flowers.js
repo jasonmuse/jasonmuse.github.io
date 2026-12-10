@@ -23,7 +23,7 @@ window.FLORABELLA_FLOWERS = [
 // One with a flower that's out of stock hides itself until it's back.
 window.FLORABELLA_SPECIALS = [
   {"id": "sunny", "n": "Sunny day", "note": "Our bestseller", "s": {"sunflower": 5, "eucalyptus": 3}, "on": true},
-  {"id": "dozen", "n": "A dozen red roses", "note": "", "s": {"rose_red": 12, "babys": 3}, "on": true},
+  {"id": "dozen", "n": "A dozen red roses", "note": "Wrapped", "s": {"rose_red": 12, "babys": 3}, "on": true, "mode": "wrap"},
   {"id": "blush", "n": "Blush", "note": "This week only", "s": {"rose_pink": 3, "rose_white": 3, "carnation": 3, "babys": 2}, "on": true},
   {"id": "garden", "n": "Garden mix", "note": "", "s": {"hydrangea": 1, "lily_pink": 2, "daisy_orange": 2, "rose_yellow": 2, "eucalyptus": 2}, "on": true},
   {"id": "bright", "n": "Just because", "note": "", "s": {"daisy_orange": 3, "daisy_coral": 3, "rose_yellow": 2, "eucalyptus": 2}, "on": true},

@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#1e4d2b">
 <script>try{var q=new URLSearchParams(location.search);if(q.get('v')==='builder'){localStorage.setItem('fb-version','builder');location.replace('../'+location.hash)}else if(q.get('v')==='home'||q.get('v')==='stand')localStorage.setItem('fb-version',q.get('v'));var lk=localStorage.getItem('fb-version')==='stand'?'stand':'home';document.documentElement.dataset.look=lk;var t=localStorage.getItem('fb-theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#14231a')}catch(e){document.documentElement.dataset.theme='light'}document.documentElement.classList.add('js')</script>
 <title>Florabella · Fresh flowers in Downtown Crossing</title>
+<link rel="icon" href="../mark.svg?v=m" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
@@ -15,6 +16,7 @@
    behind the name; who they are, specials, the builder one tap away, the stand. Same linen, green and gold as the builder (version A). */
 @view-transition{navigation:auto}
 :root{
+  --table:#d9c3a0;--table2:#c4a87f;--tedge:rgba(255,250,238,.85);--wallshade:rgba(70,50,20,.16);--shade:rgba(45,35,15,.34);
   color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);
   --wall:#efe9dd;--lit:rgba(255,255,255,.75);--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#e6dcc6;--green:#1e4d2b;--green2:#2a6339;--sun:#ffd23f;--sun2:#f2bd22;
   --display:'DM Serif Display',Georgia,serif;--ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -22,6 +24,7 @@
   --veil1:rgba(20,48,30,.5);--veil2:rgba(20,40,28,.16);
 }
 :root[data-theme=dark]{
+  --table:#3b2d20;--table2:#2a2018;--tedge:rgba(255,235,200,.12);--wallshade:rgba(0,0,0,.45);--shade:rgba(0,0,0,.55);
   color-scheme:dark;--wall:#1a231d;--lit:rgba(255,255,255,.07);--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;
   --shadow:0 1px 0 rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.6);
   --veil1:rgba(8,16,11,.55);--veil2:rgba(10,20,14,.2);
@@ -43,7 +46,17 @@ h2{margin:6px 0 0;font:400 clamp(28px,7.4vw,40px)/1.08 var(--display);letter-spa
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;transition:transform .35s var(--spring)}
 .btn:hover svg{transform:translateX(3px)}
-.btn.sun{background:var(--sun);color:#14231a;box-shadow:0 8px 22px -10px rgba(255,190,0,.75)}
+.btn.sun{background:linear-gradient(180deg,#ffe56f 0%,#ffd133 55%,#ffc61f 100%);color:#16240f;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(170,110,0,.16),0 10px 26px -10px rgba(255,184,0,.9)}
+.btn.sun:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(170,110,0,.16),0 14px 32px -10px rgba(255,184,0,1)}
+/* v2m: the main "Build your own vase" button: brighter, a soft glow, a shine that sweeps across and an arrow that nudges every few seconds; it presses down on tap */
+.btn.cta{position:relative;isolation:isolate;overflow:hidden;height:56px;padding:0 26px;font-size:17px;letter-spacing:.005em;transition:transform .18s var(--spring),box-shadow .3s}
+.btn.cta::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 48%,rgba(255,255,255,.2) 56%,transparent 70%);transform:translateX(-110%);animation:shine 4.2s cubic-bezier(.4,0,.2,1) 1.4s infinite}
+.btn.cta svg{width:20px;height:20px;animation:nudge 4.2s var(--spring) 1.4s infinite}
+.btn.cta:hover{transform:translateY(-1px)}
+.btn.cta:active{transform:scale(.95);transition-duration:.12s}
+.hero .btn.cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(170,110,0,.16),0 0 0 1px rgba(255,236,160,.55),0 12px 34px -8px rgba(255,190,0,.95),0 0 44px -6px rgba(255,214,70,.55)}
+@keyframes shine{0%,58%{transform:translateX(-110%)}78%,100%{transform:translateX(110%)}}
+@keyframes nudge{0%,62%,100%{transform:none}70%{transform:translateX(6px)}78%{transform:translateX(0)}84%{transform:translateX(3px)}90%{transform:none}}
 .btn.glass{background:rgba(255,255,255,.14);color:#fff8e6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .btn.green{background:var(--green);color:var(--sun)}
 :root[data-theme=dark] .btn.green{background:var(--sun);color:#14231a}
@@ -100,10 +113,22 @@ section{padding:56px 0 0}
 .sp{scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;overflow:hidden;transition:transform .35s var(--spring),box-shadow .35s}
 .sp:hover{transform:translateY(-3px)}
 .sp:active{transform:scale(.98)}
-.sp .pic{position:relative;aspect-ratio:5/4;background:url(../p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 80% 70% at 30% 10%,var(--lit),transparent 70%),linear-gradient(180deg,var(--wall),color-mix(in srgb,var(--wall) 86%,#000));background-blend-mode:overlay,normal,normal}
-.sp .pic img{position:absolute;left:50%;bottom:10%;width:56%;transform-origin:50% 100%;filter:drop-shadow(0 8px 10px rgba(40,30,10,.25));transition:transform .5s var(--spring)}
-.sp:hover .pic img{transform:var(--t) translateY(-4px)}
-.sp .pic .tag{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.04em;background:var(--sun);color:#14231a}
+.sp .pic{position:relative;aspect-ratio:5/4;overflow:hidden;background:url(../p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 80% 70% at 30% 10%,var(--lit),transparent 70%),linear-gradient(180deg,var(--wall),color-mix(in srgb,var(--wall) 86%,#000));background-blend-mode:overlay,normal,normal}
+/* v2m (Moo, Dec 10: "Make the specials be the whole vase / wrap it looks weird just showing the flowers"): the finished arrangement on the linen and oak, the builder's picture */
+.sp .pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:17%;background:url(../p/oak.webp?v=g) 0 0/512px 96px,linear-gradient(180deg,var(--table),var(--table2));background-blend-mode:overlay,normal;box-shadow:0 -1px 0 var(--tedge),0 -12px 16px -10px var(--wallshade)}
+.sp .scene{position:absolute;z-index:1;left:13%;bottom:3.5%;width:74%;aspect-ratio:1;container-type:inline-size;isolation:isolate;transform-origin:50% 96%;transition:transform .5s var(--spring)}
+.sp:hover .scene{transform:translateY(-2px) scale(1.025)}
+.sp .ground{position:absolute;left:12%;right:12%;bottom:-.6cqw;height:5.5cqw;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,var(--shade),transparent 70%)}
+.sp .wrapm .ground{left:30%;right:30%}
+.sp .vase,.sp .wrapb,.sp .wrapf,.sp .stems{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sp .vase{z-index:2}.sp .wrapb{z-index:1}.sp .stems{z-index:1}.sp .wrapf{z-index:95}
+.sp .wrapm .vase,.sp .scene:not(.wrapm) .wrapb,.sp .scene:not(.wrapm) .wrapf{display:none}
+.sp .stems path{fill:none;stroke-linecap:round}
+.sp .fw{position:absolute;width:0;height:0;left:50cqw;top:calc(var(--py)*1cqw);transform:rotate(calc(var(--a)*1deg));pointer-events:none}
+.sp .fw .hd{position:absolute;left:0;top:0;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw;transform:translateY(calc(var(--L)*-1cqw)) rotate(calc(var(--r)*1deg)) scale(var(--k))}
+.sp .fw .hd img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .5cqw .7cqw rgba(25,45,20,.28));-webkit-user-drag:none;user-select:none}
+.sp .fw .bp{position:absolute;width:0;height:0}
+.sp .pic .tag{position:absolute;z-index:3;left:12px;top:12px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.04em;background:var(--sun);color:#14231a}
 .sp .tx{padding:14px 16px 16px}
 .sp h3{margin:0;font:400 22px/1.1 var(--display)}
 .sp p{margin:4px 0 0;font-size:14px;color:var(--mut)}
@@ -149,13 +174,12 @@ footer summary{cursor:pointer}
 footer ul{list-style:none;margin:8px 0 0;padding:0}
 
 /* the flower mark (Moo, Dec 10: "maybe a lil flower logo next to homepage title") */
-.mark{display:inline-block;width:.58em;height:.58em;margin:0 .2em 0 0;vertical-align:.08em;color:var(--sun);overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.2))}
-.mark .pt{transform-box:fill-box;transform-origin:50% 100%}
-.js .hc .mark .pt{animation:petal .9s var(--spring) both}
-@keyframes petal{from{transform:scale(.2);opacity:0}}
-.mark .c{fill:#8a5a14}
-.bar .w .mark,.foot-mark{width:.85em;height:.85em;filter:none}
-:root:not([data-theme=dark]) .bar .w .mark{color:var(--sun2)}
+/* v2m: a better mark (Moo, Dec 10 6:11pm: "make the flower icon better next to florabella it's rly basic"): a layered sunflower with a leaf, ../mark.svg */
+.mark{display:inline-block;width:.74em;height:.74em;margin:0 .12em 0 -.04em;vertical-align:-.04em;transform-origin:55% 45%;filter:drop-shadow(0 3px 10px rgba(0,0,0,.28))}
+.js .hc .mark{animation:bloom 1s var(--spring) .15s both}
+@keyframes bloom{from{transform:scale(.3) rotate(-50deg);opacity:0}}
+.bar .w{display:inline-flex;align-items:center;gap:5px}
+.bar .w .mark{width:1.05em;height:1.05em;margin:0;filter:none}
 .slogan{margin:8px 0 0;font:italic 400 18px/1.3 var(--display);color:var(--mut)}
 
 /* look C, "the stand" (Moo, Dec 10: "a version where it looks like the florabella stand a little bit lowk"): its striped yellow awning,
@@ -224,8 +248,7 @@ html.tt *{transition:background-color .32s,color .32s,opacity .32s!important}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="fbmark" viewBox="-12 -12 24 24"><g fill="currentColor"><g transform="rotate(0)"><ellipse class="pt" cx="0" cy="-6.2" rx="2.7" ry="5.4" style="animation-delay:0ms"/></g><g transform="rotate(45)"><ellipse class="pt" cx="0" cy="-6.2" rx="2.7" ry="5.4" style="animation-delay:40ms"/></g><g transform="rotate(90)"><ellipse class="pt" cx="0" cy="-6.2" rx="2.7" ry="5.4" style="animation-delay:80ms"/></g><g transform="rotate(135)"><ellipse class="pt" cx="0" cy="-6.2" rx="2.7" ry="5.4" style="animation-delay:120ms"/></g><g transform="rotate(180)"><ellipse class="pt" cx="0" cy="-6.2" rx="2.7" ry="5.4" style="animation-delay:160ms"/></g><g transform="rotate(225)"><ellipse class="pt" cx="0" cy="-6.2" rx="2.7" ry="5.4" style="animation-delay:200ms"/></g><g transform="rotate(270)"><ellipse class="pt" cx="0" cy="-6.2" rx="2.7" ry="5.4" style="animation-delay:240ms"/></g><g transform="rotate(315)"><ellipse class="pt" cx="0" cy="-6.2" rx="2.7" ry="5.4" style="animation-delay:280ms"/></g></g><circle class="c" r="3.3"/><circle r="3.3" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".6"/></symbol></defs></svg>
-<div class="bar" data-k="bar"><div class="in"><a class="w" href="#top"><svg class="mark" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#fbmark" x="-12" y="-12" width="24" height="24"/></svg>Florabella</a><a class="btn sun" href="../?from=home">Build a vase</a></div></div>
+<div class="bar" data-k="bar"><div class="in"><a class="w" href="#top"><img class="mark" src="../mark.svg?v=m" alt="" width="48" height="48">Florabella</a><a class="btn sun" href="../?from=home">Build a vase</a></div></div>
 
 <header class="hero" id="top">
   <div class="bg" aria-hidden="true"><img class="ph-l" data-k="hl" src="img/stand.webp" alt="" fetchpriority="high"><img class="ph-d" data-k="hd" src="img/stand.webp" alt=""></div>
@@ -234,9 +257,9 @@ html.tt *{transition:background-color .32s,color .32s,opacity .32s!important}
   <div class="top"><span></span><a class="vis" href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Visit</a></div>
   <div class="hc">
     <p class="eyebrow">Fresh flowers · Downtown Crossing</p>
-    <h1 class="word"><svg class="mark" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#fbmark" x="-12" y="-12" width="24" height="24"/></svg>Florabella</h1>
+    <h1 class="word"><img class="mark" src="../mark.svg?v=m" alt="" width="48" height="48">Florabella</h1>
     <p class="lede">The flower stand under the yellow umbrellas. Build your own vase stem by stem, or grab one of ours on the way.</p>
-    <div class="ctas"><a class="btn sun" href="../?from=home">Build your own vase <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass" href="#specials">This week's specials</a></div>
+    <div class="ctas"><a class="btn sun cta" href="../?from=home">Build your own vase <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass" href="#specials">This week's specials</a></div>
     <ul class="chips"><li><i></i><span data-k="hours-chip">Open every day</span></li><li>Pickup in about 20 min</li></ul>
   </div>
 </header>
@@ -267,7 +290,7 @@ html.tt *{transition:background-color .32s,color .32s,opacity .32s!important}
         <p class="eyebrow">Your vase, your way</p>
         <h2>Build your own vase</h2>
         <p>Tap in roses, sunflowers, tulips and more, one stem at a time, and watch your vase fill up with the total right there. Vase or wrap, pickup or delivery.</p>
-        <a class="btn sun" href="../?from=home">Start building <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn sun cta" href="../?from=home">Start building <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="fan" aria-hidden="true">
         <img src="../p/eucalyptus.webp?v=j" alt="" style="transform:translateX(-95%) rotate(-24deg)">
@@ -312,7 +335,8 @@ html.tt *{transition:background-color .32s,color .32s,opacity .32s!important}
 <button class="tg" data-theme-toggle type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
 
 <script src="photos.js?v=l"></script>
-<script src="../flowers.js?v=k"></script>
+<script src="../vase.js?v=m"></script>
+<script src="../flowers.js?v=m"></script>
 <script src="../config.js"></script>
 <script>(() => {
 const $ = (s) => document.querySelector(s);
@@ -341,18 +365,20 @@ try {
   if (C.url && C.key) { const r = JSON.parse(localStorage.getItem('florabella.live')); if (r) { if (Array.isArray(r.flowers) && r.flowers.length) FLOWERS = r.flowers; if (Array.isArray(r.specials)) SPECIALS = r.specials; } }
   else { const f = JSON.parse(localStorage.getItem('florabella.flowers')), s = JSON.parse(localStorage.getItem('florabella.specials')); if (Array.isArray(f) && f.length) FLOWERS = f; if (Array.isArray(s)) SPECIALS = s; }
 } catch (e) {}
-const FAN = [[-50, 0, 0], [-88, -16, 18], [-12, 16, 18], [-104, -28, 4], [4, 28, 4]];
+const PH = FBVase.PHOTO;
 const draw = () => {
-  const BY = Object.fromEntries(FLOWERS.filter((f) => f && f.id).map((f) => [f.id, f]));
-  const ok = (id) => BY[id] && BY[id].inStock !== false;
-  const list = SPECIALS.filter((r) => r && r.id && r.n && r.on !== false && r.s && Object.keys(r.s).length && Object.keys(r.s).every(ok)).slice(0, 6);
-  $('[data-k=rail]').innerHTML = list.map((r) => {
-    const stems = Object.entries(r.s), n = stems.reduce((a, [, v]) => a + (+v || 0), 0), p = stems.reduce((a, [k, v]) => a + (+v || 0) * Math.round(+BY[k].price || 0), 0);
-    // the bouquet's main flowers in a little fan, biggest count in the middle
-    const top = stems.sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => BY[k].photo);
-    const imgs = top.map((ph, i) => { const [x, rot, b] = FAN[i]; const t = `translateX(${x}%) rotate(${rot}deg)`; return `<img src="../p/${esc(ph)}.webp?v=j" alt="" loading="lazy" style="--t:${t};transform:${t};bottom:${10 + b * .4}%;z-index:${5 - i}">`; }).reverse().join('');
-    return `<a class="card sp" href="../?from=home&amp;special=${encodeURIComponent(r.id)}"><div class="pic">${imgs}${r.note ? `<span class="tag">${esc(String(r.note).slice(0, 40))}</span>` : ''}</div><div class="tx"><h3>${esc(String(r.n).slice(0, 40))}</h3><p>${n} stems · $${p}</p><span class="go">Put it in my vase →</span></div></a>`;
+  const BY = Object.fromEntries(FLOWERS.filter((f) => f && f.id && PH[f.photo]).map((f) => [f.id, { id: f.id, name: String(f.name || '').slice(0, 40), p: Math.max(0, Math.round(+f.price || 0)), photo: f.photo, sym: PH[f.photo], out: f.inStock === false }]));
+  const ok = (id) => BY[id] && !BY[id].out;
+  const list = SPECIALS.filter((r) => r && r.id && r.n && r.on !== false && r.s && Object.keys(r.s).length && Object.keys(r.s).every(ok)).slice(0, 6)
+    .map((r) => ({ ...r, mode: r.mode === 'wrap' ? 'wrap' : 'vase', s: Object.fromEntries(Object.entries(r.s).map(([k, v]) => [k, Math.max(1, Math.min(24, Math.round(+v || 1)))])) }));
+  // the whole arrangement in its vase or wrap, drawn by vase.js, the builder's own renderer
+  const R = FBVase.make({ BY, ORDER: Object.keys(BY), art: (id) => `<img src="../p/${esc(BY[id].photo)}.webp?v=j" alt="" draggable="false" decoding="async">` });
+  const rail = $('[data-k=rail]');
+  rail.innerHTML = list.map((r, i) => {
+    const stems = Object.entries(r.s), n = stems.reduce((a, [, v]) => a + v, 0), p = stems.reduce((a, [k, v]) => a + v * BY[k].p, 0), nm = esc(String(r.n).slice(0, 40)), wr = r.mode === 'wrap';
+    return `<a class="card sp" href="../?from=home&amp;special=${encodeURIComponent(r.id)}"><div class="pic"><div class="scene" data-sc="${i}" role="img" aria-label="${nm}, ${wr ? 'wrapped in kraft paper' : 'in a glass vase'}"></div>${r.note ? `<span class="tag">${esc(String(r.note).slice(0, 40))}</span>` : ''}</div><div class="tx"><h3>${nm}</h3><p>${n} stems · $${p}</p><span class="go">${wr ? 'Get it wrapped' : 'Put it in my vase'} →</span></div></a>`;
   }).join('');
+  list.forEach((r, i) => FBVase.mini(rail.querySelector(`[data-sc="${i}"]`), r.s, r.mode, R));
 };
 draw();
 if (C.url && C.key) {
