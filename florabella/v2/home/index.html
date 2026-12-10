@@ -156,8 +156,14 @@ section{padding:56px 0 0}
 .build .eyebrow{color:#cfe0c0}
 .build p{margin:12px 0 0;color:#e6efd9;font-size:16px;max-width:38ch}
 .build .btn{margin-top:20px}
-.build .fan{position:relative;height:230px}
-.build .fan img{position:absolute;left:50%;bottom:-8px;width:44%;max-width:210px;transform-origin:50% 100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.build .fan{position:relative;z-index:1;padding:10px 22px 22px}
+.build .spx{display:block;border-radius:20px;overflow:hidden;box-shadow:0 16px 34px -16px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.build .spx:hover,.build .spx:active{transform:none}
+.build .spx .pic{aspect-ratio:4/3}
+.build .bsc{opacity:0;transform:translateY(6px) scale(.985);transition:opacity .45s ease,transform .5s var(--spring)}
+.build .bsc.on{opacity:1;transform:none}
+.build .spx .tag{transition:opacity .3s ease}
+@media (prefers-reduced-motion:reduce){.build .bsc{transition:none}}
 .build::before{content:"";position:absolute;inset:0;background:url(../p/linen.webp?v=g) 0 0/192px 192px;mix-blend-mode:overlay;opacity:.35}
 
 /* around the stand */
@@ -252,7 +258,7 @@ html.tt *{transition:background-color .32s,color .32s,opacity .32s!important}
   .about{padding:40px}
   .build{grid-template-columns:1.1fr 1fr;align-items:end}
   .build .tx{padding:44px 40px 44px}
-  .build .fan{height:320px}
+  .build .fan{padding:30px 30px 30px 0}
   .visit{grid-template-columns:1fr 1fr}
   .visit .tx{padding:40px}
   .ctas{flex-direction:row;justify-content:center;max-width:none}
@@ -310,13 +316,7 @@ html.tt *{transition:background-color .32s,color .32s,opacity .32s!important}
         <p>Tap in roses, sunflowers, tulips and more, one stem at a time, and watch your vase fill up with the total right there. Vase or wrap, pickup or delivery.</p>
         <a class="btn sun cta" href="../?from=home">Start building <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="fan" aria-hidden="true">
-        <img src="../p/eucalyptus.webp?v=j" alt="" style="transform:translateX(-95%) rotate(-24deg)">
-        <img src="../p/rose_pink.webp" alt="" style="transform:translateX(-80%) rotate(-12deg);bottom:30px">
-        <img src="../p/sunflower.webp?v=j" alt="" style="transform:translateX(-50%) rotate(2deg);bottom:56px">
-        <img src="../p/tulip_red.webp" alt="" style="transform:translateX(-20%) rotate(14deg);bottom:26px">
-        <img src="../p/rose_white.webp" alt="" style="transform:translateX(-5%) rotate(26deg);bottom:0">
-      </div>
+      <div class="fan" aria-hidden="true"><div class="sp spx"><div class="pic"><div class="scene bsc on" data-k="bvase"></div><div class="scene bsc" data-k="bwrap"></div><span class="tag" data-k="bmode">In a vase</span></div></div></div>
     </div>
   </section>
 
@@ -397,6 +397,15 @@ const draw = () => {
     return `<a class="card sp" href="../?from=home&amp;special=${encodeURIComponent(r.id)}"><div class="pic"><div class="scene" data-sc="${i}" role="img" aria-label="${nm}, ${wr ? 'wrapped in kraft paper' : 'in a glass vase'}"></div>${r.note ? `<span class="tag">${esc(String(r.note).slice(0, 40))}</span>` : ''}</div><div class="tx"><h3>${nm}</h3><p>${n} stems · $${p}</p><span class="go">${wr ? 'Get it wrapped' : 'Put it in my vase'} <i aria-hidden="true">→</i></span></div></a>`;
   }).join('');
   list.forEach((r, i) => FBVase.mini(rail.querySelector(`[data-sc="${i}"]`), r.s, r.mode, R));
+  // the Build card: one mixed arrangement, shown in a vase and then wrapped (Moo, Dec 10: "make sure It show the vase / wrap in the preview")
+  const mix = Object.fromEntries([['sunflower', 3], ['rose_pink', 3], ['tulip_red', 2], ['rose_white', 2], ['eucalyptus', 2]].filter(([k]) => ok(k)));
+  if (Object.keys(mix).length) {
+    FBVase.mini($('[data-k=bvase]'), mix, 'vase', R); FBVase.mini($('[data-k=bwrap]'), mix, 'wrap', R);
+    const bv = $('[data-k=bvase]'), bw = $('[data-k=bwrap]'), bt = $('[data-k=bmode]');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !window.__fbFlip) {
+      let w = false; window.__fbFlip = setInterval(() => { if (document.hidden) return; w = !w; bv.classList.toggle('on', !w); bw.classList.toggle('on', w); bt.style.opacity = 0; setTimeout(() => { bt.textContent = w ? 'Or wrapped' : 'In a vase'; bt.style.opacity = 1; }, 220); }, 3600);
+    }
+  }
 };
 draw();
 if (C.url && C.key) {
