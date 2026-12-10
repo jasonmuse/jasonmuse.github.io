@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1e4d2b">
+<script>try{var t=localStorage.getItem('fb-theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#14231a')}catch(e){document.documentElement.dataset.theme='light'}</script>
 <title>Florabella Vase Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
   --display:'DM Serif Display',Georgia,serif;--ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
   --shadow:0 1px 0 var(--line),0 4px 12px -6px rgba(30,60,30,.18);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+@media all{:root[data-theme=dark]{
   color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;
   --shadow:0 1px 0 rgba(0,0,0,.25),0 6px 16px -8px rgba(0,0,0,.5);
 }}
@@ -75,7 +76,7 @@ a{color:inherit}
 .btn:active{transform:scale(.96)}
 .btn.pri{background:var(--green);color:var(--on-green)}
 :root[data-theme=dark] .btn.pri{background:var(--sun);color:#14231a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--sun);color:#14231a}}
+@media all{:root[data-theme=dark] .btn.pri{background:var(--sun);color:#14231a}}
 .btn.sec{border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent)}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 
@@ -89,7 +90,7 @@ a{color:inherit}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;padding:7px 4px 5px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-align:center;transition:box-shadow .3s}
 .tile.on{box-shadow:0 0 0 2px var(--green)}
 :root[data-theme=dark] .tile.on{box-shadow:0 0 0 2px var(--sun)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile.on{box-shadow:0 0 0 2px var(--sun)}}
+@media all{:root[data-theme=dark] .tile.on{box-shadow:0 0 0 2px var(--sun)}}
 .art{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--disc)}
 .art svg{width:45px;height:45px;overflow:visible}
 .tile.pop .art svg{animation:pop .4s var(--bounce)}
@@ -103,7 +104,7 @@ a{color:inherit}
 .step .m[aria-disabled=true]{opacity:.3}
 .step .p{background:var(--green);color:var(--on-green)}
 :root[data-theme=dark] .step .p{background:var(--sun);color:#14231a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .step .p{background:var(--sun);color:#14231a}}
+@media all{:root[data-theme=dark] .step .p{background:var(--sun);color:#14231a}}
 .step output{min-width:16px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .rc{display:flex;flex-direction:column;padding:10px 10px 12px;border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
@@ -220,7 +221,7 @@ a{color:inherit}
 .fly img{width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(25,45,20,.3))}
 .lines .ic img{width:36px;height:36px}
 .cred{margin:8px 0 0;font-size:11px;color:var(--mut);text-align:center}.cred summary{cursor:pointer}.cred ul{list-style:none;margin:6px 0 0;padding:0;line-height:1.5}.cred a{color:inherit}
-@media (prefers-color-scheme:dark){.art{background:radial-gradient(circle at 50% 42%,#33503d 0,var(--disc) 72%)}}
+@media all{:root[data-theme=dark] .art{background:radial-gradient(circle at 50% 42%,#33503d 0,var(--disc) 72%)}}
 @media (min-width:700px){.art img{width:66px;height:66px}}
 .tile.out{opacity:.62;transition:opacity .35s var(--spring)}
 .tile.out .art img{filter:grayscale(1) opacity(.7)}
@@ -233,7 +234,7 @@ a{color:inherit}
 .fw.gone .sub{transform:rotate(calc(var(--a)*-.6deg)) scaleY(0);opacity:0;transition:transform .45s cubic-bezier(.5,0,.75,0),opacity .3s}
 /* v2f: studio look */
 :root{--bg:#f4f1ea;--line:#e6e1d5;--disc:#f2efe7;--lit:rgba(255,255,255,.75);--shade:rgba(45,35,15,.34);--stem:#4a7a3a;--scn1:#ece8de;--scn2:#e0dbce}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a15;--card:#1b261f;--line:#28362d;--disc:#26352b;--lit:rgba(255,255,255,.07);--shade:rgba(0,0,0,.55);--scn1:#25342a;--scn2:#19241d}}
+@media all{:root[data-theme=dark]{--bg:#121a15;--card:#1b261f;--line:#28362d;--disc:#26352b;--lit:rgba(255,255,255,.07);--shade:rgba(0,0,0,.55);--scn1:#25342a;--scn2:#19241d}}
 :root[data-theme=dark]{--bg:#121a15;--card:#1b261f;--line:#28362d;--disc:#26352b;--lit:rgba(255,255,255,.07);--shade:rgba(0,0,0,.55);--scn1:#25342a;--scn2:#19241d}
 .hdr::after{display:none}
 .hdr{box-shadow:0 10px 22px -16px rgba(0,0,0,.55)}
@@ -244,7 +245,7 @@ a{color:inherit}
 @media (max-width:699px){.vasebox{background:radial-gradient(ellipse 48% 52% at 28% 52%,var(--lit),transparent 100%),var(--bg)}}
 /* v2g: a real studio backdrop (linen wall, window light, oak table), Vase or Wrap, the empty start */
 :root{--wall:#efe9dd;--table:#d9c3a0;--table2:#c4a87f;--tedge:rgba(255,250,238,.85);--wallshade:rgba(70,50,20,.16)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wall:#1a231d;--table:#3b2d20;--table2:#2a2018;--tedge:rgba(255,235,200,.12);--wallshade:rgba(0,0,0,.45)}}
+@media all{:root[data-theme=dark]{--wall:#1a231d;--table:#3b2d20;--table2:#2a2018;--tedge:rgba(255,235,200,.12);--wallshade:rgba(0,0,0,.45)}}
 :root[data-theme=dark]{--wall:#1a231d;--table:#3b2d20;--table2:#2a2018;--tedge:rgba(255,235,200,.12);--wallshade:rgba(0,0,0,.45)}
 .studio,.vasebox{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 70% 90% at 18% 8%,var(--lit),transparent 70%),linear-gradient(180deg,var(--wall),color-mix(in srgb,var(--wall) 88%,#000));background-blend-mode:overlay,normal,normal}
 .vasebox{overflow:hidden;overflow:clip}
@@ -301,6 +302,22 @@ html,body{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellip
   .main{grid-template-columns:520px minmax(0,1fr)}
   .grid{gap:16px}
 }
+/* v2i: Custom bouquet card and the light/dark switch */
+.rc.cu .scene{overflow:hidden}
+.rc p{flex:1 0 auto}
+.tg{width:36px!important;height:36px!important}
+.loose{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.rc .tag.cut{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.tg{position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent),0 6px 16px -8px rgba(0,0,0,.35);opacity:.82;transition:opacity .3s,transform .35s var(--spring)}
+.tg:hover,.tg:focus-visible{opacity:1}.tg:active{transform:scale(.92)}
+.tg svg{grid-area:1/1;width:19px;height:19px;transition:opacity .3s,transform .55s var(--spring)}
+.tg .mo{opacity:0;transform:rotate(-70deg) scale(.55)}
+:root[data-theme=dark] .tg .su{opacity:0;transform:rotate(70deg) scale(.55)}
+:root[data-theme=dark] .tg .mo{opacity:1;transform:none}
+body:has(.toast.show) .tg,body:has(#sheet:not([hidden])) .tg{opacity:0;pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:ease}
+.tt,.tt *{transition:background-color .32s ease,color .32s ease,border-color .32s ease,box-shadow .32s ease,fill .32s ease,stroke .32s ease!important}
+@media (prefers-reduced-motion:reduce){.tg,.tg svg{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
@@ -341,9 +358,9 @@ html,body{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellip
   </section>
   <div>
     <section class="pal" aria-label="Flowers">
-      <div class="seg" role="tablist" aria-label="Shop"><i aria-hidden="true"></i><button role="tab" id="t0" aria-controls="p0" aria-selected="true" data-tab="0">Pick flowers</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" data-tab="1">Specials</button></div>
-      <div class="tp" role="tabpanel" id="p0" aria-labelledby="t0"><div class="grid" data-k="grid"></div></div>
-      <div class="tp" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="rgrid" data-k="rgrid"></div><p class="fine" data-k="nospec" hidden>No specials today. Build your own on Pick flowers.</p></div>
+      <div class="seg" role="tablist" aria-label="Shop"><i aria-hidden="true"></i><button role="tab" id="t0" aria-controls="p0" aria-selected="true" data-tab="0">Specials</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" data-tab="1">Pick flowers</button></div>
+      <div class="tp" role="tabpanel" id="p0" aria-labelledby="t0"><div class="rgrid" data-k="rgrid"></div><p class="fine" data-k="nospec" hidden>No specials today. Build your own on Pick flowers.</p></div>
+      <div class="tp" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="grid" data-k="grid"></div></div>
     </section>
     <section class="visit" id="visit" aria-labelledby="visit-h">
       <div class="vcard">
@@ -392,8 +409,8 @@ html,body{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellip
   </div>
 </div>
 
-<script src="flowers.js?v=g"></script>
-<script src="config.js?v=g"></script>
+<script src="flowers.js?v=i"></script>
+<script src="config.js?v=i"></script>
 <script>
 window.FLORABELLA_START = () => {
 // Drawn flowers for Florabella: each is a symbol around (0,0) in a -50..50 box, coloured by CSS variables
@@ -613,7 +630,10 @@ function paint(scene, s, fresh) {
 
 // tiles and ready bouquets
 $('[data-k=grid]').innerHTML = ORDER.map((id) => { const f = BY[id]; if (f.out) return `<div class="tile out" data-id="${id}"><span class="art" aria-hidden="true">${art(id)}</span><span class="nm">${esc(f.name)}</span><span class="oos">Out of stock</span></div>`; return `<div class="tile" data-id="${id}"><button class="art" data-add="${id}" aria-label="Add a ${esc(f.name.toLowerCase())}, ${money(f.p)}">${art(id)}<span class="price">${money(f.p)}</span></button><span class="nm">${esc(f.name)}</span><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${esc(f.name.toLowerCase())}" aria-disabled="true">−</button><output>0</output><button class="p" data-add="${id}" aria-label="One more ${esc(f.name.toLowerCase())}">+</button></div></div>`; }).join('');
-$('[data-k=rgrid]').innerHTML = READY.map((r) => `<article class="rc"><div class="scene mini" data-r="${r.id}"><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg></div>${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<h3>${esc(r.n)}</h3><p>${count(r.s)} stems · ${money(price(r.s))}</p><button class="btn pri" data-use="${r.id}">Put in my vase</button></article>`).join('');
+$('[data-k=rgrid]').innerHTML = READY.map((r) => `<article class="rc"><div class="scene mini" data-r="${r.id}"><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg></div>${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<h3>${esc(r.n)}</h3><p>${count(r.s)} stems · ${money(price(r.s))}</p><button class="btn pri" data-use="${r.id}">Put in my vase</button></article>`).join('') + `<article class="rc cu"><div class="scene mini" data-cs><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  <svg class="loose" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M64,97.5 C76,96 88,92 98,84" stroke="#3f7a35" stroke-width="2"/><path d="M68,99 C80,99.5 91,97.5 99,94" stroke="#5f9447" stroke-width="2"/><path d="M33,98.5 C22,97 12,93 3,86" stroke="#4f8a3f" stroke-width="2"/></g>
+  <g fill="#6faf56"><path d="M85,89.6 q2,-8 9,-7.4 q-1,7 -9,7.4z"/><path d="M13,92 q-1,-8 -8.5,-8.5 q0,7.4 8.5,8.5z"/><path d="M77,97.6 q4,-6 10,-4.4 q-3,5.6 -10,4.4z" fill="#7bba62"/></g></svg></div>
+  <span class="tag cut">Your way</span><h3>Custom bouquet</h3><p>Start from scratch · pick every stem</p><button class="btn pri" data-custom>Build my own</button></article>`;
 
 const CRED = {
   rose_red: ['Laitche', 'CC BY-SA 4.0', 'File%3ARed_rose_with_black_background.jpg'], rose_pink: ['Minja Klarić', 'CC BY-SA 4.0', 'File%3APink_rose_in_bloom_with_raindrops_Mostar%2C_Bosnia_and_Herzegovina_%282025%29-bs.jpg'],
@@ -630,7 +650,7 @@ const CRED = {
 $('[data-k=cred]').innerHTML = [...new Set(ORDER.map((id) => BY[id].photo))].map((v) => `<li>${esc(BY[ORDER.find((id) => BY[id].photo === v)].name)}: ${CRED[v][0]}, ${CRED[v][1]}, <a href="https://commons.wikimedia.org/wiki/${CRED[v][2]}" target="_blank" rel="noopener">source</a> (cut out and resized)</li>`).join('');
 $('[data-k=nospec]').hidden = READY.length > 0;
 let readyDrawn = false;
-function drawReady() { if (readyDrawn) return; readyDrawn = true; READY.forEach((r) => paint($(`[data-r="${r.id}"]`), r.s, null)); }
+function drawReady() { if (readyDrawn) return; readyDrawn = true; READY.forEach((r) => paint($(`[data-r="${r.id}"]`), r.s, null)); paint($('[data-cs]'), {}, null); }
 
 // a drawn flower drops from its tile into the vase, then grows up out of it
 function fly(fromBtn, id) {
@@ -735,12 +755,20 @@ function use(id) {
   if (innerWidth < 860) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
 }
 
+// Custom bouquet: an empty vase, then the Pick flowers tab slides in
+function startCustom() {
+  const prev = { ...st.s };
+  if (count(prev)) { st.s = {}; update(null, 'Cleared'); toast(st.mode === 'wrap' ? 'Bouquet cleared' : 'Vase cleared', () => { st.s = prev; update('intro', 'Undone'); }); }
+  tab(1);
+  if (innerWidth < 860) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+}
+
 // tabs
 const tabs = $$('[role=tab]');
 function tab(i, focus) {
   tabs.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
   $('.seg').style.setProperty('--i', i); $('#p0').hidden = i !== 0; $('#p1').hidden = i !== 1;
-  if (i === 1) drawReady();
+  if (i === 0) drawReady();
   if (focus) tabs[i].focus();
 }
 $('.ms').addEventListener('keydown', (e) => { if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) { e.preventDefault(); setMode(st.mode === 'vase' ? 'wrap' : 'vase'); $(`[data-mode=${st.mode}]`).focus(); } });
@@ -784,6 +812,7 @@ document.addEventListener('click', (e) => {
   else if (d.mode) setMode(d.mode);
   else if ('clear' in d) { const prev = { ...st.s }; if (!count(prev)) return; st.s = {}; update(null, 'Cleared'); toast(st.mode === 'wrap' ? 'Bouquet cleared' : 'Vase cleared', () => { st.s = prev; update('intro', 'Undone'); }); }
   else if ('fav' in d) { if (READY[0]) use(READY[0].id); }
+  else if ('custom' in d) startCustom();
   else if (d.use) use(d.use);
   else if ('checkout' in d) open(false);
   else if ('extras' in d) open(true);
@@ -798,11 +827,27 @@ sheet.addEventListener('change', (e) => { if (e.target.name === 'how') { st.how 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
 const vb = $('[data-k=vasebox]');
 addEventListener('scroll', () => vb.classList.toggle('stuck', scrollY > 30), { passive: true });
+{ const first = READY.find((r) => r.id === 'sunny') || READY[0]; if (first) st.s = { ...first.s }; }
+drawReady();
 update('intro');
 })();
 };
 </script>
-<script src="live.js?v=g"></script>
+<button class="tg" data-theme-toggle type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button>
+<script>(() => {
+  const root = document.documentElement, btn = document.querySelector('[data-theme-toggle]'), meta = document.querySelector('meta[name=theme-color]');
+  const show = () => { const d = root.dataset.theme === 'dark'; btn.setAttribute('aria-pressed', String(d)); btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); if (meta) meta.setAttribute('content', d ? '#14231a' : '#1e4d2b'); };
+  const set = (t) => {
+    const apply = () => { root.dataset.theme = t; show(); };
+    try { localStorage.setItem('fb-theme', t); } catch (e) {}
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) apply();
+    else if (document.startViewTransition) document.startViewTransition(apply);
+    else { root.classList.add('tt'); apply(); setTimeout(() => root.classList.remove('tt'), 380); }
+  };
+  btn.addEventListener('click', () => set(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+  show();
+})();</script>
+<script src="live.js?v=i"></script>
 
 </body>
 </html>

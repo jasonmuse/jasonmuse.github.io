@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1e4d2b">
+<script>try{var t=localStorage.getItem('fb-theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#14231a')}catch(e){document.documentElement.dataset.theme='light'}</script>
 <title>Florabella · Your shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +15,7 @@
    Mockup only: nothing leaves the phone; changes save in this browser and the vase builder on the same phone reads them. */
 :root{color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);--bg:#fff8e6;--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#efe2bf;--green:#1e4d2b;--sun:#ffd23f;--disc:#fff0b8;--red:#b3402f;
   --display:'DM Serif Display',Georgia,serif;--ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;--shadow:0 1px 0 var(--line),0 4px 12px -6px rgba(30,60,30,.18)}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--red:#ff8a75}}
+@media all{:root[data-theme=dark]{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--red:#ff8a75}}
 *{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.4 var(--ui);-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 .hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 12px;background:var(--green);color:#fff8e6}
@@ -59,7 +60,7 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 .sw[aria-checked=true]{background:var(--green)}.sw[aria-checked=true]::after{transform:translateX(20px)}
 .x{width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:22px;line-height:1}
 .add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:12px;border:2px dashed var(--line);border-radius:18px;background:none;font-weight:700;color:var(--green)}
-@media (prefers-color-scheme:dark){.add{color:var(--sun)}.ph{background:radial-gradient(circle at 50% 42%,#33503d 0,var(--disc) 72%)}}
+@media all{:root[data-theme=dark] .add{color:var(--sun)}.ph{background:radial-gradient(circle at 50% 42%,#33503d 0,var(--disc) 72%)}}
 .sp{display:block;padding:12px 12px 12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
 .sp .top{display:flex;align-items:center;gap:10px}.sp h3{flex:1;margin:0;font:400 20px/1.15 var(--display)}
 .tag{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:999px;background:var(--sun);color:#1d3a26;font-size:11px;font-weight:700}
