@@ -1,0 +1,43 @@
+# Checks on every PR and push to main: the pages are valid HTML, nothing points at a
+# missing local file, and the main pages load at iPhone width without errors.
+# The scripts live in .github/ci/ (dotfolders aren't published by GitHub Pages or the
+# Cloudflare deploy). This doesn't touch cloudflare-pages.yml.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Valid HTML
+        run: npx --yes html-validate@10.0.0 $(git ls-files '*.html' | grep -v '^google')
+
+      - name: No broken local links or files
+        run: python3 .github/ci/check-links.py
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Smoke test at iPhone width
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/ci/smoke.cjs
