@@ -321,14 +321,14 @@ html,body{background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellip
 .rc p{flex:1 0 auto}
 .tg{width:36px!important;height:36px!important}
 .loose{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
-.loose.ghost{color:#2e5a35}
-:root[data-theme=dark] .loose.ghost{color:#cfe0c0}
-.loose.ghost .gb{opacity:.17;animation:gpulse 3.2s ease-in-out infinite}
-.loose.ghost .q{transform-box:fill-box;transform-origin:50% 50%;animation:qbob 2.6s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 1.5px 2px rgba(60,40,0,.25))}
-@keyframes gpulse{50%{opacity:.27}}
-@keyframes qbob{50%{transform:translateY(-2.2px) rotate(-4deg)}}
-.rc.cu:hover .loose.ghost .q{animation-duration:1.2s}
-@media (prefers-reduced-motion:reduce){.loose.ghost .gb,.loose.ghost .q{animation:none}}
+.rc.cu .scene .fw img{filter:brightness(0) invert(.78) sepia(.3) hue-rotate(45deg) saturate(.8)}
+:root[data-theme=dark] .rc.cu .scene .fw img{filter:brightness(0) invert(.3) sepia(.35) hue-rotate(60deg) saturate(.8)}
+.rc.cu .scene .stems path{stroke:#b7bfac!important}
+:root[data-theme=dark] .rc.cu .scene .stems path{stroke:#4a5446!important}
+.rc.cu .qm{position:absolute;z-index:60;left:50%;top:30%;transform:translate(-50%,-50%);font:italic 400 clamp(52px,16vw,84px)/1 var(--display);color:#24502f;text-shadow:0 0 18px rgba(255,252,240,.9),0 0 4px rgba(255,252,240,.9);pointer-events:none;animation:qm 3.4s ease-in-out infinite}
+@keyframes qm{50%{transform:translate(-50%,calc(-50% - 3px))}}
+:root[data-theme=dark] .rc.cu .qm{color:#ffd133;text-shadow:0 0 18px rgba(10,20,14,.9)}
+@media (prefers-reduced-motion:reduce){.rc.cu .qm{animation:none}}
 .rc .tag.cut{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
 .tg{position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent),0 6px 16px -8px rgba(0,0,0,.35);opacity:.82;transition:opacity .3s,transform .35s var(--spring)}
 .tg:hover,.tg:focus-visible{opacity:1}.tg:active{transform:scale(.92)}
@@ -605,7 +605,7 @@ const R = FBVase.make({ BY, ORDER, art, calm }), { paint, kick, blend, drawStems
 // tiles and ready bouquets
 $('[data-k=grid]').innerHTML = ORDER.map((id) => { const f = BY[id]; if (f.out) return `<div class="tile out" data-id="${id}"><span class="art" aria-hidden="true">${art(id)}</span><span class="nm">${esc(f.name)}</span><span class="oos">Out of stock</span></div>`; return `<div class="tile" data-id="${id}"><button class="art" data-add="${id}" aria-label="Add a ${esc(f.name.toLowerCase())}, ${money(f.p)}">${art(id)}<span class="price">${money(f.p)}</span></button><span class="nm">${esc(f.name)}</span><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${esc(f.name.toLowerCase())}" aria-disabled="true">−</button><output>0</output><button class="p" data-add="${id}" aria-label="One more ${esc(f.name.toLowerCase())}">+</button></div></div>`; }).join('');
 $('[data-k=rgrid]').innerHTML = READY.map((r) => `<article class="rc"><div class="scene mini" data-r="${r.id}"><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg></div>${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<h3>${esc(r.n)}</h3><p>${count(r.s)} stems · ${money(price(r.s))}</p><button class="btn pri" data-use="${r.id}">Put in my vase</button></article>`).join('') + `<article class="rc cu"><div class="scene mini" data-cs><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg>
-  <svg class="loose ghost" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".42"><path d="M50,64 C48,52 42,43 36,35"/><path d="M50,64 C50,50 50,41 50,30"/><path d="M50,64 C53,52 59,43 65,36"/><path d="M50,64 C46,54 35,48 27,45"/><path d="M50,64 C55,54 66,48 73,46"/></g><g fill="currentColor" class="gb"><circle cx="36" cy="33" r="9"/><circle cx="64" cy="33" r="9"/><circle cx="27" cy="44" r="7"/><circle cx="73" cy="45" r="7"/><circle cx="43" cy="41" r="7.5"/><circle cx="57" cy="41" r="7.5"/><circle cx="50" cy="26" r="10"/><ellipse cx="31" cy="54" rx="5" ry="2.4" transform="rotate(-28 31 54)"/><ellipse cx="69" cy="55" rx="5" ry="2.4" transform="rotate(28 69 55)"/></g><g class="q"><circle cx="50" cy="31" r="9.5" fill="#ffd133"/><circle cx="50" cy="31" r="9.5" fill="none" stroke="#fff4c2" stroke-width="1"/><text x="50" y="35.4" text-anchor="middle" font-family="inherit" font-size="13" font-weight="800" fill="#14231a">?</text></g></svg></div>
+</div>
   <span class="tag cut">Your way</span><h3>Custom bouquet</h3><p>Start from scratch · pick every stem</p><button class="btn pri" data-custom>Build my own</button></article>`;
 
 const CRED = {
@@ -622,7 +622,7 @@ const CRED = {
 $('[data-k=cred]').innerHTML = [...new Set(ORDER.map((id) => BY[id].photo))].filter((v) => CRED[v]).map((v) => `<li>${esc(BY[ORDER.find((id) => BY[id].photo === v)].name)}: ${CRED[v][0]}, ${CRED[v][1]}, <a href="https://commons.wikimedia.org/wiki/${CRED[v][2]}" target="_blank" rel="noopener">source</a> (cut out and resized)</li>`).join('');
 $('[data-k=nospec]').hidden = READY.length > 0;
 let readyDrawn = false;
-function drawReady() { if (readyDrawn) return; readyDrawn = true; READY.forEach((r) => FBVase.mini($(`[data-r="${r.id}"]`), r.s, r.mode, R)); paint($('[data-cs]'), {}, null); }
+function drawReady() { if (readyDrawn) return; readyDrawn = true; READY.forEach((r) => FBVase.mini($(`[data-r="${r.id}"]`), r.s, r.mode, R)); { const mix = Object.fromEntries([['sunflower', 3], ['rose_pink', 3], ['tulip_red', 2], ['rose_white', 2], ['eucalyptus', 2]].filter(([k]) => BY[k] && !BY[k].out)); const cs = $('[data-cs]'); if (Object.keys(mix).length) FBVase.mini(cs, mix, 'vase', R); else paint(cs, {}, null); cs.insertAdjacentHTML('beforeend', '<span class="qm" aria-hidden="true">?</span>'); } }
 
 // a drawn flower drops from its tile into the vase, then grows up out of it
 function fly(fromBtn, id) {
