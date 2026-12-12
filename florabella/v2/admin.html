@@ -141,7 +141,12 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 window.__adminMain = () => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const PHOTOS = ['rose_red', 'rose_pink', 'rose_white', 'rose_yellow', 'tulip_red', 'tulip_pink', 'tulip_purple', 'sunflower', 'daisy_orange', 'daisy_coral', 'lily_pink', 'lily_white', 'hydrangea', 'carnation', 'eucalyptus', 'babys'];
+// prices are dollars kept to the cent, shown as 3 or 2.50 (never 2.5 or 3.00); "2,50" counts as 2.50
+const cents = (n) => Math.round(n * 100) / 100; // a typo stays NaN, so it is refused instead of turning into $0
+const plain = (n) => { const c = cents(+n || 0); return Number.isInteger(c) ? String(c) : c.toFixed(2); };
+const usd = (n) => '$' + plain(n);
+const num = (t) => parseFloat(String(t).replace(/[$\s]/g, '').replace(',', '.'));
+const PHOTOS =['rose_red', 'rose_pink', 'rose_white', 'rose_yellow', 'tulip_red', 'tulip_pink', 'tulip_purple', 'sunflower', 'daisy_orange', 'daisy_coral', 'lily_pink', 'lily_white', 'hydrangea', 'carnation', 'eucalyptus', 'babys'];
 const img = (p) => `<img src="p/${p}.webp" alt="" draggable="false">`;
 if (new URLSearchParams(location.search).has('start-over')) { try { sessionStorage.setItem('florabella.undo', JSON.stringify({ fl: JSON.parse(localStorage.getItem('florabella.flowers') || 'null'), sp: JSON.parse(localStorage.getItem('florabella.specials') || 'null') })); } catch (e) {} localStorage.removeItem('florabella.flowers'); localStorage.removeItem('florabella.specials'); history.replaceState(null, '', location.pathname); window.__startedOver = true; }
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); if (Array.isArray(v)) return v; } catch (e) {} return JSON.parse(JSON.stringify(d || [])); };
@@ -193,20 +198,20 @@ boxes.forEach((b, i) => {
 function flowerRow(f) {
   const on = f.inStock !== false;
   return `<div class="row${on ? '' : ' oos'}" data-id="${esc(f.id)}"><span class="ph">${img(f.photo)}</span>
-    <div class="nm"><input value="${esc(f.name)}" aria-label="Name" data-edit="name" maxlength="40"><div class="pr">$<input value="${esc(f.price)}" inputmode="decimal" aria-label="Price per stem" data-edit="price" maxlength="4">a stem<span class="st">${on ? 'In stock' : 'Out of stock'}</span></div></div>
+    <div class="nm"><input value="${esc(f.name)}" aria-label="Name" data-edit="name" maxlength="40"><div class="pr">$<input value="${esc(plain(f.price))}" inputmode="decimal" aria-label="Price per stem" data-edit="price" maxlength="6" style="width:${plain(f.price).length + .6}ch">a stem<span class="st">${on ? 'In stock' : 'Out of stock'}</span></div></div>
     <div class="ctl"><button class="sw" role="switch" aria-checked="${on}" aria-label="In stock" data-stock></button><button class="x" aria-label="Remove ${esc(f.name)}" data-del>&times;</button></div></div>`;
 }
 function drawFlowers() { $('[data-k=flowers]').innerHTML = fl.map(flowerRow).join(''); }
 
 // specials
-const total = (s) => Object.entries(s).reduce((a, [id, n]) => a + ((byId(id) || {}).price || 0) * n, 0);
+const total = (s) => cents(Object.entries(s).reduce((a, [id, n]) => a + ((byId(id) || {}).price || 0) * n, 0));
 const plural = (w, n) => n === 1 || /breath|eucalyptus|s$/.test(w) ? w : /(lil|dais)y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's';
 const stems = (s) => Object.values(s).reduce((a, n) => a + n, 0);
 function specialCard(r) {
   const missing = Object.keys(r.s).filter((id) => !byId(id) || byId(id).inStock === false);
   const what = Object.entries(r.s).map(([id, n]) => `${n} ${esc(plural((byId(id) || { name: 'removed flower' }).name.toLowerCase(), n))}`).join(', ');
   return `<div class="sp${r.on === false ? ' off' : ''}" data-id="${esc(r.id)}"><div class="top"><h3>${esc(r.n)}</h3><button class="sw" role="switch" aria-checked="${r.on !== false}" aria-label="Show in shop" data-show></button></div>
-    ${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<p>${stems(r.s)} stems · $${total(r.s)} · ${what}</p>
+    ${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<p>${stems(r.s)} stems · ${usd(total(r.s))} · ${what}</p>
     ${missing.length && r.on !== false ? `<p class="warn">Hidden for now: something in it is out of stock.</p>` : ''}
     <div class="acts"><button class="mini" data-edit-sp>Edit</button><button class="mini" data-del-sp>Remove</button></div></div>`;
 }
@@ -220,7 +225,7 @@ function newFlowerSheet() {
   sheetDraft = { kind: 'flower', photo: 'rose_red' };
   openSheet(`<h2>Add a flower</h2>
     <div class="f"><label for="nf-n">Name</label><input class="in" id="nf-n" maxlength="40" placeholder="Peach rose"></div>
-    <div class="f"><label for="nf-p">Price per stem</label><input class="in" id="nf-p" inputmode="decimal" maxlength="4" placeholder="4"></div>
+    <div class="f"><label for="nf-p">Price per stem</label><input class="in" id="nf-p" inputmode="decimal" maxlength="6" placeholder="4 or 2.50"></div>
     <div class="f"><label>Looks like</label><div class="pick">${PHOTOS.map((p) => `<button data-photo="${p}" aria-pressed="${p === 'rose_red'}" aria-label="${p.replace('_', ' ')}">${img(p)}</button>`).join('')}</div>
     <p class="hint">Selling a flower that isn't here? Text Jason a photo and he'll add it.</p></div>
     <button class="btn" data-save-flower>Add to my flowers</button><button class="btn ghost" data-close>Cancel</button>`);
@@ -231,12 +236,12 @@ function specialSheet(r) {
   openSheet(`<h2>${r ? 'Edit special' : 'New special'}</h2>
     <div class="f"><label for="ns-n">Name</label><input class="in" id="ns-n" maxlength="40" value="${r ? esc(r.n) : ''}" placeholder="Valentine’s dozen"></div>
     <div class="f"><label for="ns-t">Tag (optional)</label><input class="in" id="ns-t" maxlength="30" value="${r ? esc(r.note || '') : ''}" placeholder="This week only"></div>
-    <div class="f"><label>What’s in it</label><div class="stems">${live.map((f) => `<div class="stem" data-sid="${esc(f.id)}">${img(f.photo)}<b>${esc(f.name)} <span style="color:var(--mut);font-weight:400">$${esc(f.price)}</span></b><div class="stp"><button data-dec aria-label="One less">−</button><output>${sheetDraft.s[f.id] || 0}</output><button data-inc aria-label="One more">+</button></div></div>`).join('')}</div>
+    <div class="f"><label>What’s in it</label><div class="stems">${live.map((f) => `<div class="stem" data-sid="${esc(f.id)}">${img(f.photo)}<b>${esc(f.name)} <span style="color:var(--mut);font-weight:400">${usd(f.price)}</span></b><div class="stp"><button data-dec aria-label="One less">−</button><output>${sheetDraft.s[f.id] || 0}</output><button data-inc aria-label="One more">+</button></div></div>`).join('')}</div>
     <p class="tot" data-k="tot"></p></div>
     <button class="btn" data-save-special>${r ? 'Save' : 'Add special'}</button><button class="btn ghost" data-close>Cancel</button>`);
   sheetTotal();
 }
-function sheetTotal() { const t = $('[data-k=tot]'); if (t) t.textContent = `${stems(sheetDraft.s)} stems · $${total(sheetDraft.s)}`; }
+function sheetTotal() { const t = $('[data-k=tot]'); if (t) t.textContent = `${stems(sheetDraft.s)} stems · ${usd(total(sheetDraft.s))}`; }
 
 // toast with undo
 let undoFn = null, toastT;
@@ -266,7 +271,7 @@ document.addEventListener('click', (e) => {
   else if (d.new === 'flower') newFlowerSheet();
   else if (d.new === 'special') specialSheet(null);
   else if ('photo' in d) { sheetDraft.photo = d.photo; $$('.pick button').forEach((b) => b.setAttribute('aria-pressed', String(b === t))); }
-  else if ('saveFlower' in d) { const n = $('#nf-n').value.trim(), p = Math.round(parseFloat($('#nf-p').value)); if (!n) { $('#nf-n').focus(); return; } if (!(p >= 0)) { $('#nf-p').focus(); return; } const f = { id: uid(n), name: n, price: p, photo: sheetDraft.photo, inStock: true }; fl.push(f); save(); closeSheet(); drawFlowers(); popIn(`.row[data-id="${CSS.escape(f.id)}"]`); toast(`Added ${n}`); }
+  else if ('saveFlower' in d) { const n = $('#nf-n').value.trim(), p = cents(num($('#nf-p').value)); if (!n) { $('#nf-n').focus(); return; } if (!(p >= 0 && p < 1000)) { $('#nf-p').focus(); return; } const f = { id: uid(n), name: n, price: p, photo: sheetDraft.photo, inStock: true }; fl.push(f); save(); closeSheet(); drawFlowers(); popIn(`.row[data-id="${CSS.escape(f.id)}"]`); toast(`Added ${n}`); }
   else if ('inc' in d || 'dec' in d) { const id = t.closest('.stem').dataset.sid, v = Math.max(0, Math.min(24, (sheetDraft.s[id] || 0) + ('inc' in d ? 1 : -1))); if (v) sheetDraft.s[id] = v; else delete sheetDraft.s[id]; t.parentElement.querySelector('output').textContent = v; sheetTotal(); }
   else if ('saveSpecial' in d) { const n = $('#ns-n').value.trim(); if (!n) { $('#ns-n').focus(); return; } if (!stems(sheetDraft.s)) { toast('Add at least one flower'); return; } const note = $('#ns-t').value.trim(); if (sheetDraft.id) { Object.assign(sp.find((r) => r.id === sheetDraft.id), { n, note, s: sheetDraft.s }); } else sp.unshift({ id: uid(n), n, note, s: sheetDraft.s, on: true }); save(); closeSheet(); drawSpecials(); toast(sheetDraft.id ? 'Special saved' : `Added ${n}`); }
   else if ('show' in d) { const card = t.closest('.sp'), r = sp.find((x) => x.id === card.dataset.id); r.on = r.on === false; save(); drawSpecials(); }
@@ -278,9 +283,11 @@ document.addEventListener('change', (e) => {
   const inp = e.target.closest('[data-edit]'); if (!inp) return;
   const f = byId(inp.closest('.row').dataset.id);
   if (inp.dataset.edit === 'name') { const v = inp.value.trim(); if (v) f.name = v.slice(0, 40); else inp.value = f.name; }
-  else { const v = Math.round(parseFloat(inp.value)); if (v >= 0 && v < 1000) f.price = v; inp.value = f.price; }
+  else { const v = cents(num(inp.value)); if (v >= 0 && v < 1000) f.price = v; inp.value = plain(f.price); fitPrice(inp); }
   save();
 });
+const fitPrice = (inp) => { inp.style.width = inp.value.length + .6 + 'ch'; }; // the price box is only as wide as its number
+document.addEventListener('input', (e) => { if (e.target.matches('[data-edit=price]')) fitPrice(e.target); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur(); if (e.key === 'Escape' && !$('[data-k=ui]').hidden) closeSheet(); });
 };
 (() => { // with a database set in config.js, load its sign-in library first; otherwise run the on-this-phone mockup

@@ -27,7 +27,6 @@
 ::view-transition-group(fb-brand){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.8,.24,1)}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 a.word[data-home]{view-transition-name:fb-brand}
-
 /* Florabella vase builder, look A "Market stand" (Moo's pick, Dec 7): the stand's green sign and yellow umbrellas.
    Every drawn flower on one screen with − n +, the vase pinned on top, ready-made bouquets, and the stand's details. */
 :root{
@@ -169,7 +168,7 @@ a{color:inherit}
 .lines .nm{flex:1;min-width:0}
 .lines .nm b{display:block;font-size:15px;font-weight:600}
 .lines .nm span{font-size:12.5px;color:var(--mut)}
-.lines .lt{width:42px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.lines .lt{min-width:42px;white-space:nowrap;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14.5px;font-weight:500;transition:background-color .3s,color .3s,border-color .3s}
 .chips button span{color:var(--mut)}
@@ -574,7 +573,7 @@ window.FLORABELLA_START = () => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const money = (n) => '$' + n;
+const money = (n) => { const c = Math.round((+n || 0) * 100) / 100; return '$' + (c % 1 ? c.toFixed(2) : c); };
 $('[data-k=defs]').innerHTML = FLORA.defs();
 
 // sample flowers and prices until Dr Phil sends his list (a screenshot of his Square items would do)
@@ -583,7 +582,7 @@ $('[data-k=defs]').innerHTML = FLORA.defs();
 const PHOTO = { rose_red: 'rose', rose_pink: 'rose', rose_white: 'rose', rose_yellow: 'rose', tulip_red: 'tulip', tulip_pink: 'tulip', tulip_purple: 'tulip', sunflower: 'sunflower', daisy_orange: 'daisy', daisy_coral: 'daisy', lily_pink: 'lily', lily_white: 'lilyw', hydrangea: 'hydrangea', carnation: 'carnation', eucalyptus: 'eucalyptus', babys: 'babys' };
 const LIST = (() => { try { if (window.FLORABELLA_LIVE) throw 0; const s = JSON.parse(localStorage.getItem('florabella.flowers')); if (Array.isArray(s) && s.length) return s; } catch (e) {} return window.FLORABELLA_FLOWERS || []; })();
 const FL = LIST.filter((f) => f && f.id && f.name && PHOTO[f.photo]);
-const BY = Object.fromEntries(FL.map((f) => [f.id, { id: f.id, name: String(f.name).slice(0, 40), p: Math.max(0, Math.round(+f.price || 0)), photo: f.photo, sym: PHOTO[f.photo], out: f.inStock === false }]));
+const BY = Object.fromEntries(FL.map((f) => [f.id, { id: f.id, name: String(f.name).slice(0, 40), p: Math.max(0, Math.round((+f.price || 0) * 100) / 100), photo: f.photo, sym: PHOTO[f.photo], out: f.inStock === false }]));
 const ORDER = FL.map((f) => f.id);
 const OK = (id) => BY[id] && !BY[id].out;
 const SPECIALS = (() => { try { if (window.FLORABELLA_LIVE) throw 0; const s = JSON.parse(localStorage.getItem('florabella.specials')); if (Array.isArray(s)) return s; } catch (e) {} return window.FLORABELLA_SPECIALS || []; })();
@@ -595,7 +594,7 @@ const vars = (c) => Object.entries(c).map(([k, v]) => `--${k}:${v}`).join(';');
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const art = (id) => `<img src="p/${BY[id].photo}.webp?v=j" alt="" draggable="false" decoding="async">`;
 const count = (s) => Object.values(s).reduce((a, c) => a + c, 0);
-const price = (s) => Object.entries(s).reduce((a, [v, c]) => a + BY[v].p * c, 0);
+const price = (s) => Math.round(Object.entries(s).reduce((a, [v, c]) => a + BY[v].p * c, 0) * 100) / 100;
 const same = (a, b) => { const ka = Object.keys(a).filter((k) => a[k]), kb = Object.keys(b).filter((k) => b[k]); return ka.length === kb.length && ka.every((k) => a[k] === b[k]); };
 
 const st = { s: {}, x: {}, how: 'pickup', mode: 'vase' };
@@ -669,7 +668,7 @@ function tweenT(el, to) {
   cancelAnimationFrame(tw);
   if (calm()) { shownT = to; el.textContent = money(to); return; }
   const from = shownT, t0 = performance.now(), d = 420;
-  const step = (now) => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); shownT = Math.round(from + (to - from) * e); el.textContent = money(shownT); if (k < 1) tw = requestAnimationFrame(step); };
+  const step = (now) => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); shownT = k < 1 ? Math.round(from + (to - from) * e) : to; el.textContent = money(shownT); if (k < 1) tw = requestAnimationFrame(step); };
   tw = requestAnimationFrame(step);
 }
 const live = $('[data-k=live]');

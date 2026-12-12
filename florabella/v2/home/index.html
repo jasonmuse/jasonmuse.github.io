@@ -375,6 +375,8 @@ html.tt *{transition:background-color .32s,color .32s,opacity .32s!important}
 const $ = (s) => document.querySelector(s);
 const H = window.FLORABELLA_HOME || {};
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// prices keep their cents and read $3 or $2.50, never $2.5 or $3.00
+const money = (n) => { const c = Math.round((+n || 0) * 100) / 100; return '$' + (c % 1 ? c.toFixed(2) : c); };
 
 // photos and the stand's details, from photos.js
 const hero = H.hero || {};
@@ -400,7 +402,7 @@ try {
 } catch (e) {}
 const PH = FBVase.PHOTO;
 const draw = () => {
-  const BY = Object.fromEntries(FLOWERS.filter((f) => f && f.id && PH[f.photo]).map((f) => [f.id, { id: f.id, name: String(f.name || '').slice(0, 40), p: Math.max(0, Math.round(+f.price || 0)), photo: f.photo, sym: PH[f.photo], out: f.inStock === false }]));
+  const BY = Object.fromEntries(FLOWERS.filter((f) => f && f.id && PH[f.photo]).map((f) => [f.id, { id: f.id, name: String(f.name || '').slice(0, 40), p: Math.max(0, Math.round((+f.price || 0) * 100) / 100), photo: f.photo, sym: PH[f.photo], out: f.inStock === false }]));
   const ok = (id) => BY[id] && !BY[id].out;
   const list = SPECIALS.filter((r) => r && r.id && r.n && r.on !== false && r.s && Object.keys(r.s).length && Object.keys(r.s).every(ok)).slice(0, 6)
     .map((r) => ({ ...r, mode: r.mode === 'wrap' ? 'wrap' : 'vase', s: Object.fromEntries(Object.entries(r.s).map(([k, v]) => [k, Math.max(1, Math.min(24, Math.round(+v || 1)))])) }));
@@ -409,7 +411,7 @@ const draw = () => {
   const rail = $('[data-k=rail]');
   rail.innerHTML = list.map((r, i) => {
     const stems = Object.entries(r.s), n = stems.reduce((a, [, v]) => a + v, 0), p = stems.reduce((a, [k, v]) => a + v * BY[k].p, 0), nm = esc(String(r.n).slice(0, 40)), wr = r.mode === 'wrap';
-    return `<a class="card sp" href="../?from=home&amp;special=${encodeURIComponent(r.id)}"><div class="pic"><div class="scene" data-sc="${i}" role="img" aria-label="${nm}, ${wr ? 'wrapped in kraft paper' : 'in a glass vase'}"></div>${r.note ? `<span class="tag">${esc(String(r.note).slice(0, 40))}</span>` : ''}</div><div class="tx"><h3>${nm}</h3><p>${n} stems · $${p}</p><span class="go">${wr ? 'Get it wrapped' : 'Put it in my vase'} <i aria-hidden="true">→</i></span></div></a>`;
+    return `<a class="card sp" href="../?from=home&amp;special=${encodeURIComponent(r.id)}"><div class="pic"><div class="scene" data-sc="${i}" role="img" aria-label="${nm}, ${wr ? 'wrapped in kraft paper' : 'in a glass vase'}"></div>${r.note ? `<span class="tag">${esc(String(r.note).slice(0, 40))}</span>` : ''}</div><div class="tx"><h3>${nm}</h3><p>${n} stems · ${money(p)}</p><span class="go">${wr ? 'Get it wrapped' : 'Put it in my vase'} <i aria-hidden="true">→</i></span></div></a>`;
   }).join('');
   list.forEach((r, i) => FBVase.mini(rail.querySelector(`[data-sc="${i}"]`), r.s, r.mode, R));
   // the Build card: one mixed arrangement, shown in a vase and then wrapped (Moo, Dec 10: "make sure It show the vase / wrap in the preview")
