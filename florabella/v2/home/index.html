@@ -88,6 +88,15 @@ h2{margin:6px 0 0;font:400 clamp(28px,7.4vw,40px)/1.08 var(--display);letter-spa
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:20px 0 0;padding:0}
 .chips li{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(16,34,22,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .chips li i{width:7px;height:7px;border-radius:50%;background:#7fdc8a;box-shadow:0 0 0 3px rgba(127,220,138,.25)}
+/* phones: the photo runs to the bottom of the screen and fades only once you scroll (Moo, Dec 12: "make the top part longer"); under the screen it's the photo's own reflection, so it isn't cropped tighter; the blur sits on the whole layer so the seam doesn't show */
+@media (max-width:760px){
+.hero{min-height:calc(100svh + 22vh)}
+.hc{padding-bottom:calc(116px + 8svh + 22vh)}
+.bg{--o:40px;filter:blur(5px) saturate(1.15)}.veil{--o:0px;background:linear-gradient(180deg,var(--veil1) 0,var(--veil2) 37svh,var(--veil1) 74svh)}
+.bg img{bottom:auto;height:calc(100svh + 40px);filter:none;-webkit-box-reflect:below 0}
+.bg,.veil{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100svh + var(--o) - 28px),rgba(0,0,0,.9) calc(100svh + var(--o) + 3.1vh),rgba(0,0,0,.7) calc(100svh + var(--o) + 7.0vh),rgba(0,0,0,.45) calc(100svh + var(--o) + 11.4vh),rgba(0,0,0,.22) calc(100svh + var(--o) + 15.8vh),rgba(0,0,0,.07) calc(100svh + var(--o) + 19.4vh),transparent calc(100svh + var(--o) + 22vh));mask-image:linear-gradient(180deg,#000 0,#000 calc(100svh + var(--o) - 28px),rgba(0,0,0,.9) calc(100svh + var(--o) + 3.1vh),rgba(0,0,0,.7) calc(100svh + var(--o) + 7.0vh),rgba(0,0,0,.45) calc(100svh + var(--o) + 11.4vh),rgba(0,0,0,.22) calc(100svh + var(--o) + 15.8vh),rgba(0,0,0,.07) calc(100svh + var(--o) + 19.4vh),transparent calc(100svh + var(--o) + 22vh))}
+main.wrap{position:relative;z-index:1;margin-top:-10vh}
+}
 .top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 0}
 .top .mini{font:italic 400 22px/1 var(--display);color:var(--sun);text-decoration:none;opacity:0;transition:opacity .4s}
 .top a.vis{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;font-size:13.5px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
