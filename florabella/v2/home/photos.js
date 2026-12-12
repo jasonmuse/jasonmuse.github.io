@@ -23,7 +23,7 @@ window.FLORABELLA_HOME = {
   hours: 'Every day, 10 to 7',
   pickup: 'Free, ready in about 20 minutes',
   delivery: '$10, close to the stand (sample)',
-  phone: '+16173086706', // Dr Phil's own number (his text, Dec 12; the Maps listing's (617) 888-6488 isn't his); '' hides the Call button
+  phone: '+16178886488', // Florabella's own line: Dr Phil's second number, which he's adding to his phone's eSIM so order calls ring him (his text, Dec 12); '' hides the Call button
   maps: 'Florabella boston, 445 Washington St, Boston, MA 02108',
   slogan: 'Crafted by nature, curated by us'
 };
