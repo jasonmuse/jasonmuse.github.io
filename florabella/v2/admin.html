@@ -220,7 +220,7 @@ function newFlowerSheet() {
     <div class="f"><label for="nf-n">Name</label><input class="in" id="nf-n" maxlength="40" placeholder="Peach rose"></div>
     <div class="f"><label for="nf-p">Price per stem</label><input class="in" id="nf-p" inputmode="decimal" maxlength="4" placeholder="4"></div>
     <div class="f"><label>Looks like</label><div class="pick">${PHOTOS.map((p) => `<button data-photo="${p}" aria-pressed="${p === 'rose_red'}" aria-label="${p.replace('_', ' ')}">${img(p)}</button>`).join('')}</div>
-    <p class="hint">On the real site you can add your own photo.</p></div>
+    <p class="hint">Selling a flower that isn't here? Text Jason a photo and he'll add it.</p></div>
     <button class="btn" data-save-flower>Add to my flowers</button><button class="btn ghost" data-close>Cancel</button>`);
 }
 function specialSheet(r) {
