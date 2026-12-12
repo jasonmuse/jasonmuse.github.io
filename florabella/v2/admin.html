@@ -16,9 +16,9 @@
 <style>
 /* Florabella shop owner page (mockup, Dec 8): Dr Phil signs in, then changes flowers, stock and specials in a tap or two.
    Mockup only: nothing leaves the phone; changes save in this browser and the vase builder on the same phone reads them. */
-:root{color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);--bg:#fff8e6;--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#efe2bf;--green:#1e4d2b;--sun:#ffd23f;--disc:#fff0b8;--red:#b3402f;
+:root{color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);--bg:#fff8e6;--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#efe2bf;--green:#1e4d2b;--sun:#ffd23f;--disc:#fff0b8;--red:#b3402f;--link:#1e4d2b;
   --display:'DM Serif Display',Georgia,serif;--ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;--shadow:0 1px 0 var(--line),0 4px 12px -6px rgba(30,60,30,.18)}
-@media all{:root[data-theme=dark]{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--red:#ff8a75}}
+@media all{:root[data-theme=dark]{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--red:#ff8a75;--link:#ffd23f}}
 *{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.4 var(--ui);-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 .hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 12px;background:var(--green);color:#fff8e6}
@@ -38,6 +38,13 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 .code{display:flex;gap:8px;justify-content:space-between}.code input{width:100%;height:56px;text-align:center;font-size:24px;font-weight:700;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);outline:none}
 .code input:focus{border-color:var(--green)}
 .hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
+.sent{margin:0 0 12px;font-size:14px;color:var(--mut);overflow-wrap:anywhere}.sent b{color:var(--ink);font-weight:600}
+.again{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin-top:8px}
+.lnk{padding:11px 2px;border:0;background:none;color:var(--link);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums;transition:opacity .3s,color .3s}
+.lnk:disabled{opacity:.55;cursor:default;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+[data-k=signin] .card{animation:rise .4s var(--spring) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 /* tabs */
 .seg,.two{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);margin-bottom:16px}
 .seg i,.two i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--green);transition:transform .4s var(--spring)}
@@ -117,10 +124,12 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
       <button class="btn" data-go="code">Send me a code</button>
     </div>
     <div class="card" data-k="step2" hidden>
-      <label>The 6-digit code from your email</label>
-      <div class="code" data-k="code"><input inputmode="numeric" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
+      <label for="c1">The 6-digit code from your email</label>
+      <p class="sent" data-k="sent"></p>
+      <div class="code" data-k="code"><input id="c1" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 2"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 3"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 4"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 5"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 6"></div>
       <button class="btn" data-go="in">Sign in</button>
-      <p class="hint">In this mockup no email is sent: any 6 digits work.</p>
+      <p class="hint" data-k="hint">In this mockup no email is sent: any 6 digits work.</p>
+      <div class="again"><button class="lnk" data-go="resend">Send a new code</button><button class="lnk" data-go="other">Use a different email</button></div>
     </div>
   </section>
 
@@ -194,16 +203,72 @@ async function enter() { // signed in for real: read the shop as it is now, then
 }
 if (LIVE) {
   $('.mock').hidden = true; $('.reset').hidden = true; $('[data-k=out]').hidden = false;
-  $('.hint').textContent = 'We emailed you a sign-in link. Tap it, or type the code if your email shows one.';
+  $('[data-k=hint]').textContent = 'We emailed you a sign-in link. Tap it, or type the code if your email shows one.';
   sb.auth.onAuthStateChange((ev, session) => { if (session) setTimeout(enter, 0); });
   sb.auth.getSession().then(({ data }) => { if (data.session) enter(); });
-} else if (signed()) showApp();
-const boxes = $$('[data-k=code] input');
-boxes.forEach((b, i) => {
-  b.addEventListener('input', () => { b.value = b.value.replace(/\D/g, '').slice(-1); if (b.value && boxes[i + 1]) boxes[i + 1].focus(); });
-  b.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !b.value && boxes[i - 1]) boxes[i - 1].focus(); });
-  b.addEventListener('paste', (e) => { const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); if (!t) return; e.preventDefault(); boxes.forEach((x, j) => { x.value = t[j] || ''; }); });
+}
+// (the mockup's "still signed in after a reload" line is at the very end of this function, after the code it draws with)
+
+// the code step. A whole 6-digit code (pasted, or the phone's autofill of the emailed code) spreads over the six boxes and signs in; typing moves on box by box
+const boxes = $$('[data-k=code] input'), goIn = $('[data-go=in]'), sendBtn = $('[data-go=code]'), again = $('[data-go=resend]');
+let sentTo = '', verifying = false, cool = { email: '', until: 0 }, coolT;
+function fill(from, digits) {
+  digits = String(digits).replace(/\D/g, ''); if (!digits) return;
+  if (digits.length >= 6) from = 0; // a whole code always starts at the first box
+  digits.slice(0, 6 - from).split('').forEach((d, k) => { boxes[from + k].value = d; });
+  const next = boxes.find((b) => !b.value);
+  (next || boxes[5]).focus();
+  if (!next) submit();
+}
+boxes.forEach((b, i) => { // each box allows one more than it keeps, so typing over a digit always replaces it
+  b.addEventListener('input', () => {
+    const d = b.value.replace(/\D/g, '');
+    if (d.length >= 6) return fill(0, d);
+    b.value = d.slice(-1);
+    if (!b.value) return;
+    if (boxes[i + 1]) boxes[i + 1].focus(); else if (boxes.every((x) => x.value)) submit();
+  });
+  b.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace' && !b.value && boxes[i - 1]) { e.preventDefault(); boxes[i - 1].value = ''; boxes[i - 1].focus(); }
+    else if (e.key === 'ArrowLeft' && boxes[i - 1]) { e.preventDefault(); boxes[i - 1].focus(); }
+    else if (e.key === 'ArrowRight' && boxes[i + 1]) { e.preventDefault(); boxes[i + 1].focus(); }
+    else if (e.key === 'Enter') { e.preventDefault(); submit(); }
+  });
+  b.addEventListener('focus', () => b.select());
+  b.addEventListener('paste', (e) => { const t = (e.clipboardData || window.clipboardData).getData('text') || ''; if (!/\d/.test(t)) return; e.preventDefault(); fill(i, t); });
 });
+async function submit() {
+  const token = boxes.map((b) => b.value).join('');
+  if (token.length < 6) { boxes.find((b) => !b.value).focus(); return; }
+  if (!LIVE) { sessionStorage.setItem('florabella.signedin', '1'); return showApp(); }
+  if (verifying) return;
+  verifying = true; goIn.disabled = true;
+  let error = null;
+  try { ({ error } = await sb.auth.verifyOtp({ email: sentTo, token, type: 'email' })); } catch (e) { error = e; }
+  verifying = false; goIn.disabled = false;
+  if (error) { toast('That code didn\u2019t work. Check it, or send a new one.'); boxes.forEach((b) => { b.value = ''; }); boxes[0].focus(); }
+}
+const stepTo = (n) => { $('[data-k=step1]').hidden = n !== 1; $('[data-k=step2]').hidden = n !== 2; };
+function tickCool() { // "Send a new code" waits 60 seconds after each send (the email service allows one a minute)
+  const left = Math.max(0, Math.ceil((cool.until - Date.now()) / 1000));
+  again.disabled = left > 0; again.textContent = left ? `Send a new code in ${left}s` : 'Send a new code';
+  if (!left) { clearInterval(coolT); coolT = null; }
+}
+function startCool(sec) { cool = { email: sentTo, until: Date.now() + sec * 1000 }; tickCool(); clearInterval(coolT); coolT = setInterval(tickCool, 500); }
+async function sendCode(email) { // asks for a code, then shows the code step
+  if (email === cool.email && cool.until > Date.now()) { sentTo = email; boxes.forEach((b) => { b.value = ''; }); showSent(); stepTo(2); boxes[0].focus(); toast('A code was just sent. Check your email.'); return; }
+  sendBtn.disabled = true; again.disabled = true;
+  let error = null;
+  if (LIVE) { try { ({ error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } })); } catch (e) { error = e; } }
+  const wait = error && /after (\d+) seconds?/i.exec(error.message || ''); // "you can only request this after 56 seconds": a code was just sent to this address
+  sendBtn.disabled = false;
+  if (error && !wait) { tickCool(); toast(/rate|limit/i.test(error.message || '') ? 'Too many tries. Wait a minute and try again.' : 'Couldn\u2019t send the email. Check the address.'); return; }
+  const first = $('[data-k=step2]').hidden;
+  sentTo = email; boxes.forEach((b) => { b.value = ''; }); showSent(); startCool(wait ? +wait[1] : 60); stepTo(2); boxes[0].focus();
+  if (wait) toast('A code was just sent. Check your email.'); else if (!first) toast('A new code is on its way');
+}
+function showSent() { const el = $('[data-k=sent]'), b = document.createElement('b'); b.textContent = sentTo; el.textContent = 'Sent to '; el.append(b); }
+{ const em = $('#em'); em.addEventListener('input', () => { em.style.borderColor = ''; }); em.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendBtn.click(); }); }
 
 // flowers
 function flowerRow(f) {
@@ -276,13 +341,10 @@ if (window.__startedOver) setTimeout(() => { const u = JSON.parse(sessionStorage
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button,[data-close]'); if (!t) return;
   const d = t.dataset;
-  if (d.go === 'code') { const em = $('#em'); if (!/.+@.+\..+/.test(em.value)) { em.focus(); em.style.borderColor = 'var(--red)'; return; }
-    const next = () => { $('[data-k=step1]').hidden = true; $('[data-k=step2]').hidden = false; boxes[0].focus(); };
-    if (!LIVE) return next();
-    t.disabled = true; sb.auth.signInWithOtp({ email: em.value.trim(), options: { emailRedirectTo: location.origin + location.pathname } }).then(({ error }) => { t.disabled = false; if (error) toast(/rate|seconds/i.test(error.message) ? 'Too many tries. Wait a minute and try again.' : 'Couldn\u2019t send the email. Check the address.'); else next(); }); }
-  else if (d.go === 'in') { if (boxes.some((b) => !b.value)) { boxes.find((b) => !b.value).focus(); return; }
-    if (!LIVE) { sessionStorage.setItem('florabella.signedin', '1'); return showApp(); }
-    t.disabled = true; sb.auth.verifyOtp({ email: $('#em').value.trim(), token: boxes.map((b) => b.value).join(''), type: 'email' }).then(({ error }) => { t.disabled = false; if (error) toast('That code didn\u2019t work. Try the link in the email.'); }); }
+  if (d.go === 'code') { const em = $('#em'), v = em.value.trim(); if (!/.+@.+\..+/.test(v)) { em.focus(); em.style.borderColor = 'var(--red)'; return; } sendCode(v); }
+  else if (d.go === 'in') submit();
+  else if (d.go === 'resend') sendCode(sentTo);
+  else if (d.go === 'other') { boxes.forEach((b) => { b.value = ''; }); stepTo(1); $('#em').focus(); $('#em').select(); }
   else if ('out' in d) { sb.auth.signOut().then(() => location.reload()); }
   else if ('tab' in d) { const n = d.tab; $('.seg').dataset.on = n; $$('.seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === n))); $('[data-k=p0]').hidden = n !== '0'; $('[data-k=p1]').hidden = n !== '1'; if (n === '1') drawSpecials(); }
   else if ('stock' in d) { const row = t.closest('.row'), f = byId(row.dataset.id); f.inStock = f.inStock === false; t.setAttribute('aria-checked', String(f.inStock)); row.classList.toggle('oos', !f.inStock); row.querySelector('.st').textContent = f.inStock ? 'In stock' : 'Out of stock'; save(); }
@@ -313,6 +375,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('[data-k=ui]').hidden) closeSheet();
   if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) && e.target.matches('.two [role=radio]')) { e.preventDefault(); const o = $$('[role=radio]', e.target.parentNode).find((b) => b !== e.target); o.click(); o.focus(); } // a two-way switch: any arrow flips it
 });
+if (!LIVE && signed()) showApp();
 };
 (() => { // with a database set in config.js, load its sign-in library first; otherwise run the on-this-phone mockup
   const C = window.FLORABELLA_DB || {};
