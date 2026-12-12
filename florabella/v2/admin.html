@@ -39,11 +39,12 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 .code input:focus{border-color:var(--green)}
 .hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
 /* tabs */
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);margin-bottom:16px}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--green);transition:transform .4s var(--spring)}
-.seg[data-on="1"] i{transform:translateX(100%)}
-.seg button{position:relative;z-index:1;height:40px;border:0;background:none;font-weight:700;font-size:15px;transition:color .3s}
-.seg button[aria-selected=true]{color:#fff8e6}
+.seg,.two{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);margin-bottom:16px}
+.seg i,.two i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--green);transition:transform .4s var(--spring)}
+.seg[data-on="1"] i,.two[data-on="1"] i{transform:translateX(100%)}
+.seg button,.two button{position:relative;z-index:1;height:40px;border:0;background:none;font-weight:700;font-size:15px;transition:color .3s}
+.seg button[aria-selected=true],.two button[aria-checked=true]{color:#fff8e6}
+.two{margin-bottom:0}
 /* rows */
 .list{display:flex;flex-direction:column;gap:8px}
 .row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);transition:opacity .3s,transform .4s var(--spring),max-height .4s var(--spring),margin .4s var(--spring),padding .4s var(--spring);max-height:120px;overflow:hidden}
@@ -84,6 +85,14 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 .stems{display:flex;flex-direction:column;gap:6px}
 .stem{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:6px 8px;border-radius:14px;background:var(--card)}
 .stem img{width:34px;height:34px;object-fit:contain}.stem b{font-size:14px}
+.stem .sn{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.stem .pp{color:var(--mut);font-weight:400}
+.stem img,.stem .sn b{transition:opacity .3s,filter .3s}
+.stem.so img{filter:grayscale(1)}.stem.so img,.stem.so .sn b{opacity:.5}
+.sold{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);font-size:11px;font-weight:700}
+.noimg{width:34px;height:34px;border-radius:50%;background:var(--disc)}
+.stp button:disabled{opacity:.35;cursor:default}
+.soldnote{margin:0;max-height:0;overflow:hidden;opacity:0;color:var(--red);font-size:13px;transition:max-height .35s var(--spring),opacity .3s,margin-top .35s var(--spring)}
+.soldnote.on{max-height:3.4em;opacity:1;margin-top:8px}
 .stp{display:flex;align-items:center;gap:8px}.stp button{width:32px;height:32px;border:0;border-radius:50%;background:var(--disc);font-size:18px;font-weight:700}.stp output{min-width:18px;text-align:center;font-weight:700}
 .tot{margin:12px 2px 0;font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;transform:translate(-50%,140%);transition:transform .4s var(--spring)}
@@ -125,6 +134,7 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
     <div data-k="p1" hidden>
       <p class="sub">Combos and deals at the top of your shop. The price adds up from your flower prices.</p>
       <div class="list" data-k="specials"></div>
+      <p class="hint">The homepage shows your first 6 specials.</p>
       <button class="add" data-new="special">+ New special</button>
     </div>
     <a class="reset" href="?start-over=1">Start over with the sample list</a>
@@ -212,7 +222,7 @@ function specialCard(r) {
   const missing = Object.keys(r.s).filter((id) => !byId(id) || byId(id).inStock === false);
   const what = Object.entries(r.s).map(([id, n]) => `${n} ${esc(plural((byId(id) || { name: 'removed flower' }).name.toLowerCase(), n))}`).join(', ');
   return `<div class="sp${r.on === false ? ' off' : ''}" data-id="${esc(r.id)}"><div class="top"><h3>${esc(r.n)}</h3><button class="sw" role="switch" aria-checked="${r.on !== false}" aria-label="Show in shop" data-show></button></div>
-    ${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<p>${stems(r.s)} stems · ${usd(total(r.s))} · ${what}</p>
+    ${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<p>${stems(r.s)} stems · ${usd(total(r.s))} · ${r.mode === 'wrap' ? 'wrapped' : 'in a vase'} · ${what}</p>
     ${missing.length && r.on !== false ? `<p class="warn">Hidden for now: something in it is out of stock.</p>` : ''}
     <div class="acts"><button class="mini" data-edit-sp>Edit</button><button class="mini" data-del-sp>Remove</button></div></div>`;
 }
@@ -232,17 +242,25 @@ function newFlowerSheet() {
     <button class="btn" data-save-flower>Add to my flowers</button><button class="btn ghost" data-close>Cancel</button>`);
 }
 function specialSheet(r) {
-  sheetDraft = { kind: 'special', id: r ? r.id : null, s: r ? { ...r.s } : {} };
-  const live = fl.filter((f) => f.inStock !== false);
+  sheetDraft = { kind: 'special', id: r ? r.id : null, s: r ? { ...r.s } : {}, mode: r && r.mode === 'wrap' ? 'wrap' : 'vase' };
+  const wrap = sheetDraft.mode === 'wrap';
+  // every flower stays in the list, sold out ones dimmed with a tag (they count in the total, so they must be seen and changeable); a flower Phil removed still shows if the special has it
+  const stemRow = (f, why) => `<div class="stem${why ? ' so' : ''}" data-sid="${esc(f.id)}">${why === 'removed' ? '<span class="noimg"></span>' : img(f.photo)}<div class="sn"><b>${esc(f.name)}${why === 'removed' ? '' : ` <span class="pp">${usd(f.price)}</span>`}</b>${why ? `<span class="sold">${why}</span>` : ''}</div><div class="stp"><button data-dec aria-label="One less">−</button><output>${sheetDraft.s[f.id] || 0}</output><button data-inc aria-label="One more"${why === 'removed' ? ' disabled' : ''}>+</button></div></div>`;
+  const rows = fl.map((f) => stemRow(f, f.inStock === false ? 'sold out' : '')).join('') + Object.keys(sheetDraft.s).filter((id) => !byId(id)).map((id) => stemRow({ id, name: 'Removed flower' }, 'removed')).join('');
   openSheet(`<h2>${r ? 'Edit special' : 'New special'}</h2>
     <div class="f"><label for="ns-n">Name</label><input class="in" id="ns-n" maxlength="40" value="${r ? esc(r.n) : ''}" placeholder="Valentine’s dozen"></div>
     <div class="f"><label for="ns-t">Tag (optional)</label><input class="in" id="ns-t" maxlength="30" value="${r ? esc(r.note || '') : ''}" placeholder="This week only"></div>
-    <div class="f"><label>What’s in it</label><div class="stems">${live.map((f) => `<div class="stem" data-sid="${esc(f.id)}">${img(f.photo)}<b>${esc(f.name)} <span style="color:var(--mut);font-weight:400">${usd(f.price)}</span></b><div class="stp"><button data-dec aria-label="One less">−</button><output>${sheetDraft.s[f.id] || 0}</output><button data-inc aria-label="One more">+</button></div></div>`).join('')}</div>
-    <p class="tot" data-k="tot"></p></div>
+    <div class="f"><label id="ns-m">How it comes</label><div class="two" role="radiogroup" aria-labelledby="ns-m" data-on="${wrap ? 1 : 0}"><i aria-hidden="true"></i><button role="radio" aria-checked="${!wrap}" data-mode="vase">In a vase</button><button role="radio" aria-checked="${wrap}" data-mode="wrap">Wrapped</button></div></div>
+    <div class="f"><label>What’s in it</label><div class="stems">${rows}</div>
+    <p class="tot" data-k="tot"></p><p class="soldnote" data-k="soldnote">A sold out flower keeps this special off your shop until it’s back.</p></div>
     <button class="btn" data-save-special>${r ? 'Save' : 'Add special'}</button><button class="btn ghost" data-close>Cancel</button>`);
   sheetTotal();
 }
-function sheetTotal() { const t = $('[data-k=tot]'); if (t) t.textContent = `${stems(sheetDraft.s)} stems · ${usd(total(sheetDraft.s))}`; }
+function sheetTotal() {
+  const t = $('[data-k=tot]'); if (!t) return;
+  t.textContent = `${stems(sheetDraft.s)} stems · ${usd(total(sheetDraft.s))}`;
+  $('[data-k=soldnote]').classList.toggle('on', Object.keys(sheetDraft.s).some((id) => !byId(id) || byId(id).inStock === false));
+}
 
 // toast with undo
 let undoFn = null, toastT;
@@ -273,8 +291,9 @@ document.addEventListener('click', (e) => {
   else if (d.new === 'special') specialSheet(null);
   else if ('photo' in d) { sheetDraft.photo = d.photo; $$('.pick button').forEach((b) => b.setAttribute('aria-pressed', String(b === t))); }
   else if ('saveFlower' in d) { const n = $('#nf-n').value.trim(), p = cents(num($('#nf-p').value)); if (!n) { $('#nf-n').focus(); return; } if (!(p >= 0 && p < 1000)) { $('#nf-p').focus(); return; } const f = { id: uid(n), name: n, price: p, photo: sheetDraft.photo, inStock: true }; fl.push(f); save(); closeSheet(); drawFlowers(); popIn(`.row[data-id="${CSS.escape(f.id)}"]`); toast(`Added ${n}`); }
+  else if ('mode' in d) { sheetDraft.mode = d.mode === 'wrap' ? 'wrap' : 'vase'; const g = t.closest('.two'); g.dataset.on = sheetDraft.mode === 'wrap' ? 1 : 0; $$('[role=radio]', g).forEach((b) => b.setAttribute('aria-checked', String(b === t))); }
   else if ('inc' in d || 'dec' in d) { const id = t.closest('.stem').dataset.sid, v = Math.max(0, Math.min(24, (sheetDraft.s[id] || 0) + ('inc' in d ? 1 : -1))); if (v) sheetDraft.s[id] = v; else delete sheetDraft.s[id]; t.parentElement.querySelector('output').textContent = v; sheetTotal(); }
-  else if ('saveSpecial' in d) { const n = $('#ns-n').value.trim(); if (!n) { $('#ns-n').focus(); return; } if (!stems(sheetDraft.s)) { toast('Add at least one flower'); return; } const note = $('#ns-t').value.trim(); if (sheetDraft.id) { Object.assign(sp.find((r) => r.id === sheetDraft.id), { n, note, s: sheetDraft.s }); } else sp.unshift({ id: uid(n), n, note, s: sheetDraft.s, on: true }); save(); closeSheet(); drawSpecials(); toast(sheetDraft.id ? 'Special saved' : `Added ${n}`); }
+  else if ('saveSpecial' in d) { const n = $('#ns-n').value.trim(); if (!n) { $('#ns-n').focus(); return; } if (!stems(sheetDraft.s)) { toast('Add at least one flower'); return; } const note = $('#ns-t').value.trim(); if (sheetDraft.id) { Object.assign(sp.find((r) => r.id === sheetDraft.id), { n, note, s: sheetDraft.s, mode: sheetDraft.mode }); } else sp.unshift({ id: uid(n), n, note, s: sheetDraft.s, on: true, mode: sheetDraft.mode }); save(); closeSheet(); drawSpecials(); toast(sheetDraft.id ? 'Special saved' : `Added ${n}`); }
   else if ('show' in d) { const card = t.closest('.sp'), r = sp.find((x) => x.id === card.dataset.id); r.on = r.on === false; save(); drawSpecials(); }
   else if ('editSp' in d) specialSheet(sp.find((x) => x.id === t.closest('.sp').dataset.id));
   else if ('delSp' in d) { const card = t.closest('.sp'), i = sp.findIndex((x) => x.id === card.dataset.id), r = sp[i]; card.style.transition = 'opacity .3s,transform .4s var(--spring)'; card.style.opacity = 0; card.style.transform = 'translateX(-24px)'; setTimeout(() => { sp.splice(i, 1); save(); drawSpecials(); }, 350); toast(`Removed ${r.n}`, () => { sp.splice(i, 0, r); save(); drawSpecials(); }); }
@@ -289,7 +308,11 @@ document.addEventListener('change', (e) => {
 });
 const fitPrice = (inp) => { inp.style.width = inp.value.length + .6 + 'ch'; }; // the price box is only as wide as its number
 document.addEventListener('input', (e) => { if (e.target.matches('[data-edit=price]')) fitPrice(e.target); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur(); if (e.key === 'Escape' && !$('[data-k=ui]').hidden) closeSheet(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur();
+  if (e.key === 'Escape' && !$('[data-k=ui]').hidden) closeSheet();
+  if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) && e.target.matches('.two [role=radio]')) { e.preventDefault(); const o = $$('[role=radio]', e.target.parentNode).find((b) => b !== e.target); o.click(); o.focus(); } // a two-way switch: any arrow flips it
+});
 };
 (() => { // with a database set in config.js, load its sign-in library first; otherwise run the on-this-phone mockup
   const C = window.FLORABELLA_DB || {};
