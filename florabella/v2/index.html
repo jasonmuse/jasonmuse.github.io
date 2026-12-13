@@ -716,7 +716,7 @@ function startCustom() {
   tab(1);
   // only if the tabs went above the sticky vase card, bring them back just under it (not to the top of the page)
   const seg = $('.seg'), top = seg.getBoundingClientRect().top, under = vb.getBoundingClientRect().bottom + 8;
-  if (top < under) scrollBy({ top: top - under, behavior: calm() ? 'auto' : 'smooth' });
+  if (innerWidth < 860 && top < under) scrollBy({ top: top - under, behavior: calm() ? 'auto' : 'smooth' });
 }
 
 // tabs
