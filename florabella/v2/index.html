@@ -706,7 +706,7 @@ function use(id) {
   const r = READY.find((q) => q.id === id); if (same(st.s, r.s) && st.mode === r.mode) return;
   const prev = { ...st.s }, pm = st.mode, where = r.mode === 'wrap' ? 'bouquet' : 'vase'; if (r.mode !== st.mode) setMode(r.mode); st.s = { ...r.s }; update('intro', `${esc(r.n)} is in your ${where}`);
   toast(`${esc(r.n)} is in your ${where}`, () => { st.s = prev; if (pm !== st.mode) setMode(pm); update('intro', 'Undone'); });
-  if (innerWidth < 860) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+  // no scroll (Moo, Dec 13): the vase card is sticky, so the bouquet is already on screen
 }
 
 // Custom bouquet: an empty vase, then the Pick flowers tab slides in
@@ -714,7 +714,9 @@ function startCustom() {
   const prev = { ...st.s };
   if (count(prev)) { st.s = {}; update(null, 'Cleared'); toast(st.mode === 'wrap' ? 'Bouquet cleared' : 'Vase cleared', () => { st.s = prev; update('intro', 'Undone'); }); }
   tab(1);
-  if (innerWidth < 860) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+  // only if the tabs went above the sticky vase card, bring them back just under it (not to the top of the page)
+  const seg = $('.seg'), top = seg.getBoundingClientRect().top, under = vb.getBoundingClientRect().bottom + 8;
+  if (top < under) scrollBy({ top: top - under, behavior: calm() ? 'auto' : 'smooth' });
 }
 
 // tabs
