@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1e4d2b">
 <script>try{var pk=localStorage.getItem('fb-theme-pick'),t=pk==='dark'||pk==='light'?pk:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#14231a')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="mark.svg?v=m" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="My flowers">
 <title>Florabella · Your shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +16,9 @@
 <style>
 /* Florabella shop owner page (mockup, Dec 8): Dr Phil signs in, then changes flowers, stock and specials in a tap or two.
    Mockup only: nothing leaves the phone; changes save in this browser and the vase builder on the same phone reads them. */
-:root{color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);--bg:#fff8e6;--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#efe2bf;--green:#1e4d2b;--sun:#ffd23f;--disc:#fff0b8;--red:#b3402f;
+:root{color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);--bg:#fff8e6;--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#efe2bf;--green:#1e4d2b;--sun:#ffd23f;--disc:#fff0b8;--red:#b3402f;--link:#1e4d2b;--phc:#fff;
   --display:'DM Serif Display',Georgia,serif;--ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;--shadow:0 1px 0 var(--line),0 4px 12px -6px rgba(30,60,30,.18)}
-@media all{:root[data-theme=dark]{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--red:#ff8a75}}
+@media all{:root[data-theme=dark]{color-scheme:dark;--bg:#14231a;--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;--disc:#2a4031;--red:#ff8a75;--link:#ffd23f;--phc:#33503d}}
 *{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.4 var(--ui);-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 .hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 12px;background:var(--green);color:#fff8e6}
@@ -35,18 +38,26 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 .code{display:flex;gap:8px;justify-content:space-between}.code input{width:100%;height:56px;text-align:center;font-size:24px;font-weight:700;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);outline:none}
 .code input:focus{border-color:var(--green)}
 .hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
+.sent{margin:0 0 12px;font-size:14px;color:var(--mut);overflow-wrap:anywhere}.sent b{color:var(--ink);font-weight:600}
+.again{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin-top:8px}
+.lnk{padding:11px 2px;border:0;background:none;color:var(--link);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums;transition:opacity .3s,color .3s}
+.lnk:disabled{opacity:.55;cursor:default;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+[data-k=signin] .card{animation:rise .4s var(--spring) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 /* tabs */
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);margin-bottom:16px}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--green);transition:transform .4s var(--spring)}
-.seg[data-on="1"] i{transform:translateX(100%)}
-.seg button{position:relative;z-index:1;height:40px;border:0;background:none;font-weight:700;font-size:15px;transition:color .3s}
-.seg button[aria-selected=true]{color:#fff8e6}
+.seg,.two{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);margin-bottom:16px}
+.seg i,.two i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--green);transition:transform .4s var(--spring)}
+.seg[data-on="1"] i,.two[data-on="1"] i{transform:translateX(100%)}
+.seg button,.two button{position:relative;z-index:1;height:40px;border:0;background:none;font-weight:700;font-size:15px;transition:color .3s}
+.seg button[aria-selected=true],.two button[aria-checked=true]{color:#fff8e6}
+.two{margin-bottom:0}
 /* rows */
 .list{display:flex;flex-direction:column;gap:8px}
 .row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);transition:opacity .3s,transform .4s var(--spring),max-height .4s var(--spring),margin .4s var(--spring),padding .4s var(--spring);max-height:120px;overflow:hidden}
 .row.gone{opacity:0;transform:translateX(-24px);max-height:0;padding-top:0;padding-bottom:0;margin-top:-8px}
 .row.new{opacity:0;transform:translateY(10px)}
-.ph{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0,var(--disc) 72%);display:grid;place-items:center;transition:filter .3s}
+.ph{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 42%,var(--phc) 0,var(--disc) 72%);display:grid;place-items:center;transition:filter .3s}
 .ph img{width:42px;height:42px;object-fit:contain}
 .row.oos .ph{filter:grayscale(1) opacity(.6)}
 .nm{min-width:0}.nm input{width:100%;border:0;background:none;padding:2px 0;font-weight:700;font-size:16px;outline:none;border-bottom:1.5px solid transparent;transition:border-color .2s}
@@ -60,7 +71,7 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 .sw[aria-checked=true]{background:var(--green)}.sw[aria-checked=true]::after{transform:translateX(20px)}
 .x{width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:22px;line-height:1}
 .add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:12px;border:2px dashed var(--line);border-radius:18px;background:none;font-weight:700;color:var(--green)}
-@media all{:root[data-theme=dark] .add{color:var(--sun)}.ph{background:radial-gradient(circle at 50% 42%,#33503d 0,var(--disc) 72%)}}
+@media all{:root[data-theme=dark] .add{color:var(--sun)}}
 .sp{display:block;padding:12px 12px 12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
 .sp .top{display:flex;align-items:center;gap:10px}.sp h3{flex:1;margin:0;font:400 20px/1.15 var(--display)}
 .tag{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:999px;background:var(--sun);color:#1d3a26;font-size:11px;font-weight:700}
@@ -81,6 +92,14 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 .stems{display:flex;flex-direction:column;gap:6px}
 .stem{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:6px 8px;border-radius:14px;background:var(--card)}
 .stem img{width:34px;height:34px;object-fit:contain}.stem b{font-size:14px}
+.stem .sn{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.stem .pp{color:var(--mut);font-weight:400}
+.stem img,.stem .sn b{transition:opacity .3s,filter .3s}
+.stem.so img{filter:grayscale(1)}.stem.so img,.stem.so .sn b{opacity:.5}
+.sold{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);font-size:11px;font-weight:700}
+.noimg{width:34px;height:34px;border-radius:50%;background:var(--disc)}
+.stp button:disabled{opacity:.35;cursor:default}
+.soldnote{margin:0;max-height:0;overflow:hidden;opacity:0;color:var(--red);font-size:13px;transition:max-height .35s var(--spring),opacity .3s,margin-top .35s var(--spring)}
+.soldnote.on{max-height:3.4em;opacity:1;margin-top:8px}
 .stp{display:flex;align-items:center;gap:8px}.stp button{width:32px;height:32px;border:0;border-radius:50%;background:var(--disc);font-size:18px;font-weight:700}.stp output{min-width:18px;text-align:center;font-weight:700}
 .tot{margin:12px 2px 0;font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;transform:translate(-50%,140%);transition:transform .4s var(--spring)}
@@ -105,10 +124,12 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
       <button class="btn" data-go="code">Send me a code</button>
     </div>
     <div class="card" data-k="step2" hidden>
-      <label>The 6-digit code from your email</label>
-      <div class="code" data-k="code"><input inputmode="numeric" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
+      <label for="c1">The 6-digit code from your email</label>
+      <p class="sent" data-k="sent"></p>
+      <div class="code" data-k="code"><input id="c1" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 2"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 3"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 4"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 5"><input inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Digit 6"></div>
       <button class="btn" data-go="in">Sign in</button>
-      <p class="hint">In this mockup no email is sent: any 6 digits work.</p>
+      <p class="hint" data-k="hint">In this mockup no email is sent: any 6 digits work.</p>
+      <div class="again"><button class="lnk" data-go="resend">Send a new code</button><button class="lnk" data-go="other">Use a different email</button></div>
     </div>
   </section>
 
@@ -122,6 +143,7 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
     <div data-k="p1" hidden>
       <p class="sub">Combos and deals at the top of your shop. The price adds up from your flower prices.</p>
       <div class="list" data-k="specials"></div>
+      <p class="hint">The homepage shows your first 6 specials.</p>
       <button class="add" data-new="special">+ New special</button>
     </div>
     <a class="reset" href="?start-over=1">Start over with the sample list</a>
@@ -139,7 +161,12 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6
 window.__adminMain = () => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const PHOTOS = ['rose_red', 'rose_pink', 'rose_white', 'rose_yellow', 'tulip_red', 'tulip_pink', 'tulip_purple', 'sunflower', 'daisy_orange', 'daisy_coral', 'lily_pink', 'lily_white', 'hydrangea', 'carnation', 'eucalyptus', 'babys'];
+// prices are dollars kept to the cent, shown as 3 or 2.50 (never 2.5 or 3.00); "2,50" counts as 2.50
+const cents = (n) => Math.round(n * 100) / 100; // a typo stays NaN, so it is refused instead of turning into $0
+const plain = (n) => { const c = cents(+n || 0); return Number.isInteger(c) ? String(c) : c.toFixed(2); };
+const usd = (n) => '$' + plain(n);
+const num = (t) => parseFloat(String(t).replace(/[$\s]/g, '').replace(',', '.'));
+const PHOTOS =['rose_red', 'rose_pink', 'rose_white', 'rose_yellow', 'tulip_red', 'tulip_pink', 'tulip_purple', 'sunflower', 'daisy_orange', 'daisy_coral', 'lily_pink', 'lily_white', 'hydrangea', 'carnation', 'eucalyptus', 'babys'];
 const img = (p) => `<img src="p/${p}.webp" alt="" draggable="false">`;
 if (new URLSearchParams(location.search).has('start-over')) { try { sessionStorage.setItem('florabella.undo', JSON.stringify({ fl: JSON.parse(localStorage.getItem('florabella.flowers') || 'null'), sp: JSON.parse(localStorage.getItem('florabella.specials') || 'null') })); } catch (e) {} localStorage.removeItem('florabella.flowers'); localStorage.removeItem('florabella.specials'); history.replaceState(null, '', location.pathname); window.__startedOver = true; }
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); if (Array.isArray(v)) return v; } catch (e) {} return JSON.parse(JSON.stringify(d || [])); };
@@ -176,35 +203,91 @@ async function enter() { // signed in for real: read the shop as it is now, then
 }
 if (LIVE) {
   $('.mock').hidden = true; $('.reset').hidden = true; $('[data-k=out]').hidden = false;
-  $('.hint').textContent = 'We emailed you a sign-in link. Tap it, or type the code if your email shows one.';
+  $('[data-k=hint]').textContent = 'We emailed you a sign-in link. Tap it, or type the code if your email shows one.';
   sb.auth.onAuthStateChange((ev, session) => { if (session) setTimeout(enter, 0); });
   sb.auth.getSession().then(({ data }) => { if (data.session) enter(); });
-} else if (signed()) showApp();
-const boxes = $$('[data-k=code] input');
-boxes.forEach((b, i) => {
-  b.addEventListener('input', () => { b.value = b.value.replace(/\D/g, '').slice(-1); if (b.value && boxes[i + 1]) boxes[i + 1].focus(); });
-  b.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !b.value && boxes[i - 1]) boxes[i - 1].focus(); });
-  b.addEventListener('paste', (e) => { const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); if (!t) return; e.preventDefault(); boxes.forEach((x, j) => { x.value = t[j] || ''; }); });
+}
+// (the mockup's "still signed in after a reload" line is at the very end of this function, after the code it draws with)
+
+// the code step. A whole 6-digit code (pasted, or the phone's autofill of the emailed code) spreads over the six boxes and signs in; typing moves on box by box
+const boxes = $$('[data-k=code] input'), goIn = $('[data-go=in]'), sendBtn = $('[data-go=code]'), again = $('[data-go=resend]');
+let sentTo = '', verifying = false, cool = { email: '', until: 0 }, coolT;
+function fill(from, digits) {
+  digits = String(digits).replace(/\D/g, ''); if (!digits) return;
+  if (digits.length >= 6) from = 0; // a whole code always starts at the first box
+  digits.slice(0, 6 - from).split('').forEach((d, k) => { boxes[from + k].value = d; });
+  const next = boxes.find((b) => !b.value);
+  (next || boxes[5]).focus();
+  if (!next) submit();
+}
+boxes.forEach((b, i) => { // each box allows one more than it keeps, so typing over a digit always replaces it
+  b.addEventListener('input', () => {
+    const d = b.value.replace(/\D/g, '');
+    if (d.length >= 6) return fill(0, d);
+    b.value = d.slice(-1);
+    if (!b.value) return;
+    if (boxes[i + 1]) boxes[i + 1].focus(); else if (boxes.every((x) => x.value)) submit();
+  });
+  b.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace' && !b.value && boxes[i - 1]) { e.preventDefault(); boxes[i - 1].value = ''; boxes[i - 1].focus(); }
+    else if (e.key === 'ArrowLeft' && boxes[i - 1]) { e.preventDefault(); boxes[i - 1].focus(); }
+    else if (e.key === 'ArrowRight' && boxes[i + 1]) { e.preventDefault(); boxes[i + 1].focus(); }
+    else if (e.key === 'Enter') { e.preventDefault(); submit(); }
+  });
+  b.addEventListener('focus', () => b.select());
+  b.addEventListener('paste', (e) => { const t = (e.clipboardData || window.clipboardData).getData('text') || ''; if (!/\d/.test(t)) return; e.preventDefault(); fill(i, t); });
 });
+async function submit() {
+  const token = boxes.map((b) => b.value).join('');
+  if (token.length < 6) { boxes.find((b) => !b.value).focus(); return; }
+  if (!LIVE) { sessionStorage.setItem('florabella.signedin', '1'); return showApp(); }
+  if (verifying) return;
+  verifying = true; goIn.disabled = true;
+  let error = null;
+  try { ({ error } = await sb.auth.verifyOtp({ email: sentTo, token, type: 'email' })); } catch (e) { error = e; }
+  verifying = false; goIn.disabled = false;
+  if (error) { toast('That code didn\u2019t work. Check it, or send a new one.'); boxes.forEach((b) => { b.value = ''; }); boxes[0].focus(); }
+}
+const stepTo = (n) => { $('[data-k=step1]').hidden = n !== 1; $('[data-k=step2]').hidden = n !== 2; };
+function tickCool() { // "Send a new code" waits 60 seconds after each send (the email service allows one a minute)
+  const left = Math.max(0, Math.ceil((cool.until - Date.now()) / 1000));
+  again.disabled = left > 0; again.textContent = left ? `Send a new code in ${left}s` : 'Send a new code';
+  if (!left) { clearInterval(coolT); coolT = null; }
+}
+function startCool(sec) { cool = { email: sentTo, until: Date.now() + sec * 1000 }; tickCool(); clearInterval(coolT); coolT = setInterval(tickCool, 500); }
+async function sendCode(email) { // asks for a code, then shows the code step
+  if (email === cool.email && cool.until > Date.now()) { sentTo = email; boxes.forEach((b) => { b.value = ''; }); showSent(); stepTo(2); boxes[0].focus(); toast('A code was just sent. Check your email.'); return; }
+  sendBtn.disabled = true; again.disabled = true;
+  let error = null;
+  if (LIVE) { try { ({ error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } })); } catch (e) { error = e; } }
+  const wait = error && /after (\d+) seconds?/i.exec(error.message || ''); // "you can only request this after 56 seconds": a code was just sent to this address
+  sendBtn.disabled = false;
+  if (error && !wait) { tickCool(); toast(/rate|limit/i.test(error.message || '') ? 'Too many tries. Wait a minute and try again.' : 'Couldn\u2019t send the email. Check the address.'); return; }
+  const first = $('[data-k=step2]').hidden;
+  sentTo = email; boxes.forEach((b) => { b.value = ''; }); showSent(); startCool(wait ? +wait[1] : 60); stepTo(2); boxes[0].focus();
+  if (wait) toast('A code was just sent. Check your email.'); else if (!first) toast('A new code is on its way');
+}
+function showSent() { const el = $('[data-k=sent]'), b = document.createElement('b'); b.textContent = sentTo; el.textContent = 'Sent to '; el.append(b); }
+{ const em = $('#em'); em.addEventListener('input', () => { em.style.borderColor = ''; }); em.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendBtn.click(); }); }
 
 // flowers
 function flowerRow(f) {
   const on = f.inStock !== false;
   return `<div class="row${on ? '' : ' oos'}" data-id="${esc(f.id)}"><span class="ph">${img(f.photo)}</span>
-    <div class="nm"><input value="${esc(f.name)}" aria-label="Name" data-edit="name" maxlength="40"><div class="pr">$<input value="${esc(f.price)}" inputmode="decimal" aria-label="Price per stem" data-edit="price" maxlength="4">a stem<span class="st">${on ? 'In stock' : 'Out of stock'}</span></div></div>
+    <div class="nm"><input value="${esc(f.name)}" aria-label="Name" data-edit="name" maxlength="40"><div class="pr">$<input value="${esc(plain(f.price))}" inputmode="decimal" aria-label="Price per stem" data-edit="price" maxlength="6" style="width:${plain(f.price).length + .6}ch">a stem<span class="st">${on ? 'In stock' : 'Out of stock'}</span></div></div>
     <div class="ctl"><button class="sw" role="switch" aria-checked="${on}" aria-label="In stock" data-stock></button><button class="x" aria-label="Remove ${esc(f.name)}" data-del>&times;</button></div></div>`;
 }
 function drawFlowers() { $('[data-k=flowers]').innerHTML = fl.map(flowerRow).join(''); }
 
 // specials
-const total = (s) => Object.entries(s).reduce((a, [id, n]) => a + ((byId(id) || {}).price || 0) * n, 0);
+const total = (s) => cents(Object.entries(s).reduce((a, [id, n]) => a + ((byId(id) || {}).price || 0) * n, 0));
 const plural = (w, n) => n === 1 || /breath|eucalyptus|s$/.test(w) ? w : /(lil|dais)y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's';
 const stems = (s) => Object.values(s).reduce((a, n) => a + n, 0);
 function specialCard(r) {
   const missing = Object.keys(r.s).filter((id) => !byId(id) || byId(id).inStock === false);
   const what = Object.entries(r.s).map(([id, n]) => `${n} ${esc(plural((byId(id) || { name: 'removed flower' }).name.toLowerCase(), n))}`).join(', ');
   return `<div class="sp${r.on === false ? ' off' : ''}" data-id="${esc(r.id)}"><div class="top"><h3>${esc(r.n)}</h3><button class="sw" role="switch" aria-checked="${r.on !== false}" aria-label="Show in shop" data-show></button></div>
-    ${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<p>${stems(r.s)} stems · $${total(r.s)} · ${what}</p>
+    ${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<p>${stems(r.s)} stems · ${usd(total(r.s))} · ${r.mode === 'wrap' ? 'wrapped' : 'in a vase'} · ${what}</p>
     ${missing.length && r.on !== false ? `<p class="warn">Hidden for now: something in it is out of stock.</p>` : ''}
     <div class="acts"><button class="mini" data-edit-sp>Edit</button><button class="mini" data-del-sp>Remove</button></div></div>`;
 }
@@ -218,23 +301,31 @@ function newFlowerSheet() {
   sheetDraft = { kind: 'flower', photo: 'rose_red' };
   openSheet(`<h2>Add a flower</h2>
     <div class="f"><label for="nf-n">Name</label><input class="in" id="nf-n" maxlength="40" placeholder="Peach rose"></div>
-    <div class="f"><label for="nf-p">Price per stem</label><input class="in" id="nf-p" inputmode="decimal" maxlength="4" placeholder="4"></div>
+    <div class="f"><label for="nf-p">Price per stem</label><input class="in" id="nf-p" inputmode="decimal" maxlength="6" placeholder="4 or 2.50"></div>
     <div class="f"><label>Looks like</label><div class="pick">${PHOTOS.map((p) => `<button data-photo="${p}" aria-pressed="${p === 'rose_red'}" aria-label="${p.replace('_', ' ')}">${img(p)}</button>`).join('')}</div>
-    <p class="hint">On the real site you can add your own photo.</p></div>
+    <p class="hint">Selling a flower that isn't here? Text Jason a photo and he'll add it.</p></div>
     <button class="btn" data-save-flower>Add to my flowers</button><button class="btn ghost" data-close>Cancel</button>`);
 }
 function specialSheet(r) {
-  sheetDraft = { kind: 'special', id: r ? r.id : null, s: r ? { ...r.s } : {} };
-  const live = fl.filter((f) => f.inStock !== false);
+  sheetDraft = { kind: 'special', id: r ? r.id : null, s: r ? { ...r.s } : {}, mode: r && r.mode === 'wrap' ? 'wrap' : 'vase' };
+  const wrap = sheetDraft.mode === 'wrap';
+  // every flower stays in the list, sold out ones dimmed with a tag (they count in the total, so they must be seen and changeable); a flower Phil removed still shows if the special has it
+  const stemRow = (f, why) => `<div class="stem${why ? ' so' : ''}" data-sid="${esc(f.id)}">${why === 'removed' ? '<span class="noimg"></span>' : img(f.photo)}<div class="sn"><b>${esc(f.name)}${why === 'removed' ? '' : ` <span class="pp">${usd(f.price)}</span>`}</b>${why ? `<span class="sold">${why}</span>` : ''}</div><div class="stp"><button data-dec aria-label="One less">−</button><output>${sheetDraft.s[f.id] || 0}</output><button data-inc aria-label="One more"${why === 'removed' ? ' disabled' : ''}>+</button></div></div>`;
+  const rows = fl.map((f) => stemRow(f, f.inStock === false ? 'sold out' : '')).join('') + Object.keys(sheetDraft.s).filter((id) => !byId(id)).map((id) => stemRow({ id, name: 'Removed flower' }, 'removed')).join('');
   openSheet(`<h2>${r ? 'Edit special' : 'New special'}</h2>
     <div class="f"><label for="ns-n">Name</label><input class="in" id="ns-n" maxlength="40" value="${r ? esc(r.n) : ''}" placeholder="Valentine’s dozen"></div>
     <div class="f"><label for="ns-t">Tag (optional)</label><input class="in" id="ns-t" maxlength="30" value="${r ? esc(r.note || '') : ''}" placeholder="This week only"></div>
-    <div class="f"><label>What’s in it</label><div class="stems">${live.map((f) => `<div class="stem" data-sid="${esc(f.id)}">${img(f.photo)}<b>${esc(f.name)} <span style="color:var(--mut);font-weight:400">$${esc(f.price)}</span></b><div class="stp"><button data-dec aria-label="One less">−</button><output>${sheetDraft.s[f.id] || 0}</output><button data-inc aria-label="One more">+</button></div></div>`).join('')}</div>
-    <p class="tot" data-k="tot"></p></div>
+    <div class="f"><label id="ns-m">How it comes</label><div class="two" role="radiogroup" aria-labelledby="ns-m" data-on="${wrap ? 1 : 0}"><i aria-hidden="true"></i><button role="radio" aria-checked="${!wrap}" data-mode="vase">In a vase</button><button role="radio" aria-checked="${wrap}" data-mode="wrap">Wrapped</button></div></div>
+    <div class="f"><label>What’s in it</label><div class="stems">${rows}</div>
+    <p class="tot" data-k="tot"></p><p class="soldnote" data-k="soldnote">A sold out flower keeps this special off your shop until it’s back.</p></div>
     <button class="btn" data-save-special>${r ? 'Save' : 'Add special'}</button><button class="btn ghost" data-close>Cancel</button>`);
   sheetTotal();
 }
-function sheetTotal() { const t = $('[data-k=tot]'); if (t) t.textContent = `${stems(sheetDraft.s)} stems · $${total(sheetDraft.s)}`; }
+function sheetTotal() {
+  const t = $('[data-k=tot]'); if (!t) return;
+  t.textContent = `${stems(sheetDraft.s)} stems · ${usd(total(sheetDraft.s))}`;
+  $('[data-k=soldnote]').classList.toggle('on', Object.keys(sheetDraft.s).some((id) => !byId(id) || byId(id).inStock === false));
+}
 
 // toast with undo
 let undoFn = null, toastT;
@@ -250,13 +341,10 @@ if (window.__startedOver) setTimeout(() => { const u = JSON.parse(sessionStorage
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button,[data-close]'); if (!t) return;
   const d = t.dataset;
-  if (d.go === 'code') { const em = $('#em'); if (!/.+@.+\..+/.test(em.value)) { em.focus(); em.style.borderColor = 'var(--red)'; return; }
-    const next = () => { $('[data-k=step1]').hidden = true; $('[data-k=step2]').hidden = false; boxes[0].focus(); };
-    if (!LIVE) return next();
-    t.disabled = true; sb.auth.signInWithOtp({ email: em.value.trim(), options: { emailRedirectTo: location.origin + location.pathname } }).then(({ error }) => { t.disabled = false; if (error) toast(/rate|seconds/i.test(error.message) ? 'Too many tries. Wait a minute and try again.' : 'Couldn\u2019t send the email. Check the address.'); else next(); }); }
-  else if (d.go === 'in') { if (boxes.some((b) => !b.value)) { boxes.find((b) => !b.value).focus(); return; }
-    if (!LIVE) { sessionStorage.setItem('florabella.signedin', '1'); return showApp(); }
-    t.disabled = true; sb.auth.verifyOtp({ email: $('#em').value.trim(), token: boxes.map((b) => b.value).join(''), type: 'email' }).then(({ error }) => { t.disabled = false; if (error) toast('That code didn\u2019t work. Try the link in the email.'); }); }
+  if (d.go === 'code') { const em = $('#em'), v = em.value.trim(); if (!/.+@.+\..+/.test(v)) { em.focus(); em.style.borderColor = 'var(--red)'; return; } sendCode(v); }
+  else if (d.go === 'in') submit();
+  else if (d.go === 'resend') sendCode(sentTo);
+  else if (d.go === 'other') { boxes.forEach((b) => { b.value = ''; }); stepTo(1); $('#em').focus(); $('#em').select(); }
   else if ('out' in d) { sb.auth.signOut().then(() => location.reload()); }
   else if ('tab' in d) { const n = d.tab; $('.seg').dataset.on = n; $$('.seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === n))); $('[data-k=p0]').hidden = n !== '0'; $('[data-k=p1]').hidden = n !== '1'; if (n === '1') drawSpecials(); }
   else if ('stock' in d) { const row = t.closest('.row'), f = byId(row.dataset.id); f.inStock = f.inStock === false; t.setAttribute('aria-checked', String(f.inStock)); row.classList.toggle('oos', !f.inStock); row.querySelector('.st').textContent = f.inStock ? 'In stock' : 'Out of stock'; save(); }
@@ -264,9 +352,10 @@ document.addEventListener('click', (e) => {
   else if (d.new === 'flower') newFlowerSheet();
   else if (d.new === 'special') specialSheet(null);
   else if ('photo' in d) { sheetDraft.photo = d.photo; $$('.pick button').forEach((b) => b.setAttribute('aria-pressed', String(b === t))); }
-  else if ('saveFlower' in d) { const n = $('#nf-n').value.trim(), p = Math.round(parseFloat($('#nf-p').value)); if (!n) { $('#nf-n').focus(); return; } if (!(p >= 0)) { $('#nf-p').focus(); return; } const f = { id: uid(n), name: n, price: p, photo: sheetDraft.photo, inStock: true }; fl.push(f); save(); closeSheet(); drawFlowers(); popIn(`.row[data-id="${CSS.escape(f.id)}"]`); toast(`Added ${n}`); }
+  else if ('saveFlower' in d) { const n = $('#nf-n').value.trim(), p = cents(num($('#nf-p').value)); if (!n) { $('#nf-n').focus(); return; } if (!(p >= 0 && p < 1000)) { $('#nf-p').focus(); return; } const f = { id: uid(n), name: n, price: p, photo: sheetDraft.photo, inStock: true }; fl.push(f); save(); closeSheet(); drawFlowers(); popIn(`.row[data-id="${CSS.escape(f.id)}"]`); toast(`Added ${n}`); }
+  else if ('mode' in d) { sheetDraft.mode = d.mode === 'wrap' ? 'wrap' : 'vase'; const g = t.closest('.two'); g.dataset.on = sheetDraft.mode === 'wrap' ? 1 : 0; $$('[role=radio]', g).forEach((b) => b.setAttribute('aria-checked', String(b === t))); }
   else if ('inc' in d || 'dec' in d) { const id = t.closest('.stem').dataset.sid, v = Math.max(0, Math.min(24, (sheetDraft.s[id] || 0) + ('inc' in d ? 1 : -1))); if (v) sheetDraft.s[id] = v; else delete sheetDraft.s[id]; t.parentElement.querySelector('output').textContent = v; sheetTotal(); }
-  else if ('saveSpecial' in d) { const n = $('#ns-n').value.trim(); if (!n) { $('#ns-n').focus(); return; } if (!stems(sheetDraft.s)) { toast('Add at least one flower'); return; } const note = $('#ns-t').value.trim(); if (sheetDraft.id) { Object.assign(sp.find((r) => r.id === sheetDraft.id), { n, note, s: sheetDraft.s }); } else sp.unshift({ id: uid(n), n, note, s: sheetDraft.s, on: true }); save(); closeSheet(); drawSpecials(); toast(sheetDraft.id ? 'Special saved' : `Added ${n}`); }
+  else if ('saveSpecial' in d) { const n = $('#ns-n').value.trim(); if (!n) { $('#ns-n').focus(); return; } if (!stems(sheetDraft.s)) { toast('Add at least one flower'); return; } const note = $('#ns-t').value.trim(); if (sheetDraft.id) { Object.assign(sp.find((r) => r.id === sheetDraft.id), { n, note, s: sheetDraft.s, mode: sheetDraft.mode }); } else sp.unshift({ id: uid(n), n, note, s: sheetDraft.s, on: true, mode: sheetDraft.mode }); save(); closeSheet(); drawSpecials(); toast(sheetDraft.id ? 'Special saved' : `Added ${n}`); }
   else if ('show' in d) { const card = t.closest('.sp'), r = sp.find((x) => x.id === card.dataset.id); r.on = r.on === false; save(); drawSpecials(); }
   else if ('editSp' in d) specialSheet(sp.find((x) => x.id === t.closest('.sp').dataset.id));
   else if ('delSp' in d) { const card = t.closest('.sp'), i = sp.findIndex((x) => x.id === card.dataset.id), r = sp[i]; card.style.transition = 'opacity .3s,transform .4s var(--spring)'; card.style.opacity = 0; card.style.transform = 'translateX(-24px)'; setTimeout(() => { sp.splice(i, 1); save(); drawSpecials(); }, 350); toast(`Removed ${r.n}`, () => { sp.splice(i, 0, r); save(); drawSpecials(); }); }
@@ -276,10 +365,17 @@ document.addEventListener('change', (e) => {
   const inp = e.target.closest('[data-edit]'); if (!inp) return;
   const f = byId(inp.closest('.row').dataset.id);
   if (inp.dataset.edit === 'name') { const v = inp.value.trim(); if (v) f.name = v.slice(0, 40); else inp.value = f.name; }
-  else { const v = Math.round(parseFloat(inp.value)); if (v >= 0 && v < 1000) f.price = v; inp.value = f.price; }
+  else { const v = cents(num(inp.value)); if (v >= 0 && v < 1000) f.price = v; inp.value = plain(f.price); fitPrice(inp); }
   save();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur(); if (e.key === 'Escape' && !$('[data-k=ui]').hidden) closeSheet(); });
+const fitPrice = (inp) => { inp.style.width = inp.value.length + .6 + 'ch'; }; // the price box is only as wide as its number
+document.addEventListener('input', (e) => { if (e.target.matches('[data-edit=price]')) fitPrice(e.target); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur();
+  if (e.key === 'Escape' && !$('[data-k=ui]').hidden) closeSheet();
+  if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) && e.target.matches('.two [role=radio]')) { e.preventDefault(); const o = $$('[role=radio]', e.target.parentNode).find((b) => b !== e.target); o.click(); o.focus(); } // a two-way switch: any arrow flips it
+});
+if (!LIVE && signed()) showApp();
 };
 (() => { // with a database set in config.js, load its sign-in library first; otherwise run the on-this-phone mockup
   const C = window.FLORABELLA_DB || {};

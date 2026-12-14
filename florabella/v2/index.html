@@ -10,6 +10,11 @@
 <script>try{var q=new URLSearchParams(location.search),v=q.get('v');if(v!=='builder'&&!q.has('from')&&!q.has('special'))location.replace('home/'+(v==='stand'?'?v=stand':'')+location.hash)}catch(e){}</script>
 <title>Florabella Vase Builder</title>
 <link rel="icon" href="mark.svg?v=m" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Florabella">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
@@ -22,7 +27,6 @@
 ::view-transition-group(fb-brand){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.8,.24,1)}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 a.word[data-home]{view-transition-name:fb-brand}
-
 /* Florabella vase builder, look A "Market stand" (Moo's pick, Dec 7): the stand's green sign and yellow umbrellas.
    Every drawn flower on one screen with − n +, the vase pinned on top, ready-made bouquets, and the stand's details. */
 :root{
@@ -164,7 +168,7 @@ a{color:inherit}
 .lines .nm{flex:1;min-width:0}
 .lines .nm b{display:block;font-size:15px;font-weight:600}
 .lines .nm span{font-size:12.5px;color:var(--mut)}
-.lines .lt{width:42px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.lines .lt{min-width:42px;white-space:nowrap;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14.5px;font-weight:500;transition:background-color .3s,color .3s,border-color .3s}
 .chips button span{color:var(--mut)}
@@ -405,7 +409,7 @@ a.word:active{opacity:.75}
           <li><b>Pickup</b><span>Free, ready in about 20 minutes</span></li>
           <li><b>Delivery</b><span>$10, close to the stand (sample)</span></li>
         </ul>
-        <div class="vbtns"><a class="btn yel" href="https://www.google.com/maps/search/?api=1&amp;query=Florabella%20Flowers%20Downtown%20Crossing%20Boston" target="_blank" rel="noopener">Directions</a><a class="btn ghost" href="tel:+16175550142">Call the stand</a></div>
+        <div class="vbtns"><a class="btn yel" href="https://www.google.com/maps/search/?api=1&amp;query=Florabella%20Flowers%20Downtown%20Crossing%20Boston" target="_blank" rel="noopener">Directions</a><a class="btn ghost" href="tel:+16178886488">Call the stand</a></div>
       </div>
     </section>
     <p class="foot">Prices are per stem. A mockup for Dr Phil Florabella: the flowers, prices, vase price and hours are samples until Florabella sends its own.</p>
@@ -569,7 +573,7 @@ window.FLORABELLA_START = () => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const money = (n) => '$' + n;
+const money = (n) => { const c = Math.round((+n || 0) * 100) / 100; return '$' + (c % 1 ? c.toFixed(2) : c); };
 $('[data-k=defs]').innerHTML = FLORA.defs();
 
 // sample flowers and prices until Dr Phil sends his list (a screenshot of his Square items would do)
@@ -577,20 +581,29 @@ $('[data-k=defs]').innerHTML = FLORA.defs();
 // which saves on his phone for this mockup. On the real site this comes from his Square items (Sold out there = Out of stock here).
 const PHOTO = { rose_red: 'rose', rose_pink: 'rose', rose_white: 'rose', rose_yellow: 'rose', tulip_red: 'tulip', tulip_pink: 'tulip', tulip_purple: 'tulip', sunflower: 'sunflower', daisy_orange: 'daisy', daisy_coral: 'daisy', lily_pink: 'lily', lily_white: 'lilyw', hydrangea: 'hydrangea', carnation: 'carnation', eucalyptus: 'eucalyptus', babys: 'babys' };
 const LIST = (() => { try { if (window.FLORABELLA_LIVE) throw 0; const s = JSON.parse(localStorage.getItem('florabella.flowers')); if (Array.isArray(s) && s.length) return s; } catch (e) {} return window.FLORABELLA_FLOWERS || []; })();
+const SPECIALS = (() => { try { if (window.FLORABELLA_LIVE) throw 0; const s = JSON.parse(localStorage.getItem('florabella.specials')); if (Array.isArray(s)) return s; } catch (e) {} return window.FLORABELLA_SPECIALS || []; })();
+// What the page draws comes from three things: the flowers by id (BY), their order (ORDER) and the ready bouquets (READY). toLists() builds them from a flower list
+// and the specials; a newer copy of the list (live.js, a moment after the page opened on the saved one) is copied into the same three objects, so the vase renderer keeps seeing them.
+const toLists = (LIST, SPECIALS) => {
 const FL = LIST.filter((f) => f && f.id && f.name && PHOTO[f.photo]);
-const BY = Object.fromEntries(FL.map((f) => [f.id, { id: f.id, name: String(f.name).slice(0, 40), p: Math.max(0, Math.round(+f.price || 0)), photo: f.photo, sym: PHOTO[f.photo], out: f.inStock === false }]));
+const BY = Object.fromEntries(FL.map((f) => [f.id, { id: f.id, name: String(f.name).slice(0, 40), p: Math.max(0, Math.round((+f.price || 0) * 100) / 100), photo: f.photo, sym: PHOTO[f.photo], out: f.inStock === false }]));
 const ORDER = FL.map((f) => f.id);
 const OK = (id) => BY[id] && !BY[id].out;
-const SPECIALS = (() => { try { if (window.FLORABELLA_LIVE) throw 0; const s = JSON.parse(localStorage.getItem('florabella.specials')); if (Array.isArray(s)) return s; } catch (e) {} return window.FLORABELLA_SPECIALS || []; })();
 const READY = SPECIALS.filter((r) => r && r.id && r.n && r.on !== false && r.s && Object.keys(r.s).length && Object.keys(r.s).every(OK))
   .map((r) => ({ id: String(r.id), mode: r.mode === 'wrap' ? 'wrap' : 'vase', n: String(r.n).slice(0, 40), note: String(r.note || '').slice(0, 60), s: Object.fromEntries(Object.entries(r.s).map(([k, v]) => [k, Math.max(1, Math.min(24, Math.round(+v || 1)))])) }));
+return { BY, ORDER, READY };
+};
+const BY = {}, ORDER = [], READY = [];
+const OK = (id) => BY[id] && !BY[id].out;
+const setLists = (x) => { for (const k of Object.keys(BY)) delete BY[k]; Object.assign(BY, x.BY); ORDER.length = 0; ORDER.push(...x.ORDER); READY.length = 0; READY.push(...x.READY); };
+setLists(toLists(LIST, SPECIALS));
 const EXTRAS = [['card', 'A card', 3], ['candy', 'Chocolates', 8], ['water', 'Sparkling water', 4], ['bear', 'Teddy bear', 15]];
 const DELIVERY = 10, MOUTH = FBVase.MOUTH;
 const vars = (c) => Object.entries(c).map(([k, v]) => `--${k}:${v}`).join(';');
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const art = (id) => `<img src="p/${BY[id].photo}.webp?v=j" alt="" draggable="false" decoding="async">`;
 const count = (s) => Object.values(s).reduce((a, c) => a + c, 0);
-const price = (s) => Object.entries(s).reduce((a, [v, c]) => a + BY[v].p * c, 0);
+const price = (s) => Math.round(Object.entries(s).reduce((a, [v, c]) => a + BY[v].p * c, 0) * 100) / 100;
 const same = (a, b) => { const ka = Object.keys(a).filter((k) => a[k]), kb = Object.keys(b).filter((k) => b[k]); return ka.length === kb.length && ka.every((k) => a[k] === b[k]); };
 
 const st = { s: {}, x: {}, how: 'pickup', mode: 'vase' };
@@ -603,8 +616,8 @@ FBVase.ensureDefs();
 const R = FBVase.make({ BY, ORDER, art, calm }), { paint, kick, blend, drawStems } = R;
 
 // tiles and ready bouquets
-$('[data-k=grid]').innerHTML = ORDER.map((id) => { const f = BY[id]; if (f.out) return `<div class="tile out" data-id="${id}"><span class="art" aria-hidden="true">${art(id)}</span><span class="nm">${esc(f.name)}</span><span class="oos">Out of stock</span></div>`; return `<div class="tile" data-id="${id}"><button class="art" data-add="${id}" aria-label="Add a ${esc(f.name.toLowerCase())}, ${money(f.p)}">${art(id)}<span class="price">${money(f.p)}</span></button><span class="nm">${esc(f.name)}</span><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${esc(f.name.toLowerCase())}" aria-disabled="true">−</button><output>0</output><button class="p" data-add="${id}" aria-label="One more ${esc(f.name.toLowerCase())}">+</button></div></div>`; }).join('');
-$('[data-k=rgrid]').innerHTML = READY.map((r) => `<article class="rc"><div class="scene mini" data-r="${r.id}"><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg></div>${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<h3>${esc(r.n)}</h3><p>${count(r.s)} stems · ${money(price(r.s))}</p><button class="btn pri" data-use="${r.id}">Put in my vase</button></article>`).join('') + `<article class="rc cu"><div class="scene mini" data-cs><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg>
+const gridHTML = () => ORDER.map((id) => { const f = BY[id]; if (f.out) return `<div class="tile out" data-id="${id}"><span class="art" aria-hidden="true">${art(id)}</span><span class="nm">${esc(f.name)}</span><span class="oos">Out of stock</span></div>`; return `<div class="tile" data-id="${id}"><button class="art" data-add="${id}" aria-label="Add a ${esc(f.name.toLowerCase())}, ${money(f.p)}">${art(id)}<span class="price">${money(f.p)}</span></button><span class="nm">${esc(f.name)}</span><div class="step"><button class="m" data-sub="${id}" aria-label="One less ${esc(f.name.toLowerCase())}" aria-disabled="true">−</button><output>0</output><button class="p" data-add="${id}" aria-label="One more ${esc(f.name.toLowerCase())}">+</button></div></div>`; }).join('');
+const rgridHTML = () => READY.map((r) => `<article class="rc"><div class="scene mini" data-r="${r.id}"><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg></div>${r.note ? `<span class="tag">${esc(r.note)}</span>` : ''}<h3>${esc(r.n)}</h3><p>${count(r.s)} stems · ${money(price(r.s))}</p><button class="btn pri" data-use="${r.id}">Put in my vase</button></article>`).join('') + `<article class="rc cu"><div class="scene mini" data-cs><div class="ground"></div><svg class="vase" viewBox="0 0 100 100" aria-hidden="true"></svg>
 </div>
   <span class="tag cut">Your way</span><h3>Custom bouquet</h3><p>Start from scratch · pick every stem</p><button class="btn pri" data-custom>Build my own</button></article>`;
 
@@ -619,8 +632,22 @@ const CRED = {
   carnation: ['James St. John', 'CC BY 2.0', 'File%3ADianthus_caryophyllus_%28I_Love_You_Garden_Pink%29_2.jpg'],
   babys: ['Avenue', 'CC BY-SA 3.0', 'File%3AClose-up_of_baby%27s_breath_%28Gypsophila_paniculata%29_flowers.jpg'],
 };
-$('[data-k=cred]').innerHTML = [...new Set(ORDER.map((id) => BY[id].photo))].filter((v) => CRED[v]).map((v) => `<li>${esc(BY[ORDER.find((id) => BY[id].photo === v)].name)}: ${CRED[v][0]}, ${CRED[v][1]}, <a href="https://commons.wikimedia.org/wiki/${CRED[v][2]}" target="_blank" rel="noopener">source</a> (cut out and resized)</li>`).join('');
-$('[data-k=nospec]').hidden = READY.length > 0;
+const credHTML = () => [...new Set(ORDER.map((id) => BY[id].photo))].filter((v) => CRED[v]).map((v) => `<li>${esc(BY[ORDER.find((id) => BY[id].photo === v)].name)}: ${CRED[v][0]}, ${CRED[v][1]}, <a href="https://commons.wikimedia.org/wiki/${CRED[v][2]}" target="_blank" rel="noopener">source</a> (cut out and resized)</li>`).join('');
+const view = { grid: '', rgrid: '' }; // what each part last drew, so a newer list only touches the parts that really changed
+function drawLists(smooth) {
+  const changed = [];
+  for (const [k, html, extra] of [['grid', gridHTML(), ''], ['rgrid', rgridHTML(), JSON.stringify(READY)]]) {
+    if (view[k] === html + extra) continue; // (the picture in a card depends on its stems, not only on the words)
+    view[k] = html + extra; changed.push(k);
+    const box = $(`[data-k=${k}]`), put = () => { box.innerHTML = html; };
+    if (smooth) dissolve(box, put); else put();
+  }
+  $('[data-k=cred]').innerHTML = credHTML();
+  $('[data-k=nospec]').hidden = READY.length > 0;
+  $('[data-fav]').hidden = !READY.length;
+  return changed;
+}
+drawLists(false);
 let readyDrawn = false;
 function drawReady() { if (readyDrawn) return; readyDrawn = true; READY.forEach((r) => FBVase.mini($(`[data-r="${r.id}"]`), r.s, r.mode, R)); { const mix = Object.fromEntries([['sunflower', 3], ['rose_pink', 3], ['tulip_red', 2], ['rose_white', 2], ['eucalyptus', 2]].filter(([k]) => BY[k] && !BY[k].out)); const cs = $('[data-cs]'); if (Object.keys(mix).length) FBVase.mini(cs, mix, 'vase', R); else paint(cs, {}, null); cs.insertAdjacentHTML('beforeend', '<span class="qm" aria-hidden="true">?</span>'); } }
 
@@ -664,7 +691,7 @@ function tweenT(el, to) {
   cancelAnimationFrame(tw);
   if (calm()) { shownT = to; el.textContent = money(to); return; }
   const from = shownT, t0 = performance.now(), d = 420;
-  const step = (now) => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); shownT = Math.round(from + (to - from) * e); el.textContent = money(shownT); if (k < 1) tw = requestAnimationFrame(step); };
+  const step = (now) => { const k = Math.max(0, Math.min(1, (now - t0) / d)), e = 1 - Math.pow(1 - k, 3); shownT = k < 1 ? Math.round(from + (to - from) * e) : to; el.textContent = money(shownT); if (k < 1) tw = requestAnimationFrame(step); };
   tw = requestAnimationFrame(step);
 }
 const live = $('[data-k=live]');
@@ -698,7 +725,7 @@ function sub(id) { if (!st.s[id]) return; st.s[id] -= 1; if (!st.s[id]) delete s
 // undo for swapping in a ready bouquet
 let undoFn = null, toastT = 0;
 function toast(msg, undo) {
-  $('[data-k=toast-msg]').textContent = msg; undoFn = undo;
+  $('[data-k=toast-msg]').textContent = msg; undoFn = undo; $('[data-undo]').hidden = !undo; $('[data-k=toast]').style.paddingRight = undo ? '' : '16px';
   const el = $('[data-k=toast]'); el.classList.add('show'); clearTimeout(toastT);
   toastT = setTimeout(() => { el.classList.remove('show'); undoFn = null; }, 4500);
 }
@@ -805,6 +832,42 @@ function stay() { leaveBox.classList.remove('show'); setTimeout(() => { if (!lea
 document.addEventListener('keydown', (e) => { if (leaveBox.hidden) return; if (e.key === 'Escape') stay(); else if (e.key === 'Tab') { const b = $$('.lbox button', leaveBox), i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } });
 drawReady();
 update('intro');
+
+// A newer copy of the list arrives after the page opened on the saved one (live.js calls this). The tiles and cards that changed cross-fade to the new ones:
+// the old picture stays on top and fades out over the new one, the height eases if it changed, so nothing flashes or jumps. Reduce Motion: they just change.
+const focusSel = (el) => { const at = ['data-add', 'data-sub', 'data-use', 'data-custom'].find((n) => el.hasAttribute(n)); return at ? `${el.tagName.toLowerCase()}${el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : ''}[${at}${el.getAttribute(at) ? `="${CSS.escape(el.getAttribute(at))}"` : ''}]` : ''; };
+function dissolve(box, change) {
+  if (calm() || !box.animate || !box.offsetParent) return change(); // Reduce Motion, or this part is not on screen: nothing to animate
+  const h0 = box.getBoundingClientRect().height, was = document.activeElement, fs = box.contains(was) ? focusSel(was) : '';
+  const ghost = box.cloneNode(true);
+  for (const n of [ghost, ...ghost.querySelectorAll('*')]) for (const a of [...n.attributes]) if (/^(data-|id$|for$|tabindex$|aria-)/.test(a.name)) n.removeAttribute(a.name);
+  ghost.querySelectorAll('.pop').forEach((n) => n.classList.remove('pop')); ghost.querySelectorAll('.qm').forEach((n) => n.remove()); // no replayed pop or pulse on the copy
+  ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+  change();
+  if (fs) { const b = box.querySelector(fs); if (b) b.focus({ preventScroll: true }); }
+  const h1 = box.getBoundingClientRect().height, ease = 'cubic-bezier(.22,1,.36,1)', ms = 340;
+  box.before(ghost);
+  Object.assign(ghost.style, { position: 'absolute', margin: '0', top: '0', left: '0', zIndex: '6', pointerEvents: 'none', width: box.getBoundingClientRect().width + 'px' });
+  const gb = ghost.getBoundingClientRect(), bb = box.getBoundingClientRect();
+  ghost.style.top = bb.top - gb.top + 'px'; ghost.style.left = bb.left - gb.left + 'px';
+  const done = () => { ghost.remove(); box.style.overflow = ''; box.style.alignContent = ''; };
+  ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: ease, fill: 'forwards' }).finished.then(done, done);
+  setTimeout(done, ms + 900);
+  if (Math.abs(h1 - h0) > 2) { box.style.overflow = 'clip'; box.style.alignContent = 'start'; box.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: ms, easing: ease }); }
+}
+window.FLORABELLA_REFRESH = () => {
+  const next = toLists(window.FLORABELLA_FLOWERS || [], window.FLORABELLA_SPECIALS || []);
+  if (JSON.stringify(next) === JSON.stringify({ BY, ORDER, READY })) return; // nothing a visitor can see changed
+  const names = Object.fromEntries(Object.entries(BY).map(([k, v]) => [k, v.name]));
+  setLists(next);
+  const changed = drawLists(true);
+  if (changed.includes('rgrid')) { readyDrawn = false; if (!$('#p0').hidden) drawReady(); }
+  const lost = Object.keys(st.s).filter((id) => !OK(id)); // a flower that sold out or was removed leaves the vase
+  lost.forEach((id) => { delete st.s[id]; });
+  const msg = lost.length === 1 ? `${names[lost[0]]} just sold out` : lost.length ? `${lost.length} flowers just sold out` : '';
+  update(null, msg);
+  if (msg) toast(msg);
+};
 })();
 };
 </script>
@@ -823,7 +886,7 @@ update('intro');
   btn.addEventListener('click', () => set(root.dataset.theme === 'dark' ? 'light' : 'dark'));
   show();
 })();</script>
-<script src="live.js?v=i"></script>
+<script src="live.js?v=n"></script>
 <script src="switch.js?v=m"></script>
 
 </body>
