@@ -565,7 +565,7 @@ function use(id) {
   const r = READY.find((q) => q.id === id); if (same(st.s, r.s)) return;
   const prev = { ...st.s }; st.s = { ...r.s }; update('intro', `${r.n} is in your vase`);
   toast(`${r.n} is in your vase`, () => { st.s = prev; update('intro', 'Undone'); });
-  if (innerWidth < 860) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+  // no scroll (Moo, Dec 13): the vase card is sticky, so the bouquet is already on screen
 }
 
 // tabs
