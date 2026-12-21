@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-fbv="order">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1e4d2b">
+<script>try{var pk=localStorage.getItem('fb-theme-pick'),t=pk==='dark'||pk==='light'?pk:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#14231a')}catch(e){document.documentElement.dataset.theme='light'}document.documentElement.classList.add('js')</script>
+<title>Florabella · Order flowers online</title>
+<meta name="description" content="Build your own bouquet from Florabella in Downtown Crossing, Boston: pick your stems, a vase, your wrap and ribbon colors, and order ahead.">
+<link rel="icon" href="mark.svg?v=m" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Florabella">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Florabella order page (v2 family): build-your-bouquet with Phil's real per-stem prices (Dec 15, 2026),
+   vase prices, free wrap with customer-chosen paper and ribbon colors, add-ons (prices pending Phil),
+   and a checkout area wired for Phil's Square payment link once his Square account exists.
+   Same linen, green and gold as the homepage and the vase builder. */
+:root{
+  color-scheme:light;--spring:cubic-bezier(.22,1,.36,1);
+  --wall:#efe9dd;--lit:rgba(255,255,255,.75);--card:#fff;--ink:#1d3a26;--mut:#6f7a62;--line:#e6dcc6;--green:#1e4d2b;--green2:#2a6339;--sun:#ffd23f;--sun2:#f2bd22;
+  --display:'DM Serif Display',Georgia,serif;--ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow:0 1px 0 var(--line),0 14px 30px -20px rgba(40,30,10,.4);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--wall:#1a231d;--lit:rgba(255,255,255,.07);--card:#1d3124;--ink:#fff3d1;--mut:#b5bfa5;--line:#2c4434;
+  --shadow:0 1px 0 rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{margin:0;color:var(--ink);background:url(p/linen.webp?v=g) 0 0/192px 192px,radial-gradient(ellipse 60% 50% at 20% 0,var(--lit),transparent 70%) fixed,var(--wall);background-blend-mode:overlay,normal,normal}
+body{font:16px/1.45 var(--ui);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--green);outline-offset:3px}
+:root[data-theme=dark] :focus-visible{outline-color:var(--sun)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.eyebrow{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+h1{margin:6px 0 0;font:400 clamp(34px,8vw,52px)/1.05 var(--display);letter-spacing:-.01em}
+h2{margin:6px 0 0;font:400 clamp(26px,6.4vw,36px)/1.08 var(--display);letter-spacing:-.01em}
+.lede{margin:12px 0 0;max-width:56ch;color:var(--mut);font-size:17px}
+header.site{padding:18px 0 4px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px}
+.brand .name{font:400 28px/1 var(--display)}
+.brand .sub{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.navlinks{display:flex;gap:8px;align-items:center}
+.navlinks a{font-weight:600;font-size:14.5px;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.hero{padding:26px 0 6px}
+section.step{padding:26px 0 4px}
+.stephead{display:flex;align-items:baseline;gap:12px}
+.stepnum{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:15px;flex:none;align-self:center}
+:root[data-theme=dark] .stepnum{background:var(--sun);color:#16240f}
+.stepnote{margin:8px 0 0 42px;color:var(--mut);font-size:15px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 0 42px}
+@media (max-width:640px){.grid,.stepnote{margin-left:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.flower{display:flex;flex-direction:column;gap:10px}
+.flower .fname{font:400 21px/1.1 var(--display)}
+.flower .fprice{color:var(--mut);font-size:14.5px;font-weight:600}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.14);flex:none}
+.frow{display:flex;align-items:center;gap:10px}
+.stepper{display:flex;align-items:center;gap:6px;margin-top:auto}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--green);color:var(--green);font-size:21px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .15s var(--spring)}
+.stepper button:active{transform:scale(.92)}
+.stepper button:disabled{opacity:.3;border-color:var(--mut);color:var(--mut)}
+:root[data-theme=dark] .stepper button{border-color:var(--sun);color:var(--sun)}
+.qty{min-width:34px;text-align:center;font-weight:800;font-size:18px}
+.lineprice{margin-left:auto;font-weight:700}
+.pickrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0 0 42px}
+@media (max-width:640px){.pickrow{margin-left:0}}
+.pick{text-align:left;width:100%;transition:border-color .2s,box-shadow .2s}
+.pick[aria-checked="true"]{border-color:var(--green);box-shadow:0 0 0 2px var(--green),var(--shadow)}
+:root[data-theme=dark] .pick[aria-checked="true"]{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun),var(--shadow)}
+.pick .pname{font:400 20px/1.1 var(--display)}
+.pick .pprice{color:var(--mut);font-weight:600;font-size:14.5px;margin-top:4px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0 42px}
+@media (max-width:640px){.swatches{margin-left:0}}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;width:74px;padding:10px 4px 8px;border-radius:14px;border:1.5px solid transparent;font-size:12.5px;font-weight:600;color:var(--mut)}
+.swatch .dot{width:30px;height:30px}
+.swatch[aria-checked="true"]{border-color:var(--green);color:var(--ink);background:var(--card)}
+:root[data-theme=dark] .swatch[aria-checked="true"]{border-color:var(--sun)}
+.swlabel{margin:20px 0 0 42px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+@media (max-width:640px){.swlabel{margin-left:0}}
+.addon{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%}
+.addon .box{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--green);flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center;font-weight:800;color:transparent}
+:root[data-theme=dark] .addon .box{border-color:var(--sun)}
+.addon[aria-checked="true"] .box{background:var(--green);color:#fff}
+:root[data-theme=dark] .addon[aria-checked="true"] .box{background:var(--sun);color:#16240f}
+.addon .aname{font:400 20px/1.1 var(--display)}
+.addon .anote{color:var(--mut);font-size:14px;margin-top:3px}
+.summary{margin:30px 0 0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px}
+.summary h2{margin-top:0}
+.sline{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.sline:last-of-type{border-bottom:0}
+.sline .sname{color:var(--ink)}
+.sline .samt{font-weight:700;white-space:nowrap}
+.stotal{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}
+.stotal .tlabel{font-weight:800;font-size:17px}
+.stotal .tamt{font:400 30px/1 var(--display)}
+.snote{color:var(--mut);font-size:14px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16.5px;white-space:nowrap;text-decoration:none;transition:transform .3s var(--spring),background-color .3s,box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn.sun{background:linear-gradient(180deg,#ffe56f 0%,#ffd133 55%,#ffc61f 100%);color:#16240f;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(170,110,0,.16),0 10px 26px -10px rgba(255,184,0,.9)}
+.btn.ghost{border:1.5px solid var(--green);color:var(--green);background:transparent}
+:root[data-theme=dark] .btn.ghost{border-color:var(--sun);color:var(--sun)}
+.btn.disabled{opacity:.45;pointer-events:none}
+.checkout{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+.soon{color:var(--mut);font-size:14.5px;max-width:44ch}
+.copied{font-weight:700;color:var(--green2);font-size:14.5px}
+:root[data-theme=dark] .copied{color:var(--sun)}
+footer.site{margin:44px 0 0;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .fname{font:400 20px/1.1 var(--display);color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap topbar">
+    <a class="brand" href="home/">
+      <img src="mark.svg?v=m" alt="">
+      <span><span class="name">Florabella</span><br><span class="sub">Downtown Crossing · Boston</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Florabella pages">
+      <a href="home/">Home</a>
+      <a href="./">Vase builder</a>
+      <a href="tel:+16178886488">Call the shop</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Order ahead · Pickup at the shop</p>
+    <h1>Build your bouquet</h1>
+    <p class="lede">Pick your stems, add a vase if you like, and choose your wrap and ribbon colors. Every bouquet is wrapped free in our waterproof paper. Build it here, then call us to confirm and we will have it ready for you.</p>
+  </div>
+
+  <section class="step" aria-labelledby="h-stems">
+    <div class="stephead"><span class="stepnum" aria-hidden="true">1</span><h2 id="h-stems">Choose your stems</h2></div>
+    <p class="stepnote">Prices are per stem. Mix as many kinds as you like.</p>
+    <div class="grid" id="stems"></div>
+  </section>
+
+  <section class="step" aria-labelledby="h-vase">
+    <div class="stephead"><span class="stepnum" aria-hidden="true">2</span><h2 id="h-vase">Add a vase</h2></div>
+    <p class="stepnote">Or keep it a wrapped bouquet, ready to carry.</p>
+    <div class="pickrow" id="vases" role="radiogroup" aria-label="Vase choice"></div>
+  </section>
+
+  <section class="step" aria-labelledby="h-wrap">
+    <div class="stephead"><span class="stepnum" aria-hidden="true">3</span><h2 id="h-wrap">Wrap &amp; ribbon</h2></div>
+    <p class="stepnote">Free with every bouquet: top-quality waterproof paper and ribbon, in the colors you pick.</p>
+    <p class="swlabel" id="l-paper">Paper color</p>
+    <div class="swatches" id="papers" role="radiogroup" aria-labelledby="l-paper"></div>
+    <p class="swlabel" id="l-ribbon">Ribbon color</p>
+    <div class="swatches" id="ribbons" role="radiogroup" aria-labelledby="l-ribbon"></div>
+  </section>
+
+  <section class="step" aria-labelledby="h-addons">
+    <div class="stephead"><span class="stepnum" aria-hidden="true">4</span><h2 id="h-addons">Make it a gift</h2></div>
+    <p class="stepnote">Add one of these and we will confirm its price when we call to confirm your order.</p>
+    <div class="pickrow" id="addons"></div>
+  </section>
+
+  <section class="summary" aria-labelledby="h-summary">
+    <h2 id="h-summary">Your order</h2>
+    <div id="summary-lines"></div>
+    <div class="stotal"><span class="tlabel">Total so far</span><span class="tamt" id="total">$0</span></div>
+    <p class="snote" id="summary-note"></p>
+    <div class="checkout">
+      <a class="btn sun" href="tel:+16178886488">Call to order · (617) 888-6488</a>
+      <span id="pay-slot"></span>
+      <button class="btn ghost" type="button" id="copy-btn">Copy my order</button>
+      <span class="copied" id="copied" role="status"></span>
+    </div>
+    <p class="soon" id="soon-note"></p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="fname">Florabella</p>
+    <p>445 Washington St, Boston, MA 02108 · <a href="tel:+16178886488">(617) 888-6488</a></p>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   FLORABELLA ORDER PAGE: OWNER CONFIG — everything Phil-dependent
+   lives in this one block.
+
+   SQUARE_CHECKOUT_URL: Phil's Square payment link goes here once
+   his Square account is set up and verified (payouts need his own
+   identity and bank account inside Square). While it is empty,
+   the page honestly shows "online payment coming soon" and the
+   call-to-order button is the way to order. Do NOT paste a test
+   or someone else's link here.
+
+   ADDON_PRICES: PLACEHOLDER. Phil has NOT given prices for the
+   add-ons yet (asked Dec 15, 2026). null means "ask us": the
+   customer sees no price, the add-on adds $0 to the total, and
+   the shop confirms the price on the confirmation call. Do NOT
+   invent a number here; only Phil's real prices go in.
+   ================================================================ */
+const SQUARE_CHECKOUT_URL = "";
+const ADDON_PRICES = { teddy: null, candy: null, chocolate: null, wine: null };
+
+/* Phil's real prices, Dec 15, 2026. Per stem. */
+const STEMS = [
+  { id: "field",     name: "Field flowers", price: 5,  dot: "#e8a13a" },
+  { id: "roses",     name: "Roses",         price: 7,  dot: "#c23b4e" },
+  { id: "tulips",    name: "Tulips",        price: 6,  dot: "#e2708a" },
+  { id: "sunflowers",name: "Sunflowers",    price: 7,  dot: "#f2bd22" },
+  { id: "lilies",    name: "Lilies",        price: 10, dot: "#f3ead8" },
+  { id: "hydrangeas",name: "Hydrangeas",    price: 10, dot: "#7d9cc4" },
+  { id: "peonies",   name: "Peonies",       price: 10, dot: "#e5a7b8" }
+];
+
+/* Phil's real vase prices, Dec 15, 2026. */
+const VASES = [
+  { id: "none",   name: "No vase",    note: "Wrapped bouquet", price: 0 },
+  { id: "small",  name: "Small vase", note: "Glass vase",      price: 10 },
+  { id: "medium", name: "Medium vase",note: "Glass vase",      price: 25 },
+  { id: "large",  name: "Large vase", note: "Glass vase",      price: 35 }
+];
+
+/* Wrap and ribbon colors the customer can choose (free). Phil can adjust the list. */
+const PAPERS = [
+  { id: "kraft",    name: "Kraft",    color: "#c8a165" },
+  { id: "white",    name: "White",    color: "#faf7ef" },
+  { id: "cream",    name: "Cream",    color: "#f0e3c0" },
+  { id: "blush",    name: "Blush",    color: "#eec3cd" },
+  { id: "sage",     name: "Sage",     color: "#a9bfa0" },
+  { id: "burgundy", name: "Burgundy", color: "#77202e" },
+  { id: "navy",     name: "Navy",     color: "#2c3a55" },
+  { id: "lavender", name: "Lavender", color: "#b7a6d9" }
+];
+const RIBBONS = [
+  { id: "white",    name: "White",     color: "#faf7ef" },
+  { id: "cream",    name: "Cream",     color: "#f0e3c0" },
+  { id: "blush",    name: "Blush pink",color: "#e58aa5" },
+  { id: "sage",     name: "Sage green",color: "#7d9b76" },
+  { id: "burgundy", name: "Burgundy",  color: "#77202e" },
+  { id: "gold",     name: "Gold",      color: "#d9a92c" },
+  { id: "navy",     name: "Navy",      color: "#2c3a55" },
+  { id: "lavender", name: "Lavender",  color: "#9a86c8" }
+];
+
+/* Add-ons Phil offers. Prices: see ADDON_PRICES above (not set yet). */
+const ADDONS = [
+  { id: "teddy",     name: "Teddy bear",       note: "A soft bear tucked in with the bouquet" },
+  { id: "candy",     name: "Candy",            note: "Something sweet on the side" },
+  { id: "chocolate", name: "Chocolate",        note: "A box of chocolates" },
+  { id: "wine",      name: "Wine or champagne",note: "A bottle to go with the flowers" }
+];
+
+const SHOP_PHONE_DISPLAY = "(617) 888-6488";
+const money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+
+const state = { stems: {}, vase: "none", paper: "kraft", ribbon: "white", addons: {} };
+STEMS.forEach((s) => (state.stems[s.id] = 0));
+ADDONS.forEach((a) => (state.addons[a.id] = false));
+
+const $ = (id) => document.getElementById(id);
+
+/* --- Stems --- */
+const stemsEl = $("stems");
+STEMS.forEach((s) => {
+  const card = document.createElement("div");
+  card.className = "card flower";
+  card.innerHTML =
+    '<div class="frow"><span class="dot" style="background:' + s.dot + '"></span><span class="fname"></span></div>' +
+    '<div class="fprice">' + money(s.price) + " per stem</div>" +
+    '<div class="stepper"><button type="button" data-act="dec" aria-label="One less ">−</button>' +
+    '<span class="qty" aria-live="polite">0</span>' +
+    '<button type="button" data-act="inc" aria-label="One more ">+</button>' +
+    '<span class="lineprice"></span></div>';
+  card.querySelector(".fname").textContent = s.name;
+  card.querySelector('[data-act="dec"]').setAttribute("aria-label", "One less " + s.name);
+  card.querySelector('[data-act="inc"]').setAttribute("aria-label", "One more " + s.name);
+  card.querySelectorAll("button").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.stems[s.id] = Math.max(0, state.stems[s.id] + (b.dataset.act === "inc" ? 1 : -1));
+      render();
+    })
+  );
+  card.dataset.stem = s.id;
+  stemsEl.appendChild(card);
+});
+
+/* --- Vases --- */
+const vasesEl = $("vases");
+VASES.forEach((v) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "card pick";
+  b.setAttribute("role", "radio");
+  b.dataset.vase = v.id;
+  b.innerHTML = '<div class="pname"></div><div class="pprice">' + (v.price ? "+ " + money(v.price) : "No charge") + " · " + v.note + "</div>";
+  b.querySelector(".pname").textContent = v.name;
+  b.addEventListener("click", () => { state.vase = v.id; render(); });
+  vasesEl.appendChild(b);
+});
+
+/* --- Swatches --- */
+function buildSwatches(el, list, key) {
+  list.forEach((c) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch";
+    b.setAttribute("role", "radio");
+    b.dataset.val = c.id;
+    b.innerHTML = '<span class="dot" style="background:' + c.color + '"></span><span></span>';
+    b.lastElementChild.textContent = c.name;
+    b.addEventListener("click", () => { state[key] = c.id; render(); });
+    el.appendChild(b);
+  });
+}
+buildSwatches($("papers"), PAPERS, "paper");
+buildSwatches($("ribbons"), RIBBONS, "ribbon");
+
+/* --- Add-ons --- */
+const addonsEl = $("addons");
+ADDONS.forEach((a) => {
+  const price = ADDON_PRICES[a.id];
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "card pick addon";
+  b.setAttribute("role", "checkbox");
+  b.dataset.addon = a.id;
+  b.innerHTML =
+    '<span class="box" aria-hidden="true">✓</span><span><span class="aname"></span>' +
+    '<span class="anote" style="display:block"></span></span>';
+  b.querySelector(".aname").textContent = a.name;
+  b.querySelector(".anote").textContent =
+    a.note + (price == null ? " · Ask us: we confirm the price on our call." : " · + " + money(price));
+  b.addEventListener("click", () => { state.addons[a.id] = !state.addons[a.id]; render(); });
+  addonsEl.appendChild(b);
+});
+
+/* --- Totals + summary --- */
+function totals() {
+  let stemTotal = 0, stemCount = 0;
+  STEMS.forEach((s) => { stemTotal += state.stems[s.id] * s.price; stemCount += state.stems[s.id]; });
+  const vase = VASES.find((v) => v.id === state.vase);
+  let addonTotal = 0, addonsPending = false;
+  ADDONS.forEach((a) => {
+    if (!state.addons[a.id]) return;
+    if (ADDON_PRICES[a.id] == null) addonsPending = true; else addonTotal += ADDON_PRICES[a.id];
+  });
+  return { stemTotal, stemCount, vase, addonTotal, addonsPending, total: stemTotal + vase.price + addonTotal };
+}
+
+function render() {
+  STEMS.forEach((s) => {
+    const card = stemsEl.querySelector('[data-stem="' + s.id + '"]');
+    const q = state.stems[s.id];
+    card.querySelector(".qty").textContent = q;
+    card.querySelector('[data-act="dec"]').disabled = q === 0;
+    card.querySelector(".lineprice").textContent = q ? money(q * s.price) : "";
+  });
+  vasesEl.querySelectorAll("[data-vase]").forEach((b) =>
+    b.setAttribute("aria-checked", String(b.dataset.vase === state.vase)));
+  $("papers").querySelectorAll("[data-val]").forEach((b) =>
+    b.setAttribute("aria-checked", String(b.dataset.val === state.paper)));
+  $("ribbons").querySelectorAll("[data-val]").forEach((b) =>
+    b.setAttribute("aria-checked", String(b.dataset.val === state.ribbon)));
+  addonsEl.querySelectorAll("[data-addon]").forEach((b) =>
+    b.setAttribute("aria-checked", String(!!state.addons[b.dataset.addon])));
+
+  const t = totals();
+  const lines = [];
+  STEMS.forEach((s) => {
+    if (state.stems[s.id]) lines.push([state.stems[s.id] + " × " + s.name, money(state.stems[s.id] * s.price)]);
+  });
+  if (t.vase.price) lines.push([t.vase.name, money(t.vase.price)]);
+  const paper = PAPERS.find((c) => c.id === state.paper).name;
+  const ribbon = RIBBONS.find((c) => c.id === state.ribbon).name;
+  lines.push(["Wrap: " + paper + " paper, " + ribbon + " ribbon", "Free"]);
+  ADDONS.forEach((a) => {
+    if (!state.addons[a.id]) return;
+    lines.push([a.name, ADDON_PRICES[a.id] == null ? "Price on our call" : money(ADDON_PRICES[a.id])]);
+  });
+  $("summary-lines").innerHTML = lines.length
+    ? lines.map((l) => '<div class="sline"><span class="sname"></span><span class="samt"></span></div>').join("")
+    : "";
+  $("summary-lines").querySelectorAll(".sline").forEach((el, i) => {
+    el.querySelector(".sname").textContent = lines[i][0];
+    el.querySelector(".samt").textContent = lines[i][1];
+  });
+  $("total").textContent = money(t.total);
+  $("summary-note").textContent =
+    (t.stemCount ? t.stemCount + (t.stemCount === 1 ? " stem" : " stems") + " in your bouquet. " : "No stems yet. ") +
+    (t.addonsPending ? "Add-on prices are confirmed when we call, so they are not in the total yet." : "");
+}
+
+/* --- Checkout area: Square link when Phil's account exists, honest fallback until then --- */
+(function checkout() {
+  const slot = $("pay-slot");
+  const note = $("soon-note");
+  if (SQUARE_CHECKOUT_URL) {
+    const a = document.createElement("a");
+    a.className = "btn ghost";
+    a.href = SQUARE_CHECKOUT_URL;
+    a.textContent = "Pay online";
+    slot.appendChild(a);
+    note.textContent = "Pay online with Square, or call us and we will take your order by phone.";
+  } else {
+    const b = document.createElement("span");
+    b.className = "btn ghost disabled";
+    b.setAttribute("aria-disabled", "true");
+    b.textContent = "Online payment coming soon";
+    slot.appendChild(b);
+    note.textContent = "Online payment is on its way. For now, build your bouquet here and call us at " +
+      SHOP_PHONE_DISPLAY + " to confirm: we will have it ready for pickup.";
+  }
+})();
+
+/* --- Copy order summary (handy for the call or a text to the shop) --- */
+$("copy-btn").addEventListener("click", async () => {
+  const t = totals();
+  const paper = PAPERS.find((c) => c.id === state.paper).name;
+  const ribbon = RIBBONS.find((c) => c.id === state.ribbon).name;
+  const parts = ["Florabella order"];
+  STEMS.forEach((s) => { if (state.stems[s.id]) parts.push(state.stems[s.id] + " x " + s.name); });
+  parts.push("Vase: " + t.vase.name);
+  parts.push("Wrap: " + paper + " paper, " + ribbon + " ribbon (free)");
+  ADDONS.forEach((a) => { if (state.addons[a.id]) parts.push("Add-on: " + a.name + (ADDON_PRICES[a.id] == null ? " (price on confirmation)" : "")); });
+  parts.push("Total so far: " + money(t.total));
+  const text = parts.join("\n");
+  try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste it in a text or have it ready when you call."; }
+  catch (e) { $("copied").textContent = text; }
+});
+
+render();
+</script>
+</body>
+</html>
